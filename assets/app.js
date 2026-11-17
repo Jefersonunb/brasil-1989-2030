@@ -78,16 +78,16 @@
     app.innerHTML = `
       <section class="hero" aria-label="Apresentação">
         <div class="hero-in">
-          <span class="hero-k">Manual teórico-analítico e guia para a ação · Edição de outubro de 2026</span>
-          <h1 class="hero-t"><span>Diagnóstico</span><span>e estratégia</span><span class="g">para o campo</span><span class="g">democrático</span></h1>
+          <span class="hero-k">Manual teórico-analítico e guia para a ação · edição de outubro de 2026</span>
+          <h1 class="hero-t">Diagnóstico e estratégia para o campo democrático</h1>
           <p class="hero-sub"><b>Depois da virada:</b> governar, articular e preparar 2028 e 2030. Lula foi reeleito com ${nf(t2.lula.pct, 2)}% dos votos válidos; esta aplicação reúne os dados, os cenários e as estratégias do manual.</p>
+          <p class="hero-auth">Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva</p>
           <div class="hero-cta"><a class="hbtn fill" href="#res0" id="goRes">Ler o resumo executivo</a><a class="hbtn line" href="#mapa">Explorar o resultado de 2026</a></div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg class="hero-waves" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 170 C 260 130, 540 200, 800 165 C 960 145, 1090 105, 1200 80 L1200 300 L0 300Z" fill="#FFDF00"/><path d="M0 205 C 300 175, 560 235, 820 200 C 980 180, 1100 150, 1200 128 L1200 300 L0 300Z" fill="#009C3B"/><path d="M0 250 C 330 230, 640 275, 900 248 C 1040 234, 1130 214, 1200 200 L1200 300 L0 300Z" fill="#002776"/></svg>
-          <svg class="hero-map" viewBox="${D.meta.mapViewBox.join(' ')}"><g stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${mapPaths}</g></svg>
-          <span class="hero-year"><small>Brasil</small>1989–2030</span>
-        </div>
+        <figure class="hero-fig">
+          <svg class="hero-map" viewBox="${D.meta.mapViewBox.join(' ')}" role="img" aria-label="Mapa do 2º turno de 2026 por unidade da Federação"><g stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${mapPaths}</g></svg>
+          <figcaption><b>2º turno de 2026, por UF</b><span><i style="background:#3FAE62"></i>Lula à frente</span><span><i style="background:#3D5FA8"></i>Flávio à frente</span><span class="hf-n">Tom mais escuro: margem acima de 10 pontos</span></figcaption>
+        </figure>
       </section>
       <div class="grid g4" style="margin-top:16px">
         <div class="card kpi g"><div class="n">${nf(t2.lula.pct, 2)}%</div><div class="l">Lula no 2º turno</div><div class="s">${nf(t2.lula.votos)} votos</div></div>
@@ -192,7 +192,7 @@
       const sc = (W - lab - 84) / (maxNeg + maxPos), mid = lab + 40 + maxNeg * sc;
       let y = 0, out = '';
       rows.forEach(r => {
-        if (r.h) { out += `<text x="10" y="${y + 18}" font-family="BC" font-weight="700" font-size="14" fill="${GREEN}">${r.h.toUpperCase()}</text>`; y += rh; return; }
+        if (r.h) { out += `<text x="10" y="${y + 18}" font-family="Barlow" font-weight="700" font-size="14" fill="${GREEN}">${r.h.toUpperCase()}</text>`; y += rh; return; }
         const m = r.a - r.b, tipH = `<b>${r.n}</b><br>Lula ${nf(r.a, 1)}% · Flávio ${nf(r.b, 1)}%<br>Vantagem: ${m > 0 ? '+' : ''}${nf(m, 1)}`;
         if (vis === 'margem') {
           const w = Math.abs(m) * sc, x = m >= 0 ? mid : mid - w;
@@ -305,7 +305,7 @@
       const a1 = a0 + R[k] / tot * 2 * Math.PI, r = 90, cx = 120, cy = 110, large = a1 - a0 > Math.PI ? 1 : 0;
       arcs += `<path d="M${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)} A${r},${r} 0 ${large} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)}" fill="none" stroke="${c}" stroke-width="34" data-tip="${k}: ${nf(R[k], 1)}%" tabindex="0"/>`; a0 = a1;
     });
-    document.getElementById('pie').innerHTML = `<svg viewBox="0 0 240 220" style="max-width:280px" role="img" aria-label="Poder por rede">${arcs}<text x="120" y="116" text-anchor="middle" font-family="BC" font-weight="800" font-size="22" fill="${css('--navy')}">16 atores</text></svg>`;
+    document.getElementById('pie').innerHTML = `<svg viewBox="0 0 240 220" style="max-width:280px" role="img" aria-label="Poder por rede">${arcs}<text x="120" y="116" text-anchor="middle" font-family="Barlow" font-weight="800" font-size="22" fill="${css('--navy')}">16 atores</text></svg>`;
     bindTips(document.getElementById('pie'));
     document.querySelectorAll('#rede button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#rede button').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.v); }));
     draw(''); sortable(app);
@@ -415,10 +415,10 @@
     document.querySelectorAll('#tf button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#tf button').forEach(x => x.classList.toggle('on', x === b)); drawT(b.dataset.v); }));
     drawT('');
     quad(document.getElementById('gp'), G.cenarios, 'Apoio dos EUA: do retórico ao institucional', 'Adesão da direita doméstica: de baixa a alta',
-      c => `<b style="font-family:BC;font-size:19px;color:var(--navy)">${c.id} · ${esc(c.nome)}</b> <span class="pill">${esc(c.prob)}</span><p style="margin:6px 0 0">${esc(c.descricao)}</p><p style="margin:6px 0 0"><b>Sinais:</b> ${esc(c.sinais)}</p><p style="margin:6px 0 0"><b>Resposta:</b> ${esc(c.resposta)}</p>`,
+      c => `<b style="font-family:Barlow;font-size:19px;color:var(--navy)">${c.id} · ${esc(c.nome)}</b> <span class="pill">${esc(c.prob)}</span><p style="margin:6px 0 0">${esc(c.descricao)}</p><p style="margin:6px 0 0"><b>Sinais:</b> ${esc(c.sinais)}</p><p style="margin:6px 0 0"><b>Resposta:</b> ${esc(c.resposta)}</p>`,
       { '00': ['var(--lgreen)', GREEN], '10': ['var(--lblue)', NAVY], '01': ['var(--pale)', GOLD], '11': ['#F9E4E4', '#B4232A'] });
     quad(document.getElementById('og'), G.ordem, 'Distribuição de poder: de multipolar a concentrada', 'Cooperação entre grandes potências: de baixa a alta',
-      o => `<b style="font-family:BC;font-size:19px;color:var(--navy)">${esc(o.nome)}</b><p style="margin:6px 0 0">${esc(o.descricao)}</p><p style="margin:6px 0 0"><b>Para o Brasil:</b> ${esc(o.brasil)}.</p>`,
+      o => `<b style="font-family:Barlow;font-size:19px;color:var(--navy)">${esc(o.nome)}</b><p style="margin:6px 0 0">${esc(o.descricao)}</p><p style="margin:6px 0 0"><b>Para o Brasil:</b> ${esc(o.brasil)}.</p>`,
       { '00': ['#F9E4E4', '#B4232A'], '10': ['var(--pale)', GOLD], '01': ['var(--lgreen)', GREEN], '11': ['var(--lblue)', NAVY] });
     sectionTabs(document.getElementById('gs'), G.secoesGeo, 'geopolitica', arg);
   };
@@ -505,7 +505,7 @@
     function pick(i) {
       mx.querySelectorAll('tbody tr').forEach(r => r.classList.toggle('sel', +r.dataset.i === i));
       const row = C.eixosTabela.rows[i], hd = C.eixosTabela.header;
-      mxd.innerHTML = `<b style="font-family:BC;font-size:18px;color:var(--navy)">${esc(row[0])}</b> <span class="pill">Seção ${esc(row[1])}</span>${[2, 3, 4].map(k => `<p style="margin:6px 0 0"><b>${esc(hd[k])}:</b> ${md(row[k])}</p>`).join('')}`;
+      mxd.innerHTML = `<b style="font-family:Barlow;font-size:18px;color:var(--navy)">${esc(row[0])}</b> <span class="pill">Seção ${esc(row[1])}</span>${[2, 3, 4].map(k => `<p style="margin:6px 0 0"><b>${esc(hd[k])}:</b> ${md(row[k])}</p>`).join('')}`;
     }
     mx.querySelectorAll('tbody tr').forEach(r => { r.addEventListener('click', () => pick(+r.dataset.i)); r.addEventListener('keydown', e => { if (e.key === 'Enter') pick(+r.dataset.i); }); });
     pick(3);
@@ -519,10 +519,10 @@
       bindTips(app); sortable(app); return;
     }
     const CW = cw(cy, 300), CH = 430, R = CH / 2 - 42, cx0 = CW / 2, cy0 = CH / 2;
-    let cg = `<circle cx="${cx0}" cy="${cy0}" r="${R}" fill="none" stroke="${GREEN}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${cx0}" cy="${cy0}" r="${small() ? 40 : 48}" fill="${css('--navy')}"/><text x="${cx0}" y="${cy0 - 4}" text-anchor="middle" font-family="BC" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">Inteligência</text><text x="${cx0}" y="${cy0 + 14}" text-anchor="middle" font-family="BC" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">territorial</text>`;
+    let cg = `<circle cx="${cx0}" cy="${cy0}" r="${R}" fill="none" stroke="${GREEN}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${cx0}" cy="${cy0}" r="${small() ? 40 : 48}" fill="${css('--navy')}"/><text x="${cx0}" y="${cy0 - 4}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">Inteligência</text><text x="${cx0}" y="${cy0 + 14}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">territorial</text>`;
     steps.forEach((s, k) => {
       const a = (-90 + k * 72) * Math.PI / 180, x = cx0 + R * Math.cos(a), y = cy0 + R * Math.sin(a), bw = 180, bh = 42;
-      cg += `<g class="cstep" data-k="${k}" tabindex="0" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${k === 4 ? '#FFF6C7' : k === 0 ? '#E5F4E9' : '#E7EEF8'}" stroke="${k === 4 ? GOLD : k === 0 ? GREEN : NAVY}" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="BC" font-weight="700" font-size="${small() ? 12 : 14}" fill="#002776">${k + 1} · ${s[0]}</text></g>`;
+      cg += `<g class="cstep" data-k="${k}" tabindex="0" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${k === 4 ? '#FFF6C7' : k === 0 ? '#E5F4E9' : '#E7EEF8'}" stroke="${k === 4 ? GOLD : k === 0 ? GREEN : NAVY}" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 12 : 14}" fill="#002776">${k + 1} · ${s[0]}</text></g>`;
     });
     cy.innerHTML = `<svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Ciclo da inteligência cooperativa">${cg}</svg>`;
     const cyd = document.getElementById('cyd');
