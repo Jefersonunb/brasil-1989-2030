@@ -1,0 +1,206 @@
+{
+ "id": "2026-11",
+ "sub": "teoria",
+ "titulo": "Estado, plataformas e método · novembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-11-01",
+  "ate": "2026-11-30"
+ },
+ "dias": 30,
+ "geradoEm": "2026-12-02T16:11:11.742Z",
+ "base": {
+  "documentos": 89,
+  "noticias": 14,
+  "falas": 23,
+  "atos": 52,
+  "votacoes": 11
+ },
+ "anterior": null,
+ "indicadores": [
+  {
+   "rotulo": "Eixo mais presente",
+   "valor": "Patrimonialismo e clientelismo",
+   "anterior": null,
+   "variacao": null,
+   "nota": "3 menções"
+  },
+  {
+   "rotulo": "Menções a emendas e orçamento",
+   "valor": 1,
+   "anterior": null,
+   "variacao": null
+  },
+  {
+   "rotulo": "Menções a plataformas, IA e dados",
+   "valor": 3,
+   "anterior": null,
+   "variacao": null
+  },
+  {
+   "rotulo": "Atos sobre digital e integridade",
+   "valor": 2,
+   "anterior": null,
+   "variacao": null
+  }
+ ],
+ "blocos": [
+  {
+   "id": "eixos",
+   "titulo": "Eixos do Estado e das plataformas no mês",
+   "tipo": "eixos",
+   "linhas": [
+    {
+     "nome": "Patrimonialismo e clientelismo",
+     "mencoes": 3,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Decreto nº 13.178 de 30/11/2026 — Altera o Decreto nº 12.420, de 25 de março de 2025, que cria a Presidência da 30ª Conferência das Partes da Convenção-Quadro das Nações Unidas sobre Mudança do ",
+       "url": "https://legis.senado.leg.br/norma/44489762",
+       "data": "2026-11-30",
+       "fonte": "Presidência da República"
+      },
+      {
+       "titulo": "Decreto nº 13.176 de 27/11/2026 — Autoriza a nomeação de candidatos aprovados e não classificados dentro do quantitativo de vagas originalmente previsto nos concursos públicos para o provimento ",
+       "url": "https://legis.senado.leg.br/norma/44479282",
+       "data": "2026-11-27",
+       "fonte": "Presidência da República"
+      },
+      {
+       "titulo": "Decreto nº 13.163 de 12/11/2026 — Altera o Decreto nº 11.178, de 18 de agosto de 2022, o Decreto nº 11.203, de 21 de setembro de 2022, o Decreto nº 11.233, de 10 de outubro de 2022, o Decreto nº",
+       "url": "https://legis.senado.leg.br/norma/44392810",
+       "data": "2026-11-12",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "Integridade e controle",
+     "mencoes": 2,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Corte de apelação de Paris mantém condenação de Sarkozy",
+       "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-11/corte-de-apelacao-de-paris-mantem-condenacao-de-sarkozy",
+       "data": "2026-11-30T16:52:00.000Z",
+       "fonte": "Agência Brasil · Internacional"
+      },
+      {
+       "titulo": "Decreto nº 13.157 de 06/11/2026 — Promulga o Acordo para a Constituição da Academia Internacional contra a Corrupção como Organização Internacional, firmado pela República Federativa do Brasil, ",
+       "url": "https://legis.senado.leg.br/norma/44364426",
+       "data": "2026-11-06",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "IA e dados",
+     "mencoes": 2,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na cerimônia de entrega de cartas credenciais de embaixadores estrangeiros",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-cerimonia-de-entrega-de-cartas-credenciais-de-embaixadores-estrangeiros",
+       "data": "2026-11-24T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Declaração do presidente Lula distribuída à imprensa após reunião com o presidente das Filipinas, Ferdinand Marcos Jr.",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/declaracao-do-presidente-lula-distribuida-a-imprensa-apos-reuniao-com-o-presidente-das-filipinas-ferdinand-marcos-jr",
+       "data": "2026-11-14T05:22:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Emendas e orçamento",
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Decreto nº 13.153 de 06/11/2026 — Promulga as Emendas ao texto do Acordo Constitutivo da Organização Internacional do Açúcar, particularmente sobre os Artigos 1º, 23, 25, 32, 33 e 34, aprovadas ",
+       "url": "https://legis.senado.leg.br/norma/44363953",
+       "data": "2026-11-06",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "Plataformas e regulação",
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Pronunciamento do presidente Lula à nação",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/pronunciamento-do-presidente-lula-a-nacao",
+       "data": "2026-11-08T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Governo digital e serviços",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": []
+    }
+   ]
+  },
+  {
+   "id": "atos",
+   "titulo": "Atos normativos ligados a governo digital e integridade",
+   "tipo": "lista",
+   "linhas": [
+    {
+     "titulo": "Decreto nº 13.170 de 16/11/2026 — Dispõe sobre a execução dos Ajustes ao Protocolo de Montreal sobre Substâncias que Destroem a Camada de Ozônio, acordados pela 19ª Reunião das Partes, realizada",
+     "url": "https://legis.senado.leg.br/norma/44425698",
+     "data": "2026-11-16",
+     "fonte": "Presidência da República"
+    },
+    {
+     "titulo": "Decreto nº 13.157 de 06/11/2026 — Promulga o Acordo para a Constituição da Academia Internacional contra a Corrupção como Organização Internacional, firmado pela República Federativa do Brasil, ",
+     "url": "https://legis.senado.leg.br/norma/44364426",
+     "data": "2026-11-06",
+     "fonte": "Presidência da República"
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2026-12-02T15:00:00Z",
+  "sintese": "Novembro teve pouca discussão pública sobre o Estado e as plataformas: o noticiário político foi dominado pela eleição, pela PEC da Segurança e pela formação do novo ministério. Os temas do mês foram a disputa por cargos e comissões na nova legislatura (patrimonialismo e clientelismo) e, na virada para dezembro, o Orçamento de 2027 e suas emendas. A regulação das big techs voltou à pauta no início de dezembro, com a previsão de votação na Câmara do projeto que muda as regras para as plataformas.",
+  "leitura": [
+   "Patrimonialismo e clientelismo (Seção 3.8): a negociação da Mesa da Câmara e das comissões para 2027 é o momento em que cargos e emendas mais pesam. O apoio de 15 partidos a Motta mostra como essa moeda organiza a maioria.",
+   "Emendas e orçamento: na virada para dezembro, os relatórios setoriais do Orçamento de 2027 começaram a receber emendas na Comissão Mista de Orçamento, e o líder do PT anunciou (2/12) uma proposta de ajuste fiscal com corte de emendas.",
+   "Plataformas (Seção 5.9): projeto que muda as regras para as big techs está previsto para votação na Câmara, e uma comissão discutiu a transparência de algoritmos e a moderação de conteúdo.",
+   "Governo digital: no início de dezembro, o governo destacou a fila zerada do INSS e um novo datacenter da AGU, apresentado como passo de soberania digital e de uso de IA no Estado."
+  ],
+  "implicacoes": [
+   "A votação das regras para big techs é janela para a política 10.6 (Soberania digital) e deve ser acompanhada de perto em dezembro.",
+   "O ajuste fiscal com corte de emendas, se avançar, testa a relação com o centro logo no início do mandato: é preciso calibrar a proposta com a negociação da Mesa."
+  ],
+  "autor": "Equipe Sismógrafo · edição inaugural"
+ },
+ "fontes": [
+  {
+   "titulo": "Partidos que declararam apoio à reeleição de Motta representam 70% dos eleitos",
+   "url": "https://www.oliberal.com/politica/partidos-que-declararam-apoio-a-reeleicao-de-motta-representam-70-dos-eleitos-1.1191013",
+   "data": "2026-11-05",
+   "fonte": "O Liberal / Estadão Conteúdo"
+  },
+  {
+   "titulo": "Em crise, PL adia decisão sobre Hugo Motta e consulta bancada de 121 deputados",
+   "url": "https://www.diariodocentrodomundo.com.br/pl-adia-decisao-apoio-hugo-motta-camara-2/",
+   "data": "2026-11-14",
+   "fonte": "Diário do Centro do Mundo"
+  }
+ ],
+ "nota": "Edição inaugural. Os indicadores vêm do modelo do Sismógrafo, que começou a coletar no fim de novembro: as contagens de menções cobrem sobretudo as falas oficiais do mês e as notícias dos últimos dias; as votações, os atos e a composição do Congresso cobrem o mês inteiro. O texto foi redigido pela equipe com base nesses dados e nas fontes listadas ao fim."
+}

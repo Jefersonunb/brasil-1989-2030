@@ -1,0 +1,470 @@
+{
+ "id": "2026-11",
+ "sub": "foresight",
+ "titulo": "Conjuntura e foresight · novembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-11-01",
+  "ate": "2026-11-30"
+ },
+ "dias": 30,
+ "geradoEm": "2026-12-02T16:11:11.722Z",
+ "base": {
+  "documentos": 89,
+  "noticias": 14,
+  "falas": 23,
+  "atos": 52,
+  "votacoes": 11
+ },
+ "anterior": null,
+ "indicadores": [
+  {
+   "rotulo": "Sinais de alerta em destaque",
+   "valor": 1,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "de 7",
+   "nota": "atenção no noticiário e nas falas"
+  },
+  {
+   "rotulo": "Taxa de vitória do governo (Câmara)",
+   "valor": 100,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "%",
+   "nota": "11 votações nominais com orientação"
+  },
+  {
+   "rotulo": "Força motriz mais citada",
+   "valor": "Coesão da coalizão",
+   "anterior": null,
+   "variacao": null,
+   "nota": "7 menções"
+  },
+  {
+   "rotulo": "Sinais fracos com evidência",
+   "valor": 3,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "de 10"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "alertas",
+   "titulo": "Sinais de alerta do manual",
+   "tipo": "alertas",
+   "linhas": [
+    {
+     "sinal": "Choque de energia",
+     "indicador": "Brent e preço do diesel",
+     "limiar": "Brent acima de US$ 120 por mais de um trimestre",
+     "mencoes": 5,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na cerimônia de entrega de cartas credenciais de embaixadores estrangeiros",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-cerimonia-de-entrega-de-cartas-credenciais-de-embaixadores-estrangeiros",
+       "data": "2026-11-24T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Declaração à imprensa do presidente Lula no fechamento da missão oficial às Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/declaracao-a-imprensa-do-presidente-lula-no-fechamento-da-missao-oficial-as-filipinas",
+       "data": "2026-11-15T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "intensidade": 100,
+     "estado": "destaque",
+     "aceso": true
+    },
+    {
+     "sinal": "Inflação de alimentos",
+     "indicador": "IPCA de alimentação no domicílio",
+     "limiar": "Acima de 8% em 12 meses",
+     "mencoes": 3,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na cerimônia de entrega de cartas credenciais de embaixadores estrangeiros",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-cerimonia-de-entrega-de-cartas-credenciais-de-embaixadores-estrangeiros",
+       "data": "2026-11-24T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Pronunciamento do presidente Lula à nação",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/pronunciamento-do-presidente-lula-a-nacao",
+       "data": "2026-11-08T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na sessão de abertura da Cúpula de Líderes da COP31, na Turquia",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-sessao-abertura-da-cupula-de-lideres-da-cop31-na-turquia",
+       "data": "2026-11-01T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "intensidade": 60,
+     "estado": "citado",
+     "aceso": false
+    },
+    {
+     "sinal": "Juros",
+     "indicador": "Selic e juro de 10 anos dos EUA",
+     "limiar": "Selic subindo em 2027",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [],
+     "intensidade": 0,
+     "estado": "sem",
+     "aceso": false
+    },
+    {
+     "sinal": "Coalizão",
+     "indicador": "Taxa de vitória do governo em votações nominais",
+     "limiar": "Abaixo de 70% por dois trimestres",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [],
+     "intensidade": 0,
+     "estado": "dentro",
+     "aceso": false,
+     "medida": "100% de vitórias em 11 votações nominais"
+    },
+    {
+     "sinal": "Aprovação",
+     "indicador": "Avaliação ótimo e bom",
+     "limiar": "Abaixo de 30%",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [],
+     "intensidade": 0,
+     "estado": "sem",
+     "aceso": false
+    },
+    {
+     "sinal": "Institucional",
+     "indicador": "Pedidos de impeachment de ministros do STF pautados no Senado",
+     "limiar": "Qualquer um pautado",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [],
+     "intensidade": 0,
+     "estado": "sem",
+     "aceso": false
+    },
+    {
+     "sinal": "Externo-político",
+     "indicador": "Ato formal de governo estrangeiro que reconheça fraude ou autoridade paralela, ou novas sanções ligadas à eleição",
+     "limiar": "Qualquer ato formal",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [],
+     "intensidade": 0,
+     "estado": "sem",
+     "aceso": false
+    }
+   ],
+   "nota": "Atenção que cada sinal recebeu no noticiário, nas falas e nos atos do mês. Os limiares numéricos do manual (Brent, IPCA, Selic, aprovação) precisam ser conferidos nas fontes oficiais; a coalizão é medida diretamente pelas votações da Câmara."
+  },
+  {
+   "id": "cenarios",
+   "titulo": "Pressão sobre os cenários",
+   "tipo": "cenarios",
+   "linhas": [
+    {
+     "cenario": "Reconstrução",
+     "sinais": "Aprovação acima de 45%; taxa de vitória legislativa acima de 75%; meta de prefeituras alcançada",
+     "pressao": 1
+    },
+    {
+     "cenario": "Resistência organizada",
+     "sinais": "Aprovação entre 30% e 45%; comitês e criadores dentro da meta",
+     "pressao": 1
+    },
+    {
+     "cenario": "Governo refém",
+     "sinais": "Bons indicadores com aprovação estagnada; nenhuma meta organizativa cumprida",
+     "pressao": 0
+    },
+    {
+     "cenario": "Restauração",
+     "sinais": "Aprovação abaixo de 30%; derrotas em votações-chave; impeachment de ministro pautado",
+     "pressao": 0
+    }
+   ],
+   "nota": "Quantos sinais em destaque no mês apontam para cada cenário (a taxa de vitória acima de 75% conta para Reconstrução). É um termômetro de atenção, não uma probabilidade."
+  },
+  {
+   "id": "drivers",
+   "titulo": "Forças motrizes: atenção no mês",
+   "tipo": "barras",
+   "campo": "mencoes",
+   "rotulo": "nome",
+   "linhas": [
+    {
+     "nome": "Coesão da coalizão",
+     "impacto": 8.2,
+     "incerteza": 6.6,
+     "mencoes": 7,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "IA e deepfakes",
+     "impacto": 7,
+     "incerteza": 5,
+     "mencoes": 2,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Choque do petróleo",
+     "impacto": 8.6,
+     "incerteza": 7.8,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Liderança da direita em 2030",
+     "impacto": 7.8,
+     "incerteza": 8.4,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Sucessão do campo",
+     "impacto": 9,
+     "incerteza": 7.6,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Regulação das plataformas",
+     "impacto": 6.8,
+     "incerteza": 6.6,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Crime organizado na política local",
+     "impacto": 7.25,
+     "incerteza": 5.4,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Envelhecimento",
+     "impacto": 4.6,
+     "incerteza": 1.4,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Eventos climáticos extremos",
+     "impacto": 6,
+     "incerteza": 4.6,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Competição EUA–China",
+     "impacto": 7.2,
+     "incerteza": 4,
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Crescimento evangélico",
+     "impacto": 6.6,
+     "incerteza": 2,
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Juros dos EUA",
+     "impacto": 6.4,
+     "incerteza": 5.8,
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Trabalho por plataforma",
+     "impacto": 5.8,
+     "incerteza": 2.4,
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null
+    },
+    {
+     "nome": "Polarização",
+     "impacto": 7.4,
+     "incerteza": 2.8,
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null
+    }
+   ]
+  },
+  {
+   "id": "fracos",
+   "titulo": "Sinais fracos e rupturas com evidência",
+   "tipo": "fracos",
+   "linhas": [
+    {
+     "sinal": "Avanço de facções em eleições municipais",
+     "tipo": "Sinal fraco",
+     "resposta": "Integridade das candidaturas de 2028; inteligência financeira",
+     "mencoes": 4,
+     "evidencias": [
+      {
+       "titulo": "Declaração do presidente Lula distribuída à imprensa após reunião com o presidente das Filipinas, Ferdinand Marcos Jr.",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/declaracao-do-presidente-lula-distribuida-a-imprensa-apos-reuniao-com-o-presidente-das-filipinas-ferdinand-marcos-jr",
+       "data": "2026-11-14T05:22:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Pronunciamento do presidente Lula à nação",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/pronunciamento-do-presidente-lula-a-nacao",
+       "data": "2026-11-08T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "sinal": "Crescimento de candidaturas evangélicas fora do PL e do Republicanos",
+     "tipo": "Sinal fraco",
+     "resposta": "Ampliar o diálogo com lideranças independentes",
+     "mencoes": 1,
+     "evidencias": [
+      {
+       "titulo": "Decreto nº 13.176 de 27/11/2026 — Autoriza a nomeação de candidatos aprovados e não classificados dentro do quantitativo de vagas originalmente previsto nos concursos públicos para o provimento ",
+       "url": "https://legis.senado.leg.br/norma/44479282",
+       "data": "2026-11-27",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "sinal": "Grande desastre climático",
+     "tipo": "Ruptura",
+     "resposta": "Defesa civil federal e cooperação com governadores",
+     "mencoes": 1,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na sessão de abertura da Cúpula de Líderes da COP31, na Turquia",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-sessao-abertura-da-cupula-de-lideres-da-cop31-na-turquia",
+       "data": "2026-11-01T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2026-12-02T15:00:00Z",
+  "sintese": "Novembro abriu o mandato 2027–2030 com duas vitórias e um alerta. O Senado aprovou a PEC da Segurança Pública por 75 a 0 e o governo venceu as 11 votações nominais em que orientou a bancada na Câmara; a coalizão, portanto, funcionou. O alerta veio da economia: o Copom interrompeu os cortes e manteve a Selic em 13,75%, citando piora no ambiente interno e externo, enquanto o Brent seguiu perto de US$ 110 com o Estreito de Ormuz operando bem abaixo do normal. Dos sete sinais de alerta do manual, o de juros é o que mais se aproximou do limiar; os de coalizão e institucional ficaram longe dele.",
+  "leitura": [
+   "Coalizão: 11 vitórias em 11 votações nominais com orientação do governo na Câmara, acima da meta de 75% do manual. A amostra ainda é pequena e corresponde ao fim da legislatura atual; a medida que importa começa em fevereiro, com a nova Câmara.",
+   "Juros: o Copom manteve a Selic em 13,75% em 4 de novembro, interrompendo uma sequência de cinco cortes, e projetou inflação de 5,6% em 2026 e 4,7% em 2027. O limiar do manual (\"Selic subindo em 2027\") ainda não foi cruzado, mas a trajetória de queda parou.",
+   "Choque de energia: o Brent oscilou entre US$ 106 e US$ 110 e o fluxo em Ormuz seguiu cerca de 50% abaixo do nível anterior à guerra. O limiar do manual é Brent acima de US$ 120 por mais de um trimestre: aceso em parte, não cruzado.",
+   "Externo-político: Flávio Bolsonaro chegou aos EUA em 28 de outubro e se declarou \"verdadeiro presidente eleito\", mas, segundo a Reuters, o governo Trump não pretende endossar essa alegação. Não houve ato formal dos EUA reconhecendo autoridade paralela, que é o limiar do manual.",
+   "Sinal fraco a acompanhar: a disputa pela presidência da Câmara abriu uma crise no PL, dividido entre apoiar a reeleição de Hugo Motta e lançar candidato próprio, enquanto o Novo lançou Paulo Martins."
+  ],
+  "implicacoes": [
+   "Cenário dominante no mês: entre Reconstrução e Governo refém. A coalizão entrega, mas a economia limita o espaço fiscal e de juros para 2027.",
+   "Prioridade de dezembro: transformar a promulgação da PEC da Segurança e a criação do Ministério da Segurança Pública, sob Alckmin, em entrega visível antes do recesso.",
+   "Preparar a resposta ao choque de energia para o caso de o Brent passar de US$ 120 (política 10.2 do manual): proteção ao diesel e aos alimentos.",
+   "Acompanhar a eleição da Mesa da Câmara em fevereiro: um PL dividido reduz o risco de uma presidência hostil, mas a maior bancada continuará a disputar comissões-chave."
+  ],
+  "autor": "Equipe Sismógrafo · edição inaugural"
+ },
+ "fontes": [
+  {
+   "titulo": "De autoria do Executivo, PEC da Segurança Pública é aprovada por unanimidade no Senado Federal",
+   "url": "https://agenciagov.ebc.com.br/noticias/202611/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal",
+   "data": "2026-11-03",
+   "fonte": "Agência Gov"
+  },
+  {
+   "titulo": "PEC da Segurança é aprovada sem redução na maioridade",
+   "url": "https://www.folhape.com.br/politica/pec-da-seguranca-e-aprovada-sem-reducao-na-maioridade/522243/",
+   "data": "2026-11-04",
+   "fonte": "Folha de Pernambuco"
+  },
+  {
+   "titulo": "BC: Copom interrompe \"ciclo de calibração\" e mantém taxa Selic em 13,75% ao ano",
+   "url": "https://www.oliberal.com/economia/bc-copom-interrompe-ciclo-de-calibracao-e-mantem-taxa-selic-em-13-75-ao-ano-1.1190560",
+   "data": "2026-11-04",
+   "fonte": "O Liberal / Estadão Conteúdo"
+  },
+  {
+   "titulo": "Ata do Copom diz que expectativas desancoradas exigem juros",
+   "url": "https://atlaspublico.com.br/bcb/noticias/ata-do-copom-diz-que-expectativas-desancoradas-exigem-juros-100183",
+   "data": "2026-11-10",
+   "fonte": "Atlas Público"
+  },
+  {
+   "titulo": "Fluxo de petróleo em Ormuz segue baixo e pressiona diesel no Brasil",
+   "url": "https://www.novacana.com/noticias/fluxo-de-petroleo-em-ormuz-segue-baixo-e-pressiona-diesel-no-brasil",
+   "data": "2026-11-01",
+   "fonte": "NovaCana / CNN Brasil"
+  },
+  {
+   "titulo": "Petróleo sobe após novos ataques a navios no Estreito de Ormuz",
+   "url": "https://www.moneytimes.com.br/?p=1424404",
+   "data": "2026-11-11",
+   "fonte": "Money Times"
+  },
+  {
+   "titulo": "Governo Trump não pretende apoiar Flávio Bolsonaro como líder brasileiro, diz agência",
+   "url": "https://www.folhape.com.br/politica/governo-trump-nao-pretende-apoiar-flavio-bolsonaro-como-lider/521770/",
+   "data": "2026-10-31",
+   "fonte": "Folha de Pernambuco / Reuters"
+  },
+  {
+   "titulo": "Partidos que declararam apoio à reeleição de Motta representam 70% dos eleitos",
+   "url": "https://www.oliberal.com/politica/partidos-que-declararam-apoio-a-reeleicao-de-motta-representam-70-dos-eleitos-1.1191013",
+   "data": "2026-11-05",
+   "fonte": "O Liberal / Estadão Conteúdo"
+  },
+  {
+   "titulo": "Em crise, PL adia decisão sobre Hugo Motta e consulta bancada de 121 deputados",
+   "url": "https://www.diariodocentrodomundo.com.br/pl-adia-decisao-apoio-hugo-motta-camara-2/",
+   "data": "2026-11-14",
+   "fonte": "Diário do Centro do Mundo"
+  },
+  {
+   "titulo": "Novo lança Paulo Martins contra Hugo Motta na disputa pela presidência da Câmara",
+   "url": "https://muitainformacao.com.br/politica/novo-lanca-paulo-martins-contra-hugo-motta-na-disputa-pela-presidencia-da-camara/",
+   "data": "2026-11-18",
+   "fonte": "Muita Informação"
+  }
+ ],
+ "nota": "Edição inaugural. Os indicadores vêm do modelo do Sismógrafo, que começou a coletar no fim de novembro: as contagens de menções cobrem sobretudo as falas oficiais do mês e as notícias dos últimos dias; as votações, os atos e a composição do Congresso cobrem o mês inteiro. O texto foi redigido pela equipe com base nesses dados e nas fontes listadas ao fim."
+}

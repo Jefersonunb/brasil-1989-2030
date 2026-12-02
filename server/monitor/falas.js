@@ -15,6 +15,9 @@ export const FONTES_FALAS = [
   { id: 'poder360', nome: 'Poder360', tipo: 'imprensa', url: 'https://www.poder360.com.br/feed/' },
   { id: 'metropoles', nome: 'Metrópoles · Política', tipo: 'imprensa', url: 'https://www.metropoles.com/politica/feed' },
   { id: 'carta', nome: 'CartaCapital · Política', tipo: 'imprensa', url: 'https://www.cartacapital.com.br/politica/feed/' },
+  // só para o acervo de notícias usado pelas análises mensais (não entram como falas)
+  { id: 'camara-not', nome: 'Agência Câmara', tipo: 'legislativo', url: 'https://www.camara.leg.br/noticias/rss/ultimas-noticias', soNoticia: true },
+  { id: 'senado-not', nome: 'Agência Senado', tipo: 'legislativo', url: 'https://www12.senado.leg.br/noticias/rss', soNoticia: true },
 ];
 
 // Pastas: rótulo e expressões que as identificam no texto (sem acentos, minúsculas).
@@ -103,8 +106,9 @@ async function textoDiscurso(url) {
   return corpo ? semTags(corpo[1]) : '';
 }
 
-export async function coletarFalas(anteriores = [], ministros = {}) {
+export async function coletarFalas(anteriores = [], ministros = {}, noticiasAnt = []) {
   const status = [], novos = [];
+  const acervo = new Map(noticiasAnt.map(x => [x.id, x]));
   const conhecidos = new Map(anteriores.map(x => [x.id, x]));
   await pool(FONTES_FALAS, 6, async f => {
     const t0 = Date.now();
@@ -113,6 +117,9 @@ export async function coletarFalas(anteriores = [], ministros = {}) {
       let n = 0;
       for (const it of itens) {
         const txt = `${it.titulo}. ${it.resumo}`;
+        const nid = idDe(it.url || it.titulo);
+        if (!acervo.has(nid)) acervo.set(nid, { id: nid, titulo: it.titulo, url: it.url, data: it.data || new Date().toISOString(), resumo: corta(it.resumo, 300), fonte: f.id, fonteNome: f.nome });
+        if (f.soNoticia) continue;
         const oficial = f.tipo === 'oficial';
         if (oficial) aprendeMinistros(`${it.titulo}. ${it.resumo}`, ministros);
         // na imprensa, o ator precisa estar no título e acompanhado de um verbo de fala
@@ -134,5 +141,7 @@ export async function coletarFalas(anteriores = [], ministros = {}) {
   await pool(semTexto, 3, async x => { try { const t = await textoDiscurso(x.url); if (t) { x.texto = corta(t, 12000); x.resumo = corta(t, 420); } } catch {} });
   const limite = Date.now() - 45 * 864e5;
   const todos = [...conhecidos.values()].filter(x => new Date(x.data).getTime() >= (x.fonte === 'planalto' ? limite - 135 * 864e5 : limite)).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 1200);
-  return { itens: todos, status, novos: novos.length, ministros };
+  const lim2 = Date.now() - 100 * 864e5;
+  const noticias = [...acervo.values()].filter(x => new Date(x.data).getTime() >= lim2).sort((a, b) => b.data.localeCompare(a.data)).slice(0, 20000);
+  return { itens: todos, status, novos: novos.length, ministros, noticias };
 }

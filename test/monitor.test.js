@@ -54,3 +54,45 @@ test('IA: material com evidências identificadas', async () => {
   assert.match(m.texto, /A1 \|.*Decreto nº 1/);
   assert.equal(m.evidencias.F1.url, 'https://x/1');
 });
+
+test('análises mensais: edições, fechamento e índice', async () => {
+  const { mkdtemp, readFile } = await import('node:fs/promises');
+  const os = await import('node:os'); const path = await import('node:path');
+  process.env.ANALISES_SEMENTES = await mkdtemp(path.join(os.tmpdir(), 'sem-'));
+  const { gerarAnalises } = await import('../server/analises/edicoes.js?t=' + Date.now());
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'anl-'));
+  const hoje = new Date(Date.now() - 3 * 3600e3), iso = hoje.toISOString();
+  const mesAnt = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 5).toISOString();
+  const estado = {
+    falas: { itens: [{ titulo: 'Lula anuncia programa contra o crime organizado', url: 'https://x/1', data: iso, atores: ['Presidente Lula'], fonteTipo: 'oficial', fonteNome: 'Planalto' }, { titulo: 'Ministro fala sobre petróleo e diesel', url: 'https://x/0', data: mesAnt, atores: ['Ministro(a)'], fonteTipo: 'oficial', fonteNome: 'Planalto' }] },
+    noticias: { itens: [{ titulo: 'Copom mantém juros e Selic', url: 'https://x/2', data: iso, fonteNome: 'Agência' }, { titulo: 'Trump anuncia tarifa contra o Brasil', url: 'https://x/3', data: iso, fonteNome: 'Agência' }] },
+    atos: { itens: [{ titulo: 'Decreto nº 1', tipo: 'Decreto', orgao: 'Presidência', data: iso.slice(0, 10), ementa: 'governo digital' }] },
+    votosgov: { a: { id: 'a', data: iso, vitoria: true, orient: 'Sim', descricao: 'x' }, b: { id: 'b', data: iso, vitoria: false, orient: 'Não', descricao: 'y' } },
+    composicao: { camara: { membros: [{ partido: 'PT' }, { partido: 'PL' }, { partido: 'MDB' }], historico: { eventos: [] } }, senado: { membros: [{ partido: 'PT' }], eventos: [] } },
+  };
+  await gerarAnalises(estado, dir);
+  const idx = JSON.parse(await readFile(path.join(dir, 'analises', 'indice.json'), 'utf8'));
+  for (const sub of ['historia', 'atores', 'foresight', 'geopolitica', 'teoria']) assert.ok(idx.subsecoes[sub].edicoes.length >= 1, sub);
+  const id = iso.slice(0, 7);
+  const fs = JSON.parse(await readFile(path.join(dir, 'analises', 'foresight', id + '.json'), 'utf8'));
+  assert.equal(fs.status, 'parcial');
+  assert.equal(fs.indicadores.find(i => /vitória/.test(i.rotulo)).valor, 50);
+  assert.ok(fs.narrativa.sintese.length > 20);
+  const geo = JSON.parse(await readFile(path.join(dir, 'analises', 'geopolitica', id + '.json'), 'utf8'));
+  assert.ok(geo.blocos.find(b => b.id === 'pressao').linhas.length === 1);
+  const hist = JSON.parse(await readFile(path.join(dir, 'analises', 'historia', id + '.json'), 'utf8'));
+  assert.equal(hist.registro.ptCamara, 1);
+  // o mês anterior foi acompanhado (há dados até o dia 15) e é fechado
+  const ant = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 15).toISOString().slice(0, 7);
+  const fechada = JSON.parse(await readFile(path.join(dir, 'analises', 'foresight', ant + '.json'), 'utf8'));
+  assert.equal(fechada.status, 'fechada');
+  delete process.env.ANALISES_SEMENTES;
+});
+
+test('edições de novembro de 2026 no repositório', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const sub of ['historia', 'atores', 'foresight', 'geopolitica', 'teoria']) {
+    const e = JSON.parse(await readFile(new URL(`../web/analises/${sub}/2026-11.json`, import.meta.url), 'utf8'));
+    assert.equal(e.status, 'fechada'); assert.ok(e.narrativa.sintese.length > 100); assert.ok(e.blocos.length >= 2);
+  }
+});

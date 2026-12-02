@@ -16,7 +16,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* tema e tamanho do texto antes da pintura, para não piscar */try{var t=localStorage.getItem('tema'),f=localStorage.getItem('fonte');if(t)document.documentElement.dataset.theme=t;if(f)document.documentElement.dataset.fs=f;if(localStorage.getItem('menu')==='recolhido')document.documentElement.classList.add('nav-min')}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
@@ -74,9 +74,12 @@
     <div class="side-head"><span>Menu</span><button type="button" class="side-min" id="navMin" title="Recolher o menu" aria-label="Recolher o menu"><svg class="i" aria-hidden="true"><use href="#i-collapse"/></svg></button></div>
     <div class="nav-g">Apresentação</div>
     <a href="#inicio" title="Início"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
-    <div class="nav-g">Resultado de 2026</div>
-    <a href="#mapa" title="Mapa 2026"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Mapa 2026</span></a>
-    <a href="#perfil" title="Perfil do voto"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Perfil do voto</span></a>
+    <div class="nav-g">Análise</div>
+    <a href="#historia" title="Série histórica"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Série histórica</span></a>
+    <a href="#atores" title="Atores"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg><span>Atores</span></a>
+    <a href="#foresight" title="Conjuntura e foresight"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg><span>Conjuntura e foresight</span></a>
+    <a href="#geopolitica" title="Geopolítica e soberania"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span>Geopolítica e soberania</span></a>
+    <a href="#teoria" title="Estado, plataformas e método"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Estado, plataformas e método</span></a>
     <div class="nav-g">Poder Executivo</div>
     <a href="#falas" title="Discursos e eventos"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><span>Discursos e eventos</span><i class="live-dot" aria-hidden="true"></i></a>
     <a href="#atos" title="Atos normativos"><svg class="i" aria-hidden="true"><use href="#i-scroll"/></svg><span>Atos normativos</span><i class="live-dot" aria-hidden="true"></i></a>
@@ -84,12 +87,6 @@
     <a href="#congresso" title="Composição de forças"><svg class="i" aria-hidden="true"><use href="#i-seats"/></svg><span>Composição de forças</span></a>
     <a href="#composicao" title="Composição e mudanças"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg><span>Composição e mudanças</span><i class="live-dot" aria-hidden="true"></i></a>
     <a href="#legislativo" title="Sessões e tramitação"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>Sessões e tramitação</span><i class="live-dot" aria-hidden="true"></i></a>
-    <div class="nav-g">Análise</div>
-    <a href="#historia" title="Série histórica"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Série histórica</span></a>
-    <a href="#atores" title="Atores"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg><span>Atores</span></a>
-    <a href="#foresight" title="Conjuntura e foresight"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg><span>Conjuntura e foresight</span></a>
-    <a href="#geopolitica" title="Geopolítica e soberania"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span>Geopolítica e soberania</span></a>
-    <a href="#teoria" title="Estado, plataformas e método"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Estado, plataformas e método</span></a>
     <div class="nav-g">Estratégia</div>
     <a href="#politicas" title="Políticas"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Políticas</span></a>
     <a href="#metas" title="Metas e riscos"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Metas e riscos</span></a>
@@ -97,7 +94,10 @@
     <div class="nav-g">Consultar</div>
     <a href="#busca" title="Buscar no manual"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar no manual</span></a>
     <a href="#documentos" title="Documentos"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Documentos</span></a>
-  </nav>
+    <div class="nav-g">Resultado de 2026</div>
+    <a href="#mapa" title="Mapa 2026"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Mapa 2026</span></a>
+    <a href="#perfil" title="Perfil do voto"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Perfil do voto</span></a>
+</nav>
   <div class="scrim" aria-hidden="true"></div>
   <div class="content">
     <main id="app" tabindex="-1"></main>
@@ -110,8 +110,9 @@
 <div id="tip" class="tip" role="tooltip"></div>
 <script src="data/data.js"></script>
 <script src="data/manual.js"></script>
-<script src="assets/monitor.js?v=2"></script>
-<script src="assets/app.js?v=5"></script>
+<script src="assets/monitor.js?v=3"></script>
+<script src="assets/analises.js?v=1"></script>
+<script src="assets/app.js?v=6"></script>
 <script src="assets/ui.js?v=1" defer></script>
 <script src="assets/runtime.js?v=1" defer></script>
 <script src="assets/pwa.js?v=1" defer></script>

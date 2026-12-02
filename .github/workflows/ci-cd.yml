@@ -81,7 +81,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write   # para guardar no repositório as análises mensais fechadas
       pages: write
       id-token: write
     concurrency:
@@ -112,6 +112,20 @@ jobs:
         run: |
           node server/monitor/run.js .monitor || true
           mkdir -p web/monitor && cp .monitor/*.json web/monitor/ 2>/dev/null || true
+      - name: Guardar no repositório as análises mensais fechadas
+        if: github.event_name != 'pull_request'
+        run: |
+          node server/analises/arquivar.js .monitor web/analises
+          if [ -n "$(git status --porcelain web/analises)" ]; then
+            git config user.name "sismografo-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add web/analises
+            git commit -m "Análises mensais: arquivar edições fechadas"
+            git pull --rebase origin main && git push origin HEAD:main || echo "não foi possível arquivar agora; tenta de novo na próxima coleta"
+          fi
+      - name: Publicar as análises (edições em andamento e índice da biblioteca)
+        run: |
+          mkdir -p web/analises && cp -r .monitor/analises/. web/analises/ 2>/dev/null || true
       - uses: actions/cache/save@v4
         if: always()
         with:

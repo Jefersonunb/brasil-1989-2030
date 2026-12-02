@@ -120,6 +120,13 @@ export function createApp({ monitor = null } = {}) {
     res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }).send(txt);
   });
 
+  // análises mensais: as geradas pelo servidor; as do repositório saem pelos arquivos estáticos
+  app.get(/^\/analises\/(indice|[a-z]+\/\d{4}-\d{2})\.json$/, async (req, res, next) => {
+    if (!monitor) return next();
+    try { const txt = await readFile(path.join(monitor.dir, req.path.slice(1)), 'utf8'); res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }).send(txt); }
+    catch { next(); }
+  });
+
   /* ---------- front-end estático ---------- */
   app.use(express.static(WEB_DIR, {
     extensions: ['html'],

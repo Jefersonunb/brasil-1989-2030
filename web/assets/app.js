@@ -73,12 +73,12 @@
 
   /* ---------- módulos (usados na página inicial e no histórico) ---------- */
   const MODS = [
+    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Poder Executivo · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
     ['Congresso', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
-    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região']]],
-    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
     ['Consultar', 'rosa', [['busca', 'search', 'Buscar no manual', 'Procure qualquer termo nas 148 páginas'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
+    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região']]],
   ];
   const MODINFO = {}; MODS.forEach(([, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c }; }));
   const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -593,6 +593,7 @@
     document.querySelectorAll('.sidebar a, .top-docs').forEach(a => { const on = a.getAttribute('href') === '#' + (views[v] ? v : 'inicio'); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     hideTip();
     fn(arg);
+    if (window.SISMO?.analise && (window.SISMO.SUBS_ANALISE || []).includes(v)) window.SISMO.analise(v);
     remember(views[v] ? v : 'inicio');
     document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
     if (v !== 'politicas') window.scrollTo({ top: 0 });

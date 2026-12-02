@@ -137,3 +137,24 @@ export async function coletarAgenda() {
   out.votacoes.sort((a, b) => String(b.data).localeCompare(String(a.data)));
   return { ...out, status };
 }
+
+/* ---------------- votações nominais no plenário da Câmara e orientação do governo ---------------- */
+// Vitória do governo: orientou Sim e o resultado foi aprovado, ou orientou Não e foi rejeitado.
+export async function coletarVotosGoverno(cache = {}) {
+  const dias = Object.keys(cache).length ? 12 : 45;
+  const vs = (await getJSON(`${CD}/votacoes?idOrgao=180&dataInicio=${hojeBR(-dias)}&dataFim=${hojeBR()}&itens=200&ordem=DESC&ordenarPor=dataHoraRegistro`)).dados;
+  const novos = vs.filter(v => !cache[v.id]);
+  await pool(novos, 4, async v => {
+    const o = (await getJSON(`${CD}/votacoes/${v.id}/orientacoes`)).dados || [];
+    const gov = o.find(x => /^governo$/i.test(String(x.siglaPartidoBloco).trim()));
+    const m = String(v.descricao || '').match(/Sim:\s*(\d+);\s*N[ãa]o:\s*(\d+)/i);
+    const resultado = v.aprovacao === 1 ? true : v.aprovacao === 0 ? false : m ? +m[1] > +m[2] : null;
+    const orient = gov ? String(gov.orientacaoVoto || '').trim() : '';
+    let vitoria = null;
+    if (resultado !== null && /^sim$/i.test(orient)) vitoria = resultado; else if (resultado !== null && /^n[ãa]o$/i.test(orient)) vitoria = !resultado;
+    cache[v.id] = { id: v.id, data: v.dataHoraRegistro || v.data, descricao: corta(v.descricao, 240), nominal: o.length > 0, orient, resultado, vitoria, placar: m ? `${m[1]} x ${m[2]}` : null };
+  });
+  const lim = hojeBR(-400);
+  for (const k of Object.keys(cache)) if (String(cache[k].data).slice(0, 10) < lim) delete cache[k];
+  return cache;
+}

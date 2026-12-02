@@ -1,0 +1,275 @@
+{
+ "id": "2026-11",
+ "sub": "geopolitica",
+ "titulo": "Geopolítica e soberania · novembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-11-01",
+  "ate": "2026-11-30"
+ },
+ "dias": 30,
+ "geradoEm": "2026-12-02T16:11:11.733Z",
+ "base": {
+  "documentos": 89,
+  "noticias": 14,
+  "falas": 23,
+  "atos": 52,
+  "votacoes": 11
+ },
+ "anterior": null,
+ "indicadores": [
+  {
+   "rotulo": "Frente externa mais presente",
+   "valor": "Mercosul e União Europeia",
+   "anterior": null,
+   "variacao": null,
+   "nota": "5 menções"
+  },
+  {
+   "rotulo": "Notícias de pressão dos EUA",
+   "valor": 0,
+   "anterior": null,
+   "variacao": null,
+   "nota": "tarifas, sanções, vistos, ingerência"
+  },
+  {
+   "rotulo": "Falas do governo sobre política externa",
+   "valor": 5,
+   "anterior": null,
+   "variacao": null
+  },
+  {
+   "rotulo": "Menções a soberania",
+   "valor": 4,
+   "anterior": null,
+   "variacao": null
+  }
+ ],
+ "blocos": [
+  {
+   "id": "frentes",
+   "titulo": "Frentes da política externa no mês",
+   "tipo": "barras",
+   "campo": "mencoes",
+   "rotulo": "nome",
+   "linhas": [
+    {
+     "nome": "Mercosul e União Europeia",
+     "mencoes": 5,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Brasil quer aproximar Mercosul de mercados do Caribe e América Central",
+       "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-11/brasil-quer-aproximar-mercosul-de-mercados-do-caribe-e-america-central",
+       "data": "2026-11-27T20:57:00.000Z",
+       "fonte": "Agência Brasil · Internacional"
+      },
+      {
+       "titulo": "Decreto nº 13.172 de 16/11/2026 — Promulga o Protocolo sobre Transferência de Pessoas Sujeitas a Regimes Especiais (Complementar ao Acordo sobre Transferência de Pessoas Condenadas entre os Esta",
+       "url": "https://legis.senado.leg.br/norma/44427661",
+       "data": "2026-11-16",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "Venezuela e vizinhos",
+     "mencoes": 5,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Decreto nº 13.176 de 27/11/2026 — Autoriza a nomeação de candidatos aprovados e não classificados dentro do quantitativo de vagas originalmente previsto nos concursos públicos para o provimento ",
+       "url": "https://legis.senado.leg.br/norma/44479282",
+       "data": "2026-11-27",
+       "fonte": "Presidência da República"
+      },
+      {
+       "titulo": "Decreto nº 13.172 de 16/11/2026 — Promulga o Protocolo sobre Transferência de Pessoas Sujeitas a Regimes Especiais (Complementar ao Acordo sobre Transferência de Pessoas Condenadas entre os Esta",
+       "url": "https://legis.senado.leg.br/norma/44427661",
+       "data": "2026-11-16",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "BRICS e Sul Global",
+     "mencoes": 5,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Declaração do presidente Lula distribuída à imprensa após reunião com o presidente das Filipinas, Ferdinand Marcos Jr.",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/declaracao-do-presidente-lula-distribuida-a-imprensa-apos-reuniao-com-o-presidente-das-filipinas-ferdinand-marcos-jr",
+       "data": "2026-11-14T05:22:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Ásia-Pacífico",
+     "mencoes": 4,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Declaração à imprensa do presidente Lula no fechamento da missão oficial às Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/declaracao-a-imprensa-do-presidente-lula-no-fechamento-da-missao-oficial-as-filipinas",
+       "data": "2026-11-15T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "China",
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Decreto nº 13.154 de 06/11/2026 — Promulga o Acordo de Coprodução Cinematográfica entre o Governo da República Federativa do Brasil e o Governo da República Popular da China, firmado em Pequim, ",
+       "url": "https://legis.senado.leg.br/norma/44364082",
+       "data": "2026-11-06",
+       "fonte": "Presidência da República"
+      }
+     ]
+    },
+    {
+     "nome": "Oriente Médio e energia",
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Médicos Sem Fronteiras condena ataque que matou 2 funcionários em Gaza",
+       "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-11/medicos-sem-fronteiras-condena-ataque-que-matou-2-funcionarios-em-gaza",
+       "data": "2026-11-28T19:02:00.000Z",
+       "fonte": "Agência Brasil · Internacional"
+      }
+     ]
+    },
+    {
+     "nome": "Rússia e Ucrânia",
+     "mencoes": 1,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Estados Unidos",
+     "mencoes": 0,
+     "anterior": null,
+     "variacao": null,
+     "evidencias": []
+    }
+   ]
+  },
+  {
+   "id": "pressao",
+   "titulo": "Pressão dos EUA: candidatos à linha do tempo",
+   "tipo": "lista",
+   "linhas": [],
+   "nota": "Notícias do mês que combinam EUA com tarifa, sanção, vistos, ingerência ou soberania. A equipe decide o que entra na linha do tempo do manual."
+  },
+  {
+   "id": "falasExt",
+   "titulo": "O governo falando de política externa",
+   "tipo": "lista",
+   "linhas": [
+    {
+     "titulo": "Declaração à imprensa do presidente Lula no fechamento da missão oficial às Filipinas",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/declaracao-a-imprensa-do-presidente-lula-no-fechamento-da-missao-oficial-as-filipinas",
+     "data": "2026-11-15T15:00:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    },
+    {
+     "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+     "data": "2026-11-14T15:00:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    },
+    {
+     "titulo": "Declaração do presidente Lula distribuída à imprensa após reunião com o presidente das Filipinas, Ferdinand Marcos Jr.",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/declaracao-do-presidente-lula-distribuida-a-imprensa-apos-reuniao-com-o-presidente-das-filipinas-ferdinand-marcos-jr",
+     "data": "2026-11-14T05:22:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    },
+    {
+     "titulo": "Discurso do presidente Lula na Cúpula de Líderes sobre Florestas durante a COP31, na Turquia",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-cupula-de-lideres-sobre-florestas-durante-a-cop31-na-turquia",
+     "data": "2026-11-01T15:00:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    },
+    {
+     "titulo": "Discurso do presidente Lula na sessão de abertura da Cúpula de Líderes da COP31, na Turquia",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-sessao-abertura-da-cupula-de-lideres-da-cop31-na-turquia",
+     "data": "2026-11-01T15:00:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2026-12-02T15:00:00Z",
+  "sintese": "Novembro foi um mês de diplomacia ativa e pressão contida. Lula esteve na Cúpula de Líderes da COP31, na Turquia, e na 49ª Cúpula da ASEAN, nas Filipinas, e o governo trabalhou para aproximar o Mercosul dos mercados do Caribe e da América Central. Com os EUA, o principal fato foi a presença de Flávio Bolsonaro em território americano, mas o governo Trump não endossou sua pretensão de liderar o país, e as eleições de meio de mandato americanas, em 3 de novembro, adicionaram incerteza à relação.",
+  "leitura": [
+   "Ásia-Pacífico e Sul Global: a viagem às Filipinas e o discurso na ASEAN reforçam a diversificação de parceiros descrita na Seção 1.9 do manual.",
+   "Clima: a COP31 manteve o Brasil no centro da agenda de florestas, pouco antes de a temporada de incêndios na Amazônia exigir uma comitiva do governo federal ao Pará, no início de dezembro.",
+   "EUA: não houve tarifa, sanção ou ato formal novo no mês. O risco do manual (reconhecimento de autoridade paralela ou sanções ligadas à eleição) segue latente, com Eduardo Bolsonaro, Alexandre Ramagem e agora Flávio Bolsonaro nos EUA.",
+   "Energia: a guerra no Golfo manteve o Brent perto de US$ 110, e a política externa e a política de preços de combustíveis seguem ligadas."
+  ],
+  "implicacoes": [
+   "Manter o canal direto com Trump e evitar dar ao \"governo no exílio\" a escala de um conflito bilateral (cenários da Seção 7.7).",
+   "Usar a agenda de diversificação (ASEAN, Mercosul–Caribe, China) como colchão contra novas tarifas americanas.",
+   "Acompanhar o Departamento de Estado: qualquer ato formal sobre a eleição brasileira acende o sinal externo-político do manual."
+  ],
+  "autor": "Equipe Sismógrafo · edição inaugural"
+ },
+ "fontes": [
+  {
+   "titulo": "Governo Trump não pretende apoiar Flávio Bolsonaro como líder brasileiro, diz agência",
+   "url": "https://www.folhape.com.br/politica/governo-trump-nao-pretende-apoiar-flavio-bolsonaro-como-lider/521770/",
+   "data": "2026-10-31",
+   "fonte": "Folha de Pernambuco / Reuters"
+  },
+  {
+   "titulo": "Avanço democrata nas midterms pode limitar Trump na relação com o Brasil",
+   "url": "https://mais.opovo.com.br/jornal/politica/2026/11/03/avanco-democrata-nas-midterms-pode-limitar-trump-na-relacao-com-o-brasil.html",
+   "data": "2026-11-03",
+   "fonte": "O Povo"
+  },
+  {
+   "titulo": "Fluxo de petróleo em Ormuz segue baixo e pressiona diesel no Brasil",
+   "url": "https://www.novacana.com/noticias/fluxo-de-petroleo-em-ormuz-segue-baixo-e-pressiona-diesel-no-brasil",
+   "data": "2026-11-01",
+   "fonte": "NovaCana / CNN Brasil"
+  },
+  {
+   "titulo": "Petróleo sobe após novos ataques a navios no Estreito de Ormuz",
+   "url": "https://www.moneytimes.com.br/?p=1424404",
+   "data": "2026-11-11",
+   "fonte": "Money Times"
+  }
+ ],
+ "nota": "Edição inaugural. Os indicadores vêm do modelo do Sismógrafo, que começou a coletar no fim de novembro: as contagens de menções cobrem sobretudo as falas oficiais do mês e as notícias dos últimos dias; as votações, os atos e a composição do Congresso cobrem o mês inteiro. O texto foi redigido pela equipe com base nesses dados e nas fontes listadas ao fim."
+}

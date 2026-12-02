@@ -1,0 +1,288 @@
+{
+ "id": "2026-11",
+ "sub": "historia",
+ "titulo": "Série histórica · novembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-11-01",
+  "ate": "2026-11-30"
+ },
+ "dias": 30,
+ "geradoEm": "2026-12-02T16:11:11.689Z",
+ "base": {
+  "documentos": 89,
+  "noticias": 14,
+  "falas": 23,
+  "atos": 52,
+  "votacoes": 11
+ },
+ "anterior": null,
+ "indicadores": [
+  {
+   "rotulo": "Taxa de vitória do governo (Câmara)",
+   "valor": 100,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "%",
+   "nota": "meta do manual: acima de 75% · 11 votações"
+  },
+  {
+   "rotulo": "Esquerda na Câmara (em exercício)",
+   "valor": 125,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "deputados",
+   "nota": "meta 2030: cerca de 170"
+  },
+  {
+   "rotulo": "Base ampliada na Câmara (esquerda + MDB + PSD)",
+   "valor": 211,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "deputados",
+   "nota": "maioria absoluta: 257"
+  },
+  {
+   "rotulo": "Trocas de partido no mês",
+   "valor": 1,
+   "anterior": null,
+   "variacao": null
+  }
+ ],
+ "blocos": [
+  {
+   "id": "registro",
+   "titulo": "Registro mensal do mandato",
+   "tipo": "serie",
+   "linhas": [
+    {
+     "mes": "2026-11",
+     "ptCamara": 66,
+     "esqCamara": 125,
+     "baseCamara": 211,
+     "plCamara": 98,
+     "ptSenado": 9,
+     "esqSenado": 17,
+     "taxaVitoria": 100,
+     "votacoes": 11,
+     "trocas": 1,
+     "movimentos": 16,
+     "falasPresidente": 22,
+     "decretos": 47,
+     "mps": 5
+    }
+   ],
+   "colunas": [
+    [
+     "taxaVitoria",
+     "Vitória do governo (%)"
+    ],
+    [
+     "esqCamara",
+     "Esquerda na Câmara"
+    ],
+    [
+     "baseCamara",
+     "Base ampliada na Câmara"
+    ],
+    [
+     "plCamara",
+     "PL na Câmara"
+    ],
+    [
+     "esqSenado",
+     "Esquerda no Senado"
+    ],
+    [
+     "trocas",
+     "Trocas de partido"
+    ],
+    [
+     "movimentos",
+     "Entradas e saídas"
+    ],
+    [
+     "falasPresidente",
+     "Falas do presidente"
+    ],
+    [
+     "decretos",
+     "Decretos"
+    ],
+    [
+     "mps",
+     "Medidas provisórias"
+    ]
+   ]
+  },
+  {
+   "id": "votacoes",
+   "titulo": "Votações nominais com orientação do governo",
+   "tipo": "votacoes",
+   "linhas": [
+    {
+     "id": "2394518-60",
+     "data": "2026-11-25T17:35:56",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei nº 4.887, de 2023, adotado pela relatora da Comissão de Previdência, Assistência Social, Infância, Adolescência e Família. Sim: 320; Não: 102; Total: 422.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "320 x 102"
+    },
+    {
+     "id": "2332174-59",
+     "data": "2026-11-24T17:52:28",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei nº 1.969, de 2022, da Comissão de Direitos Humanos, Minorias e Igualdade Racial. Sim: 292; Não: 147; Abstenção: 2; Total: 441.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "292 x 147"
+    },
+    {
+     "id": "2655570-60",
+     "data": "2026-11-24T00:35:14",
+     "descricao": "Mantido o texto. Sim: 319; Não: 127; Abstenção: 1; Total: 447.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "319 x 127"
+    },
+    {
+     "id": "2655570-57",
+     "data": "2026-11-24T00:12:26",
+     "descricao": "Mantido o texto. Sim: 310; Não: 132; Total: 442.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "310 x 132"
+    },
+    {
+     "id": "2655570-53",
+     "data": "2026-11-23T23:54:54",
+     "descricao": "Mantido o texto. Sim: 333; Não: 138; Abstenção: 1; Total: 472.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "333 x 138"
+    },
+    {
+     "id": "2655570-50",
+     "data": "2026-11-23T23:26:45",
+     "descricao": "Rejeitada a Emenda de Plenário nº 38. Sim: 172; Não: 282; Abstenção: 2; Total: 456.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "172 x 282"
+    },
+    {
+     "id": "2655570-47",
+     "data": "2026-11-23T23:13:43",
+     "descricao": "Rejeitada a Emenda de Plenário nº 23. Sim: 146; Não: 315; Abstenção: 1; Total: 462.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "146 x 315"
+    },
+    {
+     "id": "2655570-41",
+     "data": "2026-11-23T22:44:11",
+     "descricao": "Rejeitadas as Emendas de Plenário. Sim: 129; Não: 319; Abstenção: 4; Total: 452.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "129 x 319"
+    },
+    {
+     "id": "2655570-39",
+     "data": "2026-11-23T22:33:44",
+     "descricao": "Aprovado o Projeto de Lei Complementar nº 299, de 2026, ressalvados os destaques. Sim: 353; Não: 128; Abstenção: 5; Total: 486.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "353 x 128"
+    },
+    {
+     "id": "2655570-30",
+     "data": "2026-11-23T20:43:37",
+     "descricao": "Rejeitado o Requerimento. Sim: 127; Não: 347; Abstenção: 7; Total: 481.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "127 x 347"
+    },
+    {
+     "id": "2655708-8",
+     "data": "2026-11-23T19:45:46",
+     "descricao": "Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 318; Não: 135; Abstenção: 6; Total: 459.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "318 x 135"
+    }
+   ]
+  }
+ ],
+ "registro": {
+  "mes": "2026-11",
+  "ptCamara": 66,
+  "esqCamara": 125,
+  "baseCamara": 211,
+  "plCamara": 98,
+  "ptSenado": 9,
+  "esqSenado": 17,
+  "taxaVitoria": 100,
+  "votacoes": 11,
+  "trocas": 1,
+  "movimentos": 16,
+  "falasPresidente": 22,
+  "decretos": 47,
+  "mps": 5
+ },
+ "narrativa": {
+  "em": "2026-12-02T15:00:00Z",
+  "sintese": "Primeiro registro mensal da série do mandato 2027–2030. Em novembro, o governo venceu 11 das 11 votações nominais em que orientou a bancada na Câmara. Também houve uma troca de partido e 16 entradas e saídas de titulares e suplentes, entre elas a de José Guimarães (PT-CE), que deixou a Câmara para assumir um ministério, e a de Wellington Dias (PT-PI), substituído no Senado por Jussara Lima (PSD). O Executivo publicou 47 decretos, muitos de desapropriação para reforma agrária e territórios quilombolas, e 5 medidas provisórias.",
+  "leitura": [
+   "A série começa no fim da legislatura de 2023–2027: os números de composição mudam por completo em 1º de fevereiro, quando tomam posse os eleitos em 2026.",
+   "Base ampliada (esquerda, MDB e PSD) em exercício: 211 deputados, abaixo da maioria absoluta de 257. As vitórias do mês dependeram do centro, o que confirma o desenho de coalizão do manual (Seções 3.2 e 9.3).",
+   "Medidas provisórias de novembro: alíquotas do Imposto Seletivo para 2027 (MP 1.399), prorrogação do Auxílio Gás do Povo (MP 1.400), contratos temporários na administração (MP 1.401) e dois créditos extraordinários, para Minas e Energia (R$ 11 bilhões) e para Meio Ambiente, Desenvolvimento Social e Povos Indígenas (MPs 1.402 e 1.403).",
+   "Morte de Eunício Oliveira (MDB-CE), ex-presidente do Senado, em 30 de novembro: abre uma vaga na bancada do Ceará na reta final da legislatura."
+  ],
+  "implicacoes": [
+   "A meta de taxa de vitória acima de 75% (Seção 11.5) passa a ser medida todo mês; a primeira leitura real da nova Câmara virá em fevereiro e março de 2027.",
+   "A saída de deputados e senadores para o ministério reduz a bancada do campo no Congresso; o efeito deve ser compensado pela coalizão com o centro."
+  ],
+  "autor": "Equipe Sismógrafo · edição inaugural"
+ },
+ "fontes": [
+  {
+   "titulo": "De autoria do Executivo, PEC da Segurança Pública é aprovada por unanimidade no Senado Federal",
+   "url": "https://agenciagov.ebc.com.br/noticias/202611/pec-da-seguranca-publica-e-aprovada-por-unanimidade-no-senado-federal",
+   "data": "2026-11-03",
+   "fonte": "Agência Gov"
+  },
+  {
+   "titulo": "Partidos que declararam apoio à reeleição de Motta representam 70% dos eleitos",
+   "url": "https://www.oliberal.com/politica/partidos-que-declararam-apoio-a-reeleicao-de-motta-representam-70-dos-eleitos-1.1191013",
+   "data": "2026-11-05",
+   "fonte": "O Liberal / Estadão Conteúdo"
+  },
+  {
+   "titulo": "Morre Eunício Oliveira, deputado federal e ex-presidente do Senado",
+   "url": "https://agenciabrasil.ebc.com.br/politica",
+   "data": "2026-11-30",
+   "fonte": "Agência Brasil"
+  }
+ ],
+ "nota": "Edição inaugural. Os indicadores vêm do modelo do Sismógrafo, que começou a coletar no fim de novembro: as contagens de menções cobrem sobretudo as falas oficiais do mês e as notícias dos últimos dias; as votações, os atos e a composição do Congresso cobrem o mês inteiro. O texto foi redigido pela equipe com base nesses dados e nas fontes listadas ao fim."
+}

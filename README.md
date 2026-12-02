@@ -26,6 +26,20 @@ O **Sismógrafo** é a aplicação de análise de conjuntura política federal p
 | CTIS e PICAPS | Trajetória, matriz de contribuição por eixo, ciclo da inteligência cooperativa, agenda e riscos | Anexo A |
 | Documentos | Manual completo em PDF e em Word | Todo o documento |
 
+## Análises mensais
+
+As cinco subseções de **Análise** (Série histórica, Atores, Conjuntura e foresight, Geopolítica e soberania, Estado, plataformas e método) atualizam seus modelos todo mês:
+
+| Subseção | O que o modelo do mês calcula |
+| --- | --- |
+| Série histórica | Registro mensal do mandato: taxa de vitória do governo nas votações nominais da Câmara, bancadas em exercício (PT, esquerda, base ampliada, PL), trocas de partido, entradas e saídas, falas do presidente, decretos e MPs |
+| Atores | Visibilidade de cada ator do Índice de Poder Estratégico no mês, IPE ajustado (75% manual + 25% visibilidade), peso das redes e forças em exercício no Congresso |
+| Conjuntura e foresight | Atenção a cada sinal de alerta do manual, coalizão medida pelas votações, pressão sobre os cenários, forças motrizes e sinais fracos com evidência |
+| Geopolítica e soberania | Frentes da política externa, notícias de pressão dos EUA (candidatas à linha do tempo), falas do governo sobre política externa |
+| Estado, plataformas e método | Emendas e orçamento, patrimonialismo e clientelismo, integridade, plataformas, IA e governo digital, e os atos ligados a esses eixos |
+
+A edição do mês corrente é refeita a cada 6 horas no contêiner (e a cada coleta na versão online) e fica marcada como *em andamento*; no primeiro dia de cada mês, a edição do mês anterior é fechada e não muda mais. As edições fechadas são guardadas no repositório (`web/analises/`) pelo próprio fluxo do GitHub Actions. Cada subseção mostra no alto a análise mais completa e atual (a do mês em andamento a partir do 10º dia; antes disso, a última fechada) e, abaixo, a **biblioteca** com todas as edições, filtrável por período, e a base do manual (outubro de 2026). Com `ANTHROPIC_API_KEY` configurada, o texto de cada edição é escrito pela IA; sem ela, por regras.
+
 ## Monitores ao vivo
 
 Os módulos marcados como *ao vivo* leem fontes oficiais e jornalísticas e se atualizam sozinhos:

@@ -6,7 +6,7 @@ const SHELL = 'shell-' + BUILD;
 const RUNTIME = 'runtime-' + BUILD;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/style.css?v=6', 'assets/app.js?v=5', 'assets/monitor.js?v=2', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=1',
+  'assets/style.css?v=7', 'assets/app.js?v=6', 'assets/monitor.js?v=3', 'assets/analises.js?v=1', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=1',
   'data/data.js', 'data/manual.js',
   'assets/icons/sismografo-icon-192.png', 'assets/icons/sismografo-icon-512.png', 'assets/icons/sismografo-favicon-32.png',
   'assets/fonts/archivo-latin-700-normal.woff2', 'assets/fonts/archivo-latin-800-normal.woff2',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
   if (path.includes('/api/') || path.includes('/docs/') || req.headers.has('range')) return;
 
   // Página e dados: rede primeiro, cache se estiver sem conexão.
-  if (req.mode === 'navigate' || path.endsWith('version.json') || path.includes('/data/') || path.includes('/monitor/')) {
+  if (req.mode === 'navigate' || path.endsWith('version.json') || path.includes('/data/') || path.includes('/monitor/') || path.includes('/analises/')) {
     e.respondWith((async () => {
       try {
         const res = await fetch(req);

@@ -1,0 +1,404 @@
+{
+ "id": "2026-11",
+ "sub": "atores",
+ "titulo": "Atores e poder · novembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-11-01",
+  "ate": "2026-11-30"
+ },
+ "dias": 30,
+ "geradoEm": "2026-12-02T16:11:11.702Z",
+ "base": {
+  "documentos": 89,
+  "noticias": 14,
+  "falas": 23,
+  "atos": 52,
+  "votacoes": 11
+ },
+ "anterior": null,
+ "indicadores": [
+  {
+   "rotulo": "Ator mais visível no mês",
+   "valor": "Governo Lula",
+   "anterior": null,
+   "variacao": null,
+   "nota": "17 menções"
+  },
+  {
+   "rotulo": "Peso da rede conservadora",
+   "valor": 42.6,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "%",
+   "nota": "manual: 44.3%"
+  },
+  {
+   "rotulo": "Câmara: esquerda em exercício",
+   "valor": 125,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "deputados"
+  },
+  {
+   "rotulo": "Senado: esquerda em exercício",
+   "valor": 17,
+   "anterior": null,
+   "variacao": null,
+   "unidade": "senadores"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "ipe",
+   "titulo": "Índice de Poder Estratégico ajustado pelo mês",
+   "tipo": "ipe",
+   "linhas": [
+    {
+     "nome": "Governo Lula",
+     "ipe": 100,
+     "rede": "progressista",
+     "mencoes": 17,
+     "sensiveis": 3,
+     "evidencias": [
+      {
+       "titulo": "🔴 Lula acompanha o Ato Brasil pela Igualdade Racial 2026",
+       "url": "https://www.youtube.com/watch?v=JQGMvg-j1ig",
+       "data": "2026-11-30T20:34:24.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Presidente Lula participa do Ato Brasil pela Igualdade Racial",
+       "url": "https://www.youtube.com/watch?v=PYQz0d1BOho",
+       "data": "2026-11-30T20:31:30.000Z",
+       "fonte": "Lula (YouTube)"
+      }
+     ],
+     "visibilidade": 100,
+     "ipeMes": 100,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Big techs",
+     "ipe": 90,
+     "rede": "conservadora",
+     "mencoes": 1,
+     "sensiveis": 1,
+     "evidencias": [
+      {
+       "titulo": "Pronunciamento do presidente Lula à nação",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/pronunciamento-do-presidente-lula-a-nacao",
+       "data": "2026-11-08T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "visibilidade": 6,
+     "ipeMes": 69,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Mercado",
+     "ipe": 73,
+     "rede": "disputa",
+     "mencoes": 4,
+     "sensiveis": 1,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na cerimônia de entrega de cartas credenciais de embaixadores estrangeiros",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-cerimonia-de-entrega-de-cartas-credenciais-de-embaixadores-estrangeiros",
+       "data": "2026-11-24T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "visibilidade": 24,
+     "ipeMes": 61,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "EUA (Trump)",
+     "ipe": 77,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 58,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Centrão",
+     "ipe": 71,
+     "rede": "disputa",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 53,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Independentes",
+     "ipe": 71,
+     "rede": "disputa",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 53,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "STF/TSE",
+     "ipe": 65,
+     "rede": "disputa",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 49,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Bolsonarismo",
+     "ipe": 61,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 46,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Mídia tradicional",
+     "ipe": 55,
+     "rede": "disputa",
+     "mencoes": 2,
+     "sensiveis": 0,
+     "evidencias": [
+      {
+       "titulo": "Declaração à imprensa do presidente Lula no fechamento da missão oficial às Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/declaracao-a-imprensa-do-presidente-lula-no-fechamento-da-missao-oficial-as-filipinas",
+       "data": "2026-11-15T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na 49ª Reunião de Cúpula da ASEAN, nas Filipinas",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/11/discurso-do-presidente-lula-na-49a-reuniao-de-cupula-da-asean-nas-filipinas",
+       "data": "2026-11-14T15:00:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "visibilidade": 12,
+     "ipeMes": 44,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Direita digital",
+     "ipe": 56,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 42,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "PT",
+     "ipe": 56,
+     "rede": "progressista",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 42,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Agro",
+     "ipe": 54,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 41,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Evangélicos",
+     "ipe": 53,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 40,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Gov. de direita",
+     "ipe": 47,
+     "rede": "conservadora",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 35,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Movimentos",
+     "ipe": 36,
+     "rede": "progressista",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 27,
+     "anterior": null,
+     "delta": null
+    },
+    {
+     "nome": "Esquerda aliada",
+     "ipe": 23,
+     "rede": "progressista",
+     "mencoes": 0,
+     "sensiveis": 0,
+     "evidencias": [],
+     "visibilidade": 0,
+     "ipeMes": 17,
+     "anterior": null,
+     "delta": null
+    }
+   ],
+   "nota": "IPE do mês = 75% do IPE do manual (Seção 6.1) + 25% da visibilidade no noticiário e nas falas do mês (0 a 100). É uma atualização experimental, para leitura de tendência."
+  },
+  {
+   "id": "redes",
+   "titulo": "Peso das redes de atores",
+   "tipo": "redes",
+   "linhas": [
+    {
+     "rede": "progressista",
+     "peso": 23.9,
+     "manual": 21.8
+    },
+    {
+     "rede": "conservadora",
+     "peso": 42.6,
+     "manual": 44.3
+    },
+    {
+     "rede": "disputa",
+     "peso": 33.5,
+     "manual": 33.9
+    }
+   ]
+  },
+  {
+   "id": "casas",
+   "titulo": "Forças em exercício no Congresso",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Casa",
+    "Esquerda",
+    "Centro",
+    "Direita",
+    "Total"
+   ],
+   "linhas": [
+    [
+     "Câmara",
+     125,
+     284,
+     104,
+     513
+    ],
+    [
+     "Senado",
+     17,
+     48,
+     15,
+     81
+    ]
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2026-12-02T15:00:00Z",
+  "sintese": "O Governo Lula foi o ator mais presente no mês, puxado pela agenda externa (COP31 e ASEAN), pela PEC da Segurança e pelos primeiros nomes do novo ministério: Trabuco na Fazenda e Alckmin na Segurança Pública. O Centrão ganhou centralidade com a corrida pela presidência da Câmara, em que Hugo Motta reuniu partidos que somam 361 deputados eleitos. O bolsonarismo passou a operar a partir dos EUA, com Flávio Bolsonaro, mas sem o endosso do governo Trump, e o PL, maior bancada, chegou ao fim do mês dividido.",
+  "leitura": [
+   "Centrão: a reeleição de Motta é o principal ativo do grupo para 2027–2028. O apoio de 15 partidos, incluindo a federação PT-PCdoB-PV, dá ao governo um canal de negociação, mas também aumenta o preço do centro.",
+   "Bolsonarismo e PL: a fuga de Flávio Bolsonaro desloca o centro de gravidade do bolsonarismo para o exterior. No Congresso, o PL adiou a decisão sobre a Mesa e vai consultar os 121 deputados eleitos, sinal de disputa interna pela herança.",
+   "EUA (Trump): o governo americano acolheu Flávio, mas evitou uma nova crise com o Brasil; as eleições de meio de mandato de 3 de novembro podem limitar a margem de Trump.",
+   "Esquerda no Congresso em exercício: 125 deputados e 17 senadores. Na nova legislatura, a federação PT-PCdoB-PV terá 88 deputados e o PT 10 senadores (bancadas eleitas, Seção 3.2 do manual)."
+  ],
+  "implicacoes": [
+   "Negociar com Motta e com os partidos do centro a partilha de comissões antes de fevereiro, aproveitando a divisão do PL.",
+   "Tratar o \"governo no exílio\" como problema de política externa e de segurança da informação, sem amplificá-lo (Seção 7.7).",
+   "Reavaliar a matriz de atores do manual se o Centrão mantiver o ganho de peso por dois ou três meses seguidos."
+  ],
+  "autor": "Equipe Sismógrafo · edição inaugural"
+ },
+ "fontes": [
+  {
+   "titulo": "Partidos que declararam apoio à reeleição de Motta representam 70% dos eleitos",
+   "url": "https://www.oliberal.com/politica/partidos-que-declararam-apoio-a-reeleicao-de-motta-representam-70-dos-eleitos-1.1191013",
+   "data": "2026-11-05",
+   "fonte": "O Liberal / Estadão Conteúdo"
+  },
+  {
+   "titulo": "Em crise, PL adia decisão sobre Hugo Motta e consulta bancada de 121 deputados",
+   "url": "https://www.diariodocentrodomundo.com.br/pl-adia-decisao-apoio-hugo-motta-camara-2/",
+   "data": "2026-11-14",
+   "fonte": "Diário do Centro do Mundo"
+  },
+  {
+   "titulo": "Novo lança Paulo Martins contra Hugo Motta na disputa pela presidência da Câmara",
+   "url": "https://muitainformacao.com.br/politica/novo-lanca-paulo-martins-contra-hugo-motta-na-disputa-pela-presidencia-da-camara/",
+   "data": "2026-11-18",
+   "fonte": "Muita Informação"
+  },
+  {
+   "titulo": "Governo Trump não pretende apoiar Flávio Bolsonaro como líder brasileiro, diz agência",
+   "url": "https://www.folhape.com.br/politica/governo-trump-nao-pretende-apoiar-flavio-bolsonaro-como-lider/521770/",
+   "data": "2026-10-31",
+   "fonte": "Folha de Pernambuco / Reuters"
+  },
+  {
+   "titulo": "Avanço democrata nas midterms pode limitar Trump na relação com o Brasil",
+   "url": "https://mais.opovo.com.br/jornal/politica/2026/11/03/avanco-democrata-nas-midterms-pode-limitar-trump-na-relacao-com-o-brasil.html",
+   "data": "2026-11-03",
+   "fonte": "O Povo"
+  },
+  {
+   "titulo": "Alckmin vai comandar o Ministério da Segurança Pública",
+   "url": "https://agenciabrasil.ebc.com.br/politica",
+   "data": "2026-11-30",
+   "fonte": "Agência Brasil"
+  }
+ ],
+ "nota": "Edição inaugural. Os indicadores vêm do modelo do Sismógrafo, que começou a coletar no fim de novembro: as contagens de menções cobrem sobretudo as falas oficiais do mês e as notícias dos últimos dias; as votações, os atos e a composição do Congresso cobrem o mês inteiro. O texto foi redigido pela equipe com base nesses dados e nas fontes listadas ao fim."
+}

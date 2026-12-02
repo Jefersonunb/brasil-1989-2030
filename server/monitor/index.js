@@ -3,18 +3,19 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import path from 'node:path';
 import { coletarFalas } from './falas.js';
 import { coletarAtos } from './atos.js';
-import { coletarComposicao, coletarAgenda } from './congresso.js';
+import { coletarComposicao, coletarAgenda, coletarVotosGoverno } from './congresso.js';
 import { analisar, analisarTexto } from './modelo.js';
+import { gerarAnalises } from '../analises/edicoes.js';
 import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
 export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'ia', 'status'];
-export const INTERVALOS = { falas: 10, agenda: 20, atos: 30, composicao: 60 }; // minutos
+export const INTERVALOS = { falas: 10, agenda: 20, atos: 30, composicao: 60, analises: 360 }; // minutos
 
 export class Monitor {
   constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }
   async iniciar() {
     await mkdir(path.join(this.dir, 'estado'), { recursive: true });
-    for (const k of ['falas', 'atos', 'composicao', 'agenda']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
+    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
     this.status = (await this.ler('status.json')) || this.status;
     this.status.fontes ||= {}; this.status.tarefas ||= {};
   }
@@ -24,9 +25,14 @@ export class Monitor {
 
   async tarefa(nome) {
     const t0 = Date.now(); let r;
-    if (nome === 'falas') {
+    if (nome === 'analises') {
+      const log = await gerarAnalises(this.estado, this.dir);
+      r = { status: [{ id: 'analises', nome: 'Análises mensais (5 subseções)', ok: true, itens: log.length }] };
+    } else if (nome === 'falas') {
       const ant = this.estado.falas || {};
-      r = await coletarFalas(ant.itens || [], ant.ministros || {});
+      r = await coletarFalas(ant.itens || [], ant.ministros || {}, this.estado.noticias?.itens || []);
+      this.estado.noticias = { itens: r.noticias };
+      await this.gravar('estado/noticias.json', this.estado.noticias);
       r.itens.forEach(x => { x.analise ||= analisarTexto(`${x.titulo}. ${x.resumo || ''} ${x.texto ? x.texto.slice(0, 4000) : ''}`); });
       this.estado.falas = { itens: r.itens, ministros: r.ministros };
       await this.gravar('estado/falas.json', this.estado.falas);
@@ -39,6 +45,8 @@ export class Monitor {
       await this.gravar('atos.json', { atualizadoEm: new Date().toISOString(), itens: r.itens });
     } else if (nome === 'agenda') {
       r = await coletarAgenda();
+      try { this.estado.votosgov = await coletarVotosGoverno(this.estado.votosgov || {}); await this.gravar('estado/votosgov.json', this.estado.votosgov); r.status.push({ id: 'cd-votos', nome: 'Câmara · orientação do governo nas votações do plenário', ok: true, itens: Object.keys(this.estado.votosgov).length }); }
+      catch (e) { r.status.push({ id: 'cd-votos', nome: 'Câmara · orientação do governo nas votações do plenário', ok: false, erro: String(e.message || e) }); }
       r.eventos.forEach(e => e.pauta.forEach(i => { i.analise = analisarTexto(i.ementa || ''); }));
       r.proposicoes.forEach(p => { p.analise = analisarTexto(p.ementa || ''); });
       const { status, ...dados } = r;
