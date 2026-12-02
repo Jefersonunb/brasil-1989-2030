@@ -261,7 +261,7 @@
       <p class="lead">Entrevistas, discursos e declarações do presidente, do vice e dos ministros, reunidos da página de discursos da Presidência, dos canais oficiais e da imprensa. Um modelo de regras explícitas lê esse material e aponta tendências, janelas de oportunidade, questões sensíveis e possibilidades de parceria.</p>
       <div id="lb"></div><div id="fx"><p class="muted">Carregando…</p></div>`;
     const render = async () => {
-      const [F, A] = await Promise.all([mon('falas'), mon('analise')]);
+      const [F, A, IA, ST, srv] = await Promise.all([mon('falas'), mon('analise'), mon('ia'), mon('status'), modoServidor()]);
       barraStatus($('#lb'), ['falas'], F);
       if (!F || !A) { $('#fx').innerHTML = semDados(); return; }
       const sete = F.itens.filter(f => Date.now() - new Date(f.data) < 7 * 864e5);
@@ -273,7 +273,8 @@
           <div class="st">${icon('landmark', 'si')}<b>${pres}</b><span>do presidente</span><small>em 7 dias</small></div>
           <div class="st">${icon('users', 'si')}<b>${mins}</b><span>de ministros</span><small>${Object.keys(F.ministros || {}).length} ministros identificados</small></div>
           <div class="st">${icon('up', 'si')}<b>${A.temas.filter(t => t.tendencia === 'alta' || t.tendencia === 'em evidência').length}</b><span>temas em alta</span><small>contra as 3 semanas anteriores</small></div></div>
-        <h2>Leitura do modelo</h2>
+        ${blocoIA(IA, ST?.ia, srv)}
+        <h2>${IA ? 'Sinais por regras' : 'Leitura do modelo'}</h2>
         <div class="sig-grid">${sinal('janelas', 'Janelas de oportunidade', 'bulb', 'Anúncios, programas e propostas em temas de política pública.')}${sinal('sensiveis', 'Questões sensíveis', 'alert', 'Crises, críticas, conflitos e pressões que pedem atenção.')}${sinal('parcerias', 'Possibilidades de parceria', 'link', 'Acordos e cooperação com estados, municípios, setor privado e outros países.')}</div>
         ${A.cruzadas.length ? `<div class="card cruz"><h3>${icon('target')}Janelas reforçadas pelo Congresso e pelos atos</h3><p class="muted sm">Temas em que o governo está falando e que, ao mesmo tempo, estão na pauta do Congresso ou em atos publicados nas duas últimas semanas.</p><div class="cz">${A.cruzadas.slice(0, 8).map(c => `<div>${tchip(c.tema)}<span><b>${c.falas}</b> falas em 7 dias · <b>${c.pauta}</b> itens em pauta · <b>${c.atos}</b> atos</span></div>`).join('')}</div></div>` : ''}
         <div class="grid g2"><div class="card"><h3 style="margin-top:0">Tendências por tema</h3><div class="tend">${A.temas.filter(t => t.n28).map(t => { const [ic, rot, cl] = TEND[t.tendencia] || TEND['estável']; return `<div class="tr"><div class="tr-n">${tchip(t.id)}</div><div class="tr-b"><i style="width:${t.n7 / maxT * 100}%"></i></div><b>${t.n7}</b><span class="badge ${cl}">${icon(ic)}${rot}${t.tendencia === 'alta' || t.tendencia === 'queda' ? ` ${t.variacao > 0 ? '+' : ''}${t.variacao}%` : ''}</span></div>`; }).join('')}</div><p class="muted sm">Barras: falas nos últimos 7 dias. A tendência compara com a média das 3 semanas anteriores.</p></div>
@@ -288,6 +289,7 @@
           <input type="search" id="fQ" placeholder="Buscar nas falas" aria-label="Buscar nas falas"></div>
         <div id="feed"></div>
         <p class="src">Fontes: ${linkExt('https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos', 'Planalto, discursos e pronunciamentos')}, CanalGov e canal de Lula no YouTube, Agência Gov, Agência Brasil e imprensa (g1, Folha, Poder360, Metrópoles, CartaCapital). Da imprensa entram só as matérias cujo título traz a fala de um integrante do governo.</p>`;
+      $('#iaUp')?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; b.lastChild.textContent = 'Gerando…'; await fetch('api/monitor/atualizar?quais=ia', { method: 'POST' }).catch(() => {}); setTimeout(() => { delete memo.ia; delete memo.status; render(); }, 25000); });
       $('#fx').querySelectorAll('[data-mais]').forEach(b => b.addEventListener('click', () => { b.closest('.sig').classList.add('aberto'); b.remove(); }));
       $('#fx').querySelectorAll('.chips .chip').forEach(b => b.addEventListener('click', () => { $('#fQ').value = b.dataset.q; feed(); $('#fQ').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
       const feed = () => {
@@ -297,9 +299,27 @@
           <h3>${linkExt(f.url, esc(f.titulo))}</h3>${f.resumo ? `<p>${esc(corta(f.resumo, 300))}</p>` : ''}<div class="mt">${f.atores.map(x => `<span class="pill">${esc(x)}</span>`).join('')}${temasDe(f)}</div></article>`; }).join('') + (xs.length > 200 ? `<p class="muted">Mostrando 200 de ${xs.length}. Use os filtros para refinar.</p>` : '') : '<p class="muted">Nenhuma fala com esses filtros.</p>';
       };
       ['#fA', '#fTi', '#fTe', '#fF'].forEach(s => $(s).addEventListener('change', feed)); $('#fQ').addEventListener('input', feed);
-      feed();
+      feed(); dicas($('#fx'));
     };
     await render(); vigiar('falas', render, 2 * 60e3);
+  }
+
+  /* briefing analítico por IA (quando o servidor ou a coleta online têm uma chave configurada) */
+  function blocoIA(IA, st, srv) {
+    if (!IA) return st && st.ligada === false ? '' : (st && st.ok === false ? `<div class="card aviso">${icon('alert')}<div><b>O briefing por IA falhou na última tentativa.</b> ${esc(st.erro || '')}</div></div>` : '');
+    const ev = ids => (ids || []).map(id => { const e = IA.evidencias?.[id]; if (!e) return ''; const r = `${esc(e.titulo)}${e.data ? ' · ' + dt(e.data) : ''}`; return e.url ? `<a class="evd" href="${esc(e.url)}" target="_blank" rel="noopener" data-tip="${r}">${esc(id)}</a>` : `<span class="evd" data-tip="${r}">${esc(id)}</span>`; }).join('');
+    const pol = n => n && /^10\.\d$/.test(n) ? `<a class="tchip pri" href="#politicas/s${n.replace('.', '-')}">Política <b>${esc(n)}</b></a>` : '';
+    const grav = g => ({ alta: 'no', media: 'live', 'média': 'live', baixa: 'mute' }[norm(g)] || 'mute');
+    const dir = d => ({ alta: ['up', 'Em alta', 'ok'], queda: ['down', 'Em queda', 'no'] }[norm(d)] || ['arrow', 'Estável', 'mute']);
+    return `<h2 class="ia-h">Briefing analítico <span class="badge ia">IA</span></h2>
+      <div class="card ia-card"><p class="ia-s">${esc(IA.sintese || '')}</p>
+        <p class="muted sm">Gerado ${ago(IA.geradoEm)} (${dt(IA.geradoEm)}) por ${esc(IA.modelo)} a partir de ${IA.base?.falas || 0} falas, ${IA.base?.pauta || 0} itens de pauta, ${IA.base?.atos || 0} atos e ${IA.base?.congresso || 0} mudanças no Congresso. Os códigos levam às evidências; confira antes de usar.${srv ? ` <button class="lnk" id="iaUp">${icon('refresh')}Gerar novo briefing</button>` : ''}</p></div>
+      <div class="sig-grid ia-grid">
+        <div class="card sig sig-janelas"><h3>${icon('bulb')}Janelas de oportunidade</h3><ol>${(IA.janelas || []).map(j => `<li><b>${esc(j.titulo)}</b> ${pol(j.politica)}<span class="ia-t">${esc(j.porque)}</span>${j.acao ? `<span class="ia-a"><b>Ação:</b> ${esc(j.acao)}</span>` : ''}<span class="mt">${ev(j.evidencias)}</span></li>`).join('') || '<li class="muted">Nenhuma apontada.</li>'}</ol></div>
+        <div class="card sig sig-sensiveis"><h3>${icon('alert')}Questões sensíveis</h3><ol>${(IA.sensiveis || []).map(j => `<li><b>${esc(j.titulo)}</b> <span class="badge ${grav(j.gravidade)}">${esc(j.gravidade || '')}</span><span class="ia-t">${esc(j.risco)}</span>${j.resposta ? `<span class="ia-a"><b>Resposta:</b> ${esc(j.resposta)}</span>` : ''}<span class="mt">${ev(j.evidencias)}</span></li>`).join('') || '<li class="muted">Nenhuma apontada.</li>'}</ol></div>
+        <div class="card sig sig-parcerias"><h3>${icon('link')}Possibilidades de parceria</h3><ol>${(IA.parcerias || []).map(j => `<li><b>${esc(j.com_quem)}</b>${j.tema ? ` · ${esc(j.tema)}` : ''}<span class="ia-t">${esc(j.porque)}</span>${j.primeiro_passo ? `<span class="ia-a"><b>Primeiro passo:</b> ${esc(j.primeiro_passo)}</span>` : ''}<span class="mt">${ev(j.evidencias)}</span></li>`).join('') || '<li class="muted">Nenhuma apontada.</li>'}</ol></div></div>
+      <div class="grid g2"><div class="card"><h3 style="margin-top:0">Tendências</h3><ul class="ia-tend">${(IA.tendencias || []).map(t => { const [ic, rot, cl] = dir(t.direcao); return `<li><div><b>${esc(t.tema)}</b> <span class="badge ${cl}">${icon(ic)}${rot}</span></div><span class="ia-t">${esc(t.leitura)}</span><span class="mt">${ev(t.evidencias)}</span></li>`; }).join('')}</ul></div>
+        <div class="card"><h3 style="margin-top:0">Para vigiar nos próximos dias</h3><ul class="ia-v">${(IA.vigiar || []).map(v => `<li>${esc(v)}</li>`).join('')}</ul></div></div>`;
   }
 
   /* ================= Executivo · atos normativos ================= */

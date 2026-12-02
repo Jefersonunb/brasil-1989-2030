@@ -104,6 +104,8 @@ jobs:
         env:
           INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
           INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IA_MODELO: ${{ vars.IA_MODELO }}
         run: |
           node server/monitor/run.js .monitor || true
           mkdir -p web/monitor && cp .monitor/*.json web/monitor/ 2>/dev/null || true

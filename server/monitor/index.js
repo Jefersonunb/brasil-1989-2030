@@ -5,8 +5,9 @@ import { coletarFalas } from './falas.js';
 import { coletarAtos } from './atos.js';
 import { coletarComposicao, coletarAgenda } from './congresso.js';
 import { analisar, analisarTexto } from './modelo.js';
+import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
-export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'status'];
+export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'ia', 'status'];
 export const INTERVALOS = { falas: 10, agenda: 20, atos: 30, composicao: 60 }; // minutos
 
 export class Monitor {
@@ -60,6 +61,23 @@ export class Monitor {
     // o modelo agregado é refeito a cada coleta
     await this.gravar('analise.json', analisar({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {} }));
     this.status.atualizadoEm = new Date().toISOString();
+    await this.gravar('status.json', this.status);
+    if (nome === 'falas') await this.briefing();
+  }
+  // briefing por IA: no máximo um a cada IA_INTERVALO_MIN minutos (padrão: 120)
+  async briefing(forcar = false) {
+    if (!iaLigada()) { this.status.ia = { ligada: false }; return; }
+    const ultimo = this.status.ia?.em ? new Date(this.status.ia.em).getTime() : 0;
+    if (!forcar && Date.now() - ultimo < IA_INTERVALO_MIN() * 60e3 - 30e3) return;
+    const t0 = Date.now();
+    try {
+      const b = await gerarBriefing({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {}, composicao: this.estado.composicao || {} });
+      await this.gravar('ia.json', b);
+      this.status.ia = { ligada: true, ok: true, em: b.geradoEm, modelo: b.modelo, ms: Date.now() - t0, intervaloMin: IA_INTERVALO_MIN() };
+    } catch (e) {
+      this.status.ia = { ligada: true, ok: false, em: new Date().toISOString(), modelo: IA_MODELO(), erro: String(e.message || e), intervaloMin: IA_INTERVALO_MIN() };
+      console.error('[monitor] ia:', e.message || e);
+    }
     await this.gravar('status.json', this.status);
   }
   async executar(nomes = Object.keys(INTERVALOS)) {

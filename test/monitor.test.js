@@ -45,3 +45,12 @@ test('API do monitor sem coleta ligada', async () => {
   assert.equal((await get('/api/monitor/atualizar', 'POST')).status, 503);
   srv.close();
 });
+
+test('IA: material com evidências identificadas', async () => {
+  const { montarMaterial } = await import('../server/monitor/ia.js');
+  const agora = Date.now();
+  const m = montarMaterial({ falas: [{ titulo: 'Lula anuncia programa', url: 'https://x/1', data: new Date(agora).toISOString(), atores: ['Presidente Lula'], tipo: 'Discurso', fonteNome: 'Planalto' }], atos: [{ titulo: 'Decreto nº 1', tipo: 'Decreto', orgao: 'Presidência', data: new Date(agora).toISOString().slice(0, 10), ementa: 'x' }] }, agora);
+  assert.match(m.texto, /F1 \|.*Lula anuncia programa/);
+  assert.match(m.texto, /A1 \|.*Decreto nº 1/);
+  assert.equal(m.evidencias.F1.url, 'https://x/1');
+});

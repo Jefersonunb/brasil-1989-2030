@@ -16,6 +16,7 @@ services:
       - PORT=8080
       - INLABS_EMAIL=${INLABS_EMAIL:-}   # acesso gratuito ao DOU (portarias e INs)
       - INLABS_SENHA=${INLABS_SENHA:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}   # briefing por IA (opcional)
     volumes:
       - sismografo-dados:/app/dados-monitor   # histórico dos monitores
 

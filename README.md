@@ -41,6 +41,13 @@ No contêiner, o próprio servidor coleta continuamente (botão **Atualizar agor
 
 **O modelo de análise** usa regras explícitas e verificáveis: dicionários de temas ligados às políticas 10.1 a 10.7 do manual e de sinais (oportunidade, sensibilidade, parceria). A tendência compara a média diária dos últimos 7 dias com a das 3 semanas anteriores; cada marcação mostra os termos que a justificaram, e as "janelas reforçadas" cruzam o que o governo fala com a pauta do Congresso e os atos publicados. O código está em `server/monitor/modelo.js`.
 
+**Briefing analítico por IA (opcional).** Com uma chave da API da Anthropic, o Sismógrafo gera, a cada 2 horas, um briefing que lê as falas, a pauta do Congresso, as votações, os atos e as mudanças na composição, cruza com as sete políticas do manual e aponta síntese, tendências, janelas de oportunidade (com ação sugerida), questões sensíveis (com gravidade e resposta), parcerias (com primeiro passo) e o que vigiar. Cada item cita as evidências coletadas (F = fala, P = pauta, A = ato, C = Congresso), com link. Sem chave, valem só os sinais por regras.
+
+- no contêiner: `-e ANTHROPIC_API_KEY=sk-ant-...` (opcionais: `-e IA_MODELO=claude-opus-5-5` e `-e IA_INTERVALO_MIN=60`);
+- na versão online: segredo `ANTHROPIC_API_KEY` em *Settings → Secrets and variables → Actions* (e, se quiser, a variável `IA_MODELO`).
+
+O modelo padrão é `claude-sonnet-5-5`. Cada briefing envia cerca de 10 mil tokens de material; com o intervalo padrão, são 12 briefings por dia em cada lugar onde a chave estiver configurada.
+
 **Portarias e instruções normativas.** A Imprensa Nacional bloqueia a leitura automatizada da página do DOU. O acesso oficial para isso é o [INLABS](https://inlabs.in.gov.br), gratuito, com cadastro. Depois de se cadastrar:
 
 - no contêiner, acrescente `-e INLABS_EMAIL=seu@email -e INLABS_SENHA=suasenha` ao `docker run`;
@@ -120,7 +127,8 @@ Disponível quando a aplicação roda no servidor (Docker ou `npm start`):
 | `GET /api/busca?q=termo` | Busca no texto do manual |
 | `GET /monitor/{falas,atos,composicao,agenda,analise,status}.json` | Dados dos monitores (o mesmo formato publicado no GitHub Pages) |
 | `GET /api/monitor/status` | Situação de cada fonte e de cada coleta |
-| `POST /api/monitor/atualizar?quais=falas,atos,agenda,composicao` | Inicia uma coleta imediata (no máximo uma por minuto) |
+| `POST /api/monitor/atualizar?quais=falas,atos,agenda,composicao` | Inicia uma coleta imediata (no máximo uma por minuto); `?quais=ia` gera um novo briefing |
+| `GET /monitor/ia.json` | Último briefing por IA, quando ligado |
 
 ## Integração contínua
 
