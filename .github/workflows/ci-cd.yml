@@ -81,8 +81,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - name: Gerar version.json
-        run: printf '{"commit":"%s","builtAt":"%s","origem":"github-pages"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > web/version.json
+      - name: Gerar version.json e carimbar o service worker
+        run: |
+          printf '{"commit":"%s","builtAt":"%s","origem":"github-pages"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > web/version.json
+          sed -i "s/__BUILD__/${GITHUB_SHA}/" web/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

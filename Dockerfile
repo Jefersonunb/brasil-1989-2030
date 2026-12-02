@@ -22,6 +22,7 @@ COPY server ./server
 COPY web ./web
 # version.json é o mesmo arquivo que o GitHub Pages publica: os dois espelhos mostram o commit.
 RUN printf '{"commit":"%s","builtAt":"%s","origem":"docker"}\n' "$GIT_SHA" "$BUILD_DATE" > web/version.json \
+ && sed -i "s/__BUILD__/${GIT_SHA}/" web/sw.js \
  && chown -R node:node /app
 USER node
 EXPOSE 8080

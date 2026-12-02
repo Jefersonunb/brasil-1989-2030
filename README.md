@@ -29,7 +29,7 @@ A mesma aplicação roda em dois lugares, a partir do mesmo código e do mesmo c
 | Onde | Endereço | O que inclui |
 | --- | --- | --- |
 | Online (GitHub Pages) | https://jefersonunb.github.io/brasil-1989-2030/ | Front-end completo, dados e documentos |
-| Local (Docker Desktop) | http://localhost:8080 | Front-end completo, dados, documentos e a API em `/api` |
+| Local (Docker Desktop) | http://localhost:18090 | Front-end completo, dados, documentos e a API em `/api` |
 
 O rodapé da aplicação informa onde ela está rodando e de qual versão (commit) veio, para conferir que os dois espelhos estão iguais.
 
@@ -38,17 +38,17 @@ O rodapé da aplicação informa onde ela está rodando e de qual versão (commi
 Com o Docker Desktop aberto, em um terminal:
 
 ```bash
-docker run -d --name brasil-1989-2030 -p 8080:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker run -d --name brasil-1989-2030 -p 18090:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
-Abra http://localhost:8080. O contêiner aparece no Docker Desktop, em **Containers**, onde pode ser parado, iniciado e acompanhado (o indicador de saúde fica verde quando a aplicação responde).
+Abra http://localhost:18090. A porta 18090 foi escolhida para não conflitar com outros serviços locais; se estiver ocupada, troque o primeiro número (por exemplo `-p 18095:8080`). O contêiner aparece no Docker Desktop, em **Containers**, onde pode ser parado, iniciado e acompanhado (o indicador de saúde fica verde quando a aplicação responde).
 
 Para atualizar para a versão mais recente publicada:
 
 ```bash
 docker pull ghcr.io/jefersonunb/brasil-1989-2030:latest
 docker rm -f brasil-1989-2030
-docker run -d --name brasil-1989-2030 -p 8080:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker run -d --name brasil-1989-2030 -p 18090:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
 ### A partir do código (Docker Compose)
@@ -64,9 +64,19 @@ docker compose up -d --build  # gera a imagem com o código desta pasta
 
 ```bash
 npm install
-npm start      # http://localhost:8080
+npm start      # http://localhost:8080 (ou PORT=18090 npm start)
 npm test       # testes da API e do servidor
 ```
+
+## Instalar como aplicativo
+
+A aplicação é um aplicativo web (PWA): pode ser instalada e funciona sem internet.
+
+- **Computador (Chrome ou Edge):** abra o endereço online ou o local e clique em **Instalar**, no cabeçalho, ou no ícone de instalação na barra de endereço. Ela passa a abrir em janela própria, com ícone no menu Iniciar, na área de trabalho ou no Dock.
+- **Android:** no Chrome, menu ⋮ → **Instalar aplicativo**.
+- **iPhone e iPad:** no Safari, botão Compartilhar → **Adicionar à Tela de Início**.
+
+Depois de aberta uma vez, a aplicação funciona sem conexão: páginas, dados, gráficos e textos ficam guardados no aparelho. Os documentos em PDF e Word continuam precisando de internet. Quando sai uma versão nova, aparece o aviso **Há uma nova versão da aplicação** com o botão **Atualizar**.
 
 ## API
 
@@ -96,6 +106,7 @@ O andamento fica na aba **Actions** do repositório. Pull requests só rodam os 
 ```
 web/                  front-end (o que o GitHub Pages publica)
   index.html          página da aplicação
+  manifest.webmanifest, sw.js   instalação e uso sem conexão (PWA)
   assets/             estilos, scripts, fontes e figuras
   data/               dados e texto do manual (JSON e JS)
   docs/               o manual em PDF e em Word

@@ -87,11 +87,22 @@ export function createApp() {
   api.use((req, res) => res.status(404).json({ error: 'Rota da API não encontrada' }));
   app.use('/api', api);
 
+  /* ---------- service worker ---------- */
+  // Sem carimbo de versão (execução com npm start), usa o horário de início do servidor,
+  // para que cada reinício publique um cache novo.
+  app.get('/sw.js', async (req, res, next) => {
+    try {
+      const src = await readFile(path.join(WEB_DIR, 'sw.js'), 'utf8');
+      const stamp = process.env.GIT_SHA && process.env.GIT_SHA !== 'local' ? process.env.GIT_SHA : 'dev-' + startedAt.getTime();
+      res.set({ 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }).send(src.replace('__BUILD__', stamp));
+    } catch (e) { next(e); }
+  });
+
   /* ---------- front-end estático ---------- */
   app.use(express.static(WEB_DIR, {
     extensions: ['html'],
     setHeaders(res, file) {
-      if (/\.(html|json)$/.test(file) || file.endsWith(path.join('data', 'data.js')) || file.endsWith(path.join('data', 'manual.js'))) res.set('Cache-Control', 'no-cache');
+      if (/\.(html|json|webmanifest)$/.test(file) || file.endsWith(path.join('data', 'data.js')) || file.endsWith(path.join('data', 'manual.js'))) res.set('Cache-Control', 'no-cache');
       else if (file.includes(`${path.sep}docs${path.sep}`)) res.set('Cache-Control', 'public, max-age=3600');
       else res.set('Cache-Control', 'public, max-age=86400');
     },

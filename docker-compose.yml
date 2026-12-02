@@ -1,4 +1,4 @@
-# Docker Desktop: `docker compose up -d` e abra http://localhost:8080
+# Docker Desktop: `docker compose up -d` e abra http://localhost:18090
 # Usa a imagem publicada no GitHub (mesma versão do site online).
 # Para gerar a imagem a partir do código desta pasta: `docker compose up -d --build`
 services:
@@ -10,7 +10,7 @@ services:
         GIT_SHA: local
     container_name: brasil-1989-2030
     ports:
-      - "8080:8080"
+      - "18090:8080"   # porta do computador : porta do contêiner
     restart: unless-stopped
     environment:
       - PORT=8080
