@@ -61,6 +61,9 @@ jobs:
       - id: date
         run: echo "now=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
+        env:
+          # sem o artefato de resumo do build: ele confunde o deploy-pages, que procura o artefato do Pages
+          DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
           platforms: linux/amd64,linux/arm64
