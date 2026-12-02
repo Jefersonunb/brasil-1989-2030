@@ -92,34 +92,35 @@
   views.inicio = () => {
     const r = D.resultado, t2 = r.turno2, t1 = r.turno1;
     const resumo = M.parts[0].sections[0];
-    const mapPaths = D.estados.map(e => `<path d="${e.path}" fill="${e.lula2t >= 50 ? (e.lula2t >= 60 ? '#0A8F3F' : '#3FAE62') : (e.lula2t <= 40 ? '#23409A' : '#7E9BD8')}"/>`).join('');
     const rec = store.get('recentes', []).filter(x => MODINFO[x.v]);
     app.innerHTML = `
       <section class="welcome" aria-label="Apresentação">
         <div class="w-in">
-          <span class="w-k">Observatório da conjuntura política federal · 2027–2030</span>
+          <span class="w-k">Observatório da conjuntura política federal · mandato 2027–2030</span>
           <h1 class="w-t">Sismógrafo<span>registra os abalos antes que derrubem a estrutura</span></h1>
-          <p class="w-sub">Depois da virada: governar, articular e preparar 2028 e 2030. Lula foi reeleito com ${nf(t2.lula.pct, 2)}% dos votos válidos. Aqui estão os dados, os sinais, os cenários e as estratégias do manual <i>Diagnóstico e estratégia para o campo democrático, 1989–2030</i>.</p>
-          <div class="w-cta"><a class="hbtn fill" href="#res0" id="goRes">Ler o resumo executivo</a><a class="hbtn line" href="#mapa">Explorar o resultado de 2026</a><a class="hbtn line" href="#busca">${icon('search')}Buscar no manual</a></div>
+          <p class="w-sub">Acompanha, de forma contínua, as falas do presidente e dos ministros, os atos do Executivo, o Congresso e o noticiário, e transforma esses sinais em tendências, alertas, cenários e estratégia. A base é o manual <i>Diagnóstico e estratégia para o campo democrático, 1989–2030</i>.</p>
+          <div class="w-cta"><a class="hbtn fill" href="#foresight">${icon('radar')}Análise do mês</a><a class="hbtn line" href="#falas">${icon('mic')}Discursos e eventos</a><a class="hbtn line" href="#legislativo">${icon('calendar')}Congresso hoje</a></div>
+          <p class="w-links"><a href="#res0" id="goRes">Resumo executivo do manual</a><span aria-hidden="true">·</span><a href="#busca">Buscar no manual</a><span aria-hidden="true">·</span><a href="#mapa">Resultado de 2026</a></p>
         </div>
-        <figure class="w-fig">
-          <svg class="w-map" viewBox="${D.meta.mapViewBox.join(' ')}" role="img" aria-label="Mapa do 2º turno de 2026 por unidade da Federação"><g stroke="var(--card)" stroke-width="1.6" stroke-linejoin="round">${mapPaths}</g></svg>
-          <figcaption><b>2º turno de 2026, por UF</b><span><i style="background:#3FAE62"></i>Lula à frente</span><span><i style="background:#7E9BD8"></i>Flávio à frente</span><span class="hf-n">Tom mais forte: margem acima de 10 pontos</span></figcaption>
+        <figure class="w-sismo" id="wSismo" aria-label="Sismograma da conjuntura">
+          <figcaption><b>Sismograma da conjuntura</b><span>atividade política nos últimos 30 dias</span></figcaption>
+          <div class="sg-plot"><svg viewBox="0 0 520 170" role="img" aria-label="Carregando"><path class="sg-base" d="M0 85 H520"/></svg></div>
+          <div class="sg-leg"><span><i class="l-doc"></i>volume de notícias e falas</span><span><i class="l-sens"></i>sinais sensíveis</span><span class="sg-pico"></span></div>
         </figure>
       </section>
       ${rec.length ? `<h2 class="h-sec">Continue de onde parou</h2><div class="recent">${rec.map(x => { const m = MODINFO[x.v]; return `<a class="rc" href="#${x.v}"><span class="rc-i c-${m.c}">${icon(m.i)}</span><span><b>${esc(m.t)}</b><small>${esc(m.s)} · ${ago(x.t)}</small></span></a>`; }).join('')}</div>` : ''}
-      <div class="stats" role="list">
-        <div class="st" role="listitem">${icon('chart', 'si')}<b>${nf(t2.lula.pct, 2)}%</b><span>Lula no 2º turno</span><small>${nf(t2.lula.votos)} votos</small></div>
-        <div class="st" role="listitem">${icon('target', 'si')}<b>${nf(t2.diferenca / 1e6, 1)} mi</b><span>de vantagem</span><small>margem superior à de 2022</small></div>
-        <div class="st" role="listitem">${icon('users', 'si')}<b>+${nf(r.ganhoEntreTurnos.lula / 1e6, 1)} mi</b><span>votos ganhos entre os turnos</span><small>Flávio: +${nf(r.ganhoEntreTurnos.flavio / 1e6, 1)} mi</small></div>
-        <div class="st" role="listitem">${icon('clock', 'si')}<b>${nf(t2.abstencao, 2)}%</b><span>abstenção no 2º turno</span><small>1º turno: ${nf(t1.abstencao, 2)}%</small></div>
+      <div class="stats" role="list" id="leituras">
+        <div class="st" role="listitem">${icon('landmark', 'si')}<b>—</b><span>Vitória do governo na Câmara</span><small>votações nominais do mês</small></div>
+        <div class="st" role="listitem">${icon('alert', 'si')}<b>—</b><span>Sinais de alerta em destaque</span><small>de 7 do manual</small></div>
+        <div class="st" role="listitem">${icon('mic', 'si')}<b>—</b><span>Falas do governo</span><small>últimos 7 dias</small></div>
+        <div class="st" role="listitem">${icon('scroll', 'si')}<b>—</b><span>Atos normativos</span><small>últimos 7 dias</small></div>
       </div>
       <div id="aoVivo"></div>
       ${MODS.map(([g, c, it]) => `<h2 class="h-sec">${g}</h2><div class="tiles">${it.map(([h, i, t, s]) => `<a class="tile c-${c}" href="#${h}">${icon(i, 'ti')}<b>${t}</b><span>${s}</span></a>`).join('')}</div>`).join('')}
       <h2 id="resH">Resumo executivo</h2>
       <div class="doc" id="res0">${resumo.html}</div>`;
     labelTables(app);
-    if (window.SISMO) window.SISMO.aoVivo(document.getElementById('aoVivo'));
+    if (window.SISMO) { window.SISMO.aoVivo(document.getElementById('aoVivo')); window.SISMO.heroVivo?.(document.getElementById('wSismo'), document.getElementById('leituras')); }
     document.getElementById('goRes').addEventListener('click', e => { e.preventDefault(); document.getElementById('resH').scrollIntoView({ behavior: 'smooth' }); });
   };
 

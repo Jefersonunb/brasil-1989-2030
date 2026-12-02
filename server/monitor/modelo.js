@@ -39,7 +39,7 @@ export function analisarTexto(txt) {
 }
 function palavras(txt) { return norm(txt).replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w)); }
 
-export function analisar({ falas = [], atos = [], agenda = {} }) {
+export function analisar({ falas = [], atos = [], agenda = {}, noticias = [] }) {
   const agora = Date.now(), D = 864e5;
   const fal = falas.map(f => ({ ...f, a: f.analise || analisarTexto(`${f.titulo}. ${f.resumo || ''} ${f.texto ? f.texto.slice(0, 4000) : ''}`) }));
   const rec = x => agora - new Date(x.data).getTime();
@@ -68,5 +68,10 @@ export function analisar({ falas = [], atos = [], agenda = {} }) {
   const atoresM = new Map();
   for (const f of fal.filter(f => rec(f) <= 14 * D)) for (const a of f.atores) { const o = atoresM.get(a) || { ator: a, n: 0, temas: {} }; o.n++; f.a.temas.forEach(t => { o.temas[t] = (o.temas[t] || 0) + 1; }); atoresM.set(a, o); }
   const atores = [...atoresM.values()].sort((a, b) => b.n - a.n).slice(0, 16).map(o => ({ ator: o.ator, n: o.n, temas: Object.entries(o.temas).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t) }));
-  return { geradoEm: new Date().toISOString(), base: { falas: fal.length, falas7: fal.filter(f => rec(f) <= 7 * D).length, atos: atos.length }, temas, emAlta, janelas: lista('janela'), sensiveis: lista('sensivel'), parcerias: lista('parceria'), cruzadas, atores, metodo: 'Regras explícitas: dicionários de temas ligados às políticas 10.1 a 10.7 do manual e de sinais (oportunidade, sensibilidade, parceria). Tendência compara a média diária dos últimos 7 dias com a das 3 semanas anteriores (alta ≥ +35%, queda ≤ −35%). Cada marcação mostra os termos que a justificam.' };
+  // sismograma: documentos por dia nos últimos 30 dias e quantos trazem sinais sensíveis
+  const dias = {}; const vistos = new Set();
+  for (const x of [...falas, ...noticias]) { if (!x.url || vistos.has(x.url)) continue; vistos.add(x.url); const d = new Date(new Date(x.data).getTime() - 3 * 3600e3).toISOString().slice(0, 10); if (agora - new Date(d + 'T12:00:00Z').getTime() > 30 * D) continue; const o = dias[d] ||= { d, docs: 0, sensiveis: 0, governo: 0, top: null };
+    o.docs++; const a = x.analise || analisarTexto(`${x.titulo}. ${x.resumo || ''}`); if (a.sinais?.sensivel) { o.sensiveis++; if (!o.top) o.top = { titulo: x.titulo, url: x.url }; } if (x.atores) o.governo++; }
+  const atividade = []; for (let k = 29; k >= 0; k--) { const d = new Date(agora - 3 * 3600e3 - k * D).toISOString().slice(0, 10); atividade.push(dias[d] || { d, docs: 0, sensiveis: 0, governo: 0, top: null }); }
+  return { geradoEm: new Date().toISOString(), atividade, base: { falas: fal.length, falas7: fal.filter(f => rec(f) <= 7 * D).length, atos: atos.length }, temas, emAlta, janelas: lista('janela'), sensiveis: lista('sensivel'), parcerias: lista('parceria'), cruzadas, atores, metodo: 'Regras explícitas: dicionários de temas ligados às políticas 10.1 a 10.7 do manual e de sinais (oportunidade, sensibilidade, parceria). Tendência compara a média diária dos últimos 7 dias com a das 3 semanas anteriores (alta ≥ +35%, queda ≤ −35%). Cada marcação mostra os termos que a justificam.' };
 }

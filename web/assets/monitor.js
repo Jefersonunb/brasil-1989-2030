@@ -376,5 +376,43 @@
       ${X ? `<a class="rc" href="#atos"><span class="rc-i c-anil">${icon('scroll')}</span><span><b>${hoje.length} atos normativos desde ontem</b><small>${hoje[0] ? esc(corta(hoje[0].titulo, 60)) : 'Decretos, MPs, portarias e INs'}</small></span></a>` : ''}</div>`;
   }
 
-  window.SISMO = { views: { congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
+  /* ================= página inicial: sismograma e leituras ================= */
+  function sismograma(dias) {
+    const W = 520, H = 170, mid = 92, n = dias.length, passo = W / n, mx = Math.max(1, ...dias.map(d => d.docs)), ms = Math.max(1, ...dias.map(d => d.sensiveis));
+    let pts = [], seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    dias.forEach((d, i) => { const a = d.docs ? 6 + 62 * Math.sqrt(d.docs / mx) : 1.2; const k = 7; for (let j = 0; j < k; j++) { const x = i * passo + (j + 0.5) * passo / k; const s = j % 2 ? -1 : 1; pts.push(`${x.toFixed(1)},${(mid - s * a * (0.45 + 0.55 * rnd())).toFixed(1)}`); } });
+    const sens = dias.map((d, i) => d.sensiveis ? `<line x1="${(i + 0.5) * passo}" x2="${(i + 0.5) * passo}" y1="${H - 4}" y2="${H - 4 - 26 * d.sensiveis / ms}" class="sg-s"/>` : '').join('');
+    const pico = dias.reduce((a, d, i) => d.docs > (dias[a]?.docs || 0) ? i : a, 0);
+    const lab = i => { const [, m, dd] = dias[i].d.split('-'); return `${dd}/${m}`; };
+    const grade = [0, 1, 2, 3].map(k => `<line x1="${k * W / 3}" x2="${k * W / 3}" y1="8" y2="${H - 2}" class="sg-g"/>`).join('');
+    return { svg: `<svg viewBox="0 0 ${W} ${H + 16}" role="img" aria-label="Sismograma: notícias e falas por dia nos últimos 30 dias">${grade}<path class="sg-base" d="M0 ${mid} H${W}"/><polyline class="sg-l" points="${pts.join(' ')}"/>${sens}
+      ${dias[pico].docs ? `<circle cx="${(pico + 0.5) * passo}" cy="${mid - 6 - 62 * Math.sqrt(dias[pico].docs / mx)}" r="4" class="sg-p"/>` : ''}
+      <text x="2" y="${H + 14}" class="sg-t">${lab(0)}</text><text x="${W / 2}" y="${H + 14}" text-anchor="middle" class="sg-t">${lab(Math.floor(n / 2))}</text><text x="${W - 2}" y="${H + 14}" text-anchor="end" class="sg-t">hoje</text></svg>`, pico: dias[pico] };
+  }
+  async function heroVivo(fig, leit) {
+    if (!fig) return;
+    const [A, F, X, I] = await Promise.all([mon('analise'), mon('falas'), mon('atos'), fetch('analises/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+    if (A?.atividade?.length) {
+      const { svg, pico } = sismograma(A.atividade);
+      fig.querySelector('.sg-plot').innerHTML = svg;
+      const tot = A.atividade.reduce((a, d) => a + d.docs, 0), sens = A.atividade.reduce((a, d) => a + d.sensiveis, 0);
+      fig.querySelector('.sg-pico').innerHTML = pico.docs ? `Pico em ${dt(pico.d, false).slice(0, 5)}: ${pico.docs} notícias e falas${pico.sensiveis ? `, ${pico.sensiveis} com sinais sensíveis` : ''} · <a href="#falas">ver as falas</a>` : '';
+      fig.querySelector('figcaption span').textContent = `${nf(tot)} notícias e falas em 30 dias · ${nf(sens)} com sinais sensíveis`;
+    } else fig.querySelector('figcaption span').textContent = 'a coleta contínua começa a desenhar o gráfico em instantes';
+    if (!leit) return;
+    const ed = async (sub, ok) => { for (const e of (I?.subsecoes?.[sub]?.edicoes || [])) { const j = await fetch(`analises/${sub}/${e.id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null); if (j && ok(j)) return j; } return null; };
+    const h = await ed('historia', j => j.registro?.taxaVitoria !== null && j.registro?.taxaVitoria !== undefined);
+    const f = await ed('foresight', () => true);
+    const sete = d => Date.now() - new Date(d.length === 10 ? d + 'T12:00:00' : d) < 7 * 864e5;
+    const falas7 = F ? F.itens.filter(x => sete(x.data)) : null, atos7 = X ? X.itens.filter(x => sete(x.data)) : null;
+    const sd = f?.indicadores?.find(i => /destaque|acesos/.test(i.rotulo));
+    const mes = id => { const [a, m] = id.split('-'); return `${['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'][+m - 1]} ${a}`; };
+    const card = (href, ic, val, rot, sub) => `<a class="st" role="listitem" href="${href}">${icon(ic, 'si')}<b>${val}</b><span>${rot}</span><small>${sub}</small></a>`;
+    leit.innerHTML = card('#historia', 'landmark', h ? `${h.registro.taxaVitoria}%` : '—', 'Vitória do governo na Câmara', h ? `${h.registro.votacoes} votações nominais · ${mes(h.id)}` : 'votações nominais do mês')
+      + card('#foresight', 'alert', sd ? `${sd.valor}` : '—', 'Sinais de alerta em destaque', f ? `de 7 do manual · ${mes(f.id)}` : 'de 7 do manual')
+      + card('#falas', 'mic', falas7 ? nf(falas7.length) : '—', 'Falas do governo', falas7 ? `últimos 7 dias · ${nf(falas7.filter(x => x.atores.some(a => /Presidente/.test(a))).length)} do presidente` : 'últimos 7 dias')
+      + card('#atos', 'scroll', atos7 ? nf(atos7.length) : '—', 'Atos normativos', atos7 ? `últimos 7 dias · ${nf(atos7.filter(a => a.tipo === 'Medida Provisória').length)} MPs` : 'últimos 7 dias');
+  }
+
+  window.SISMO = { heroVivo, views: { congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
 })();

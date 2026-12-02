@@ -67,7 +67,7 @@ export class Monitor {
     for (const s of r.status || []) this.status.fontes[s.id] = { ...s, tarefa: nome, em: new Date().toISOString() };
     this.status.tarefas[nome] = { em: new Date().toISOString(), ms: Date.now() - t0, intervaloMin: INTERVALOS[nome] };
     // o modelo agregado é refeito a cada coleta
-    await this.gravar('analise.json', analisar({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {} }));
+    await this.gravar('analise.json', analisar({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {}, noticias: this.estado.noticias?.itens || [] }));
     this.status.atualizadoEm = new Date().toISOString();
     await this.gravar('status.json', this.status);
     if (nome === 'falas') await this.briefing();
