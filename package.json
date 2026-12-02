@@ -1,7 +1,7 @@
 {
   "name": "brasil-1989-2030",
   "version": "1.0.0",
-  "description": "Aplicação web do manual Diagnóstico e estratégia para o campo democrático, 1989–2030",
+  "description": "Sismógrafo · Observatório da conjuntura política federal (aplicação do manual Diagnóstico e estratégia para o campo democrático, 1989–2030)",
   "private": true,
   "type": "module",
   "main": "server/index.js",

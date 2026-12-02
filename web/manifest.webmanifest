@@ -1,27 +1,85 @@
 {
-  "name": "Diagnóstico e estratégia para o campo democrático, 1989–2030",
-  "short_name": "Campo democrático",
-  "description": "Aplicação do manual teórico-analítico e guia para a ação: resultado de 2026, Congresso, atores, cenários, geopolítica e políticas públicas.",
+  "name": "Sismógrafo · Observatório da conjuntura política federal",
+  "short_name": "Sismógrafo",
+  "description": "Observatório da conjuntura política federal, 2027–2030: resultado de 2026, Congresso, atores, cenários, geopolítica e políticas públicas.",
   "id": "./",
   "start_url": "./#inicio",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
   "lang": "pt-BR",
   "dir": "ltr",
-  "background_color": "#F4F6FA",
-  "theme_color": "#0B2342",
-  "categories": ["education", "politics", "books"],
+  "background_color": "#F4F6F9",
+  "theme_color": "#0E2A5C",
+  "categories": [
+    "education",
+    "politics",
+    "books"
+  ],
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Mapa 2026", "url": "./#mapa", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Congresso", "url": "./#congresso", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Geopolítica e soberania", "url": "./#geopolitica", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Documentos", "url": "./#documentos", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Mapa 2026",
+      "url": "./#mapa",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Congresso",
+      "url": "./#congresso",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Geopolítica e soberania",
+      "url": "./#geopolitica",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Documentos",
+      "url": "./#documentos",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

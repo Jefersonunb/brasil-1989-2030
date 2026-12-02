@@ -6,15 +6,12 @@ const SHELL = 'shell-' + BUILD;
 const RUNTIME = 'runtime-' + BUILD;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/style.css?v=3', 'assets/app.js?v=3', 'assets/runtime.js?v=1', 'assets/pwa.js?v=1',
+  'assets/style.css?v=4', 'assets/app.js?v=4', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=1',
   'data/data.js', 'data/manual.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/favicon-32.png',
-  'assets/fonts/barlow-latin-400-normal.woff2', 'assets/fonts/barlow-latin-500-normal.woff2',
-  'assets/fonts/barlow-latin-600-normal.woff2', 'assets/fonts/barlow-latin-700-normal.woff2',
-  'assets/fonts/barlow-condensed-latin-600-normal.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2',
-  'assets/fonts/barlow-condensed-latin-800-normal.woff2',
-  'assets/fonts/sourceserif4-400-normal.woff2', 'assets/fonts/sourceserif4-400-italic.woff2',
-  'assets/fonts/sourceserif4-600-normal.woff2', 'assets/fonts/sourceserif4-600-italic.woff2',
+  'assets/fonts/archivo-latin-700-normal.woff2', 'assets/fonts/archivo-latin-800-normal.woff2',
+  'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2',
+  'assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2',
 ];
 
 self.addEventListener('install', (e) => {

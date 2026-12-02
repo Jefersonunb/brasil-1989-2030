@@ -3,55 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diagnóstico e estratégia para o campo democrático, 1989–2030</title>
-<meta name="description" content="Aplicação interativa do manual Diagnóstico e estratégia para o campo democrático, 1989–2030: resultados de 2026, perfil do voto, Congresso, atores, foresight e políticas públicas.">
-<meta name="theme-color" content="#0B2342">
+<title>Sismógrafo · Observatório da conjuntura política federal</title>
+<meta name="description" content="Sismógrafo, observatório da conjuntura política federal: resultado de 2026, Congresso, atores, cenários, geopolítica e políticas públicas, a partir do manual Diagnóstico e estratégia para o campo democrático, 1989–2030.">
+<meta name="theme-color" content="#0E2A5C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Campo democrático">
+<meta name="apple-mobile-web-app-title" content="Sismógrafo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" href="assets/fonts/sourceserif4-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* tema e tamanho do texto antes da pintura, para não piscar */try{var t=localStorage.getItem('tema'),f=localStorage.getItem('fonte');if(t)document.documentElement.dataset.theme=t;if(f)document.documentElement.dataset.fs=f;if(localStorage.getItem('menu')==='recolhido')document.documentElement.classList.add('nav-min')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
+<a class="skip" href="#app">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M4.5 18h15M12 3 3.5 8h17z"/><path d="M6.5 10.5v5M10 10.5v5M14 10.5v5M17.5 10.5v5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M10.8 7.2 6.2 16.8M13.2 7.2l4.6 9.6M7.5 19h9"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6.4-6.4"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M20 16.5l-5.8-3.3M4 16.5l5.8-3.3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs></svg>
 <header class="top">
   <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
-  <div class="brand">
-    <span class="kick">Manual teórico-analítico e guia para a ação</span>
-    <a href="#inicio" class="title">Diagnóstico e estratégia <span>para o campo democrático, 1989–2030</span></a>
-  </div>
-  <button type="button" class="top-install" id="installBtn" hidden title="Instalar como aplicativo neste computador ou celular">Instalar</button>
-  <a href="#documentos" class="top-docs">Documentos</a>
+  <a href="#inicio" class="brand">
+    <img class="brand-mark" src="assets/icons/icon-192.png" alt="" width="40" height="40">
+    <span class="brand-txt"><span class="kick">Observatório da conjuntura política federal</span><span class="title">Sismógrafo <span>· conjuntura federal, 2027–2030</span></span></span>
+  </a>
+  <nav class="tools" aria-label="Ferramentas">
+    <a href="#busca" class="tool" title="Buscar no manual"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span></a>
+    <button type="button" class="tool" id="fsBtn" title="Aumentar o tamanho do texto" aria-label="Tamanho do texto"><b>A+</b></button>
+    <button type="button" class="tool" id="themeBtn" title="Alternar tema claro e escuro"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span>Escuro</span></button>
+    <button type="button" class="tool top-install" id="installBtn" hidden title="Instalar como aplicativo neste computador ou celular"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Instalar</span></button>
+    <a href="#documentos" class="top-docs"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Documentos</span></a>
+  </nav>
 </header>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="shell">
   <nav class="sidebar tabs" id="sidebar" aria-label="Módulos da aplicação">
+    <div class="side-head"><span>Menu</span><button type="button" class="side-min" id="navMin" title="Recolher o menu" aria-label="Recolher o menu"><svg class="i" aria-hidden="true"><use href="#i-collapse"/></svg></button></div>
     <div class="nav-g">Apresentação</div>
-    <a href="#inicio"><span class="k">—</span><span>Início</span></a>
+    <a href="#inicio" title="Início"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
     <div class="nav-g">Resultado de 2026</div>
-    <a href="#mapa"><span class="k">01</span><span>Mapa 2026</span></a>
-    <a href="#perfil"><span class="k">02</span><span>Perfil do voto</span></a>
-    <a href="#congresso"><span class="k">03</span><span>Congresso</span></a>
+    <a href="#mapa" title="Mapa 2026"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Mapa 2026</span></a>
+    <a href="#perfil" title="Perfil do voto"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>Perfil do voto</span></a>
+    <a href="#congresso" title="Congresso"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg><span>Congresso</span></a>
     <div class="nav-g">Análise</div>
-    <a href="#historia"><span class="k">04</span><span>Série histórica</span></a>
-    <a href="#atores"><span class="k">05</span><span>Atores</span></a>
-    <a href="#foresight"><span class="k">06</span><span>Conjuntura e foresight</span></a>
-    <a href="#geopolitica"><span class="k">07</span><span>Geopolítica e soberania</span></a>
-    <a href="#teoria"><span class="k">08</span><span>Estado, plataformas e método</span></a>
+    <a href="#historia" title="Série histórica"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg><span>Série histórica</span></a>
+    <a href="#atores" title="Atores"><svg class="i" aria-hidden="true"><use href="#i-network"/></svg><span>Atores</span></a>
+    <a href="#foresight" title="Conjuntura e foresight"><svg class="i" aria-hidden="true"><use href="#i-radar"/></svg><span>Conjuntura e foresight</span></a>
+    <a href="#geopolitica" title="Geopolítica e soberania"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span>Geopolítica e soberania</span></a>
+    <a href="#teoria" title="Estado, plataformas e método"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span>Estado, plataformas e método</span></a>
     <div class="nav-g">Estratégia</div>
-    <a href="#politicas"><span class="k">09</span><span>Políticas</span></a>
-    <a href="#metas"><span class="k">10</span><span>Metas e riscos</span></a>
-    <a href="#ctis"><span class="k">11</span><span>CTIS e PICAPS</span></a>
+    <a href="#politicas" title="Políticas"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Políticas</span></a>
+    <a href="#metas" title="Metas e riscos"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Metas e riscos</span></a>
+    <a href="#ctis" title="CTIS e PICAPS"><svg class="i" aria-hidden="true"><use href="#i-hex"/></svg><span>CTIS e PICAPS</span></a>
     <div class="nav-g">Consultar</div>
-    <a href="#documentos"><span class="k">12</span><span>Documentos</span></a>
+    <a href="#busca" title="Buscar no manual"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar no manual</span></a>
+    <a href="#documentos" title="Documentos"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Documentos</span></a>
   </nav>
   <div class="scrim" aria-hidden="true"></div>
   <div class="content">
     <main id="app" tabindex="-1"></main>
     <footer class="foot">
-      <p>Dados e textos extraídos do manual <em>Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030</em> (edição ampliada, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Cada módulo indica a seção do manual de onde vêm os números. Dados em <a href="data/data.json">JSON</a>.</p>
+      <p><b>Sismógrafo</b> · Observatório da conjuntura política federal. Dados e textos extraídos do manual <em>Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030</em> (edição ampliada, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Cada módulo indica a seção do manual de onde vêm os números. Dados em <a href="data/data.json">JSON</a>.</p>
       <p class="runtime" id="runtime" hidden></p>
     </footer>
   </div>
@@ -59,7 +92,8 @@
 <div id="tip" class="tip" role="tooltip"></div>
 <script src="data/data.js"></script>
 <script src="data/manual.js"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=4"></script>
+<script src="assets/ui.js?v=1" defer></script>
 <script src="assets/runtime.js?v=1" defer></script>
 <script src="assets/pwa.js?v=1" defer></script>
 </body>

@@ -71,43 +71,81 @@
   /* ---------------- views ---------------- */
   const views = {};
 
+  /* ---------- módulos (usados na página inicial e no histórico) ---------- */
+  const MODS = [
+    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['congresso', 'landmark', 'Calculadora de coalizão', 'Maiorias na Câmara e no Senado de 2027']]],
+    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
+    ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
+    ['Consultar', 'rosa', [['busca', 'search', 'Buscar no manual', 'Procure qualquer termo nas 148 páginas'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
+  ];
+  const MODINFO = {}; MODS.forEach(([, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c }; }));
+  const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  function remember(v) {
+    if (!MODINFO[v] || v === 'busca') return;
+    const r = store.get('recentes', []).filter(x => x.v !== v); r.unshift({ v, t: Date.now() }); store.set('recentes', r.slice(0, 3));
+  }
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'agora há pouco' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : new Date(t).toLocaleDateString('pt-BR'); };
+
   views.inicio = () => {
     const r = D.resultado, t2 = r.turno2, t1 = r.turno1;
     const resumo = M.parts[0].sections[0];
-    const mapPaths = D.estados.map(e => `<path d="${e.path}" fill="${e.lula2t >= 50 ? (e.lula2t >= 60 ? '#007A2E' : '#3FAE62') : (e.lula2t <= 40 ? '#001F5E' : '#3D5FA8')}"/>`).join('');
+    const mapPaths = D.estados.map(e => `<path d="${e.path}" fill="${e.lula2t >= 50 ? (e.lula2t >= 60 ? '#0A8F3F' : '#3FAE62') : (e.lula2t <= 40 ? '#23409A' : '#7E9BD8')}"/>`).join('');
+    const rec = store.get('recentes', []).filter(x => MODINFO[x.v]);
     app.innerHTML = `
-      <section class="hero" aria-label="Apresentação">
-        <div class="hero-in">
-          <span class="hero-k">Manual teórico-analítico e guia para a ação · edição de outubro de 2026</span>
-          <h1 class="hero-t">Diagnóstico e estratégia para o campo democrático</h1>
-          <p class="hero-sub"><b>Depois da virada:</b> governar, articular e preparar 2028 e 2030. Lula foi reeleito com ${nf(t2.lula.pct, 2)}% dos votos válidos; esta aplicação reúne os dados, os cenários e as estratégias do manual.</p>
-          <p class="hero-auth">Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva</p>
-          <div class="hero-cta"><a class="hbtn fill" href="#res0" id="goRes">Ler o resumo executivo</a><a class="hbtn line" href="#mapa">Explorar o resultado de 2026</a></div>
+      <section class="welcome" aria-label="Apresentação">
+        <div class="w-in">
+          <span class="w-k">Observatório da conjuntura política federal · 2027–2030</span>
+          <h1 class="w-t">Sismógrafo<span>registra os abalos antes que derrubem a estrutura</span></h1>
+          <p class="w-sub">Depois da virada: governar, articular e preparar 2028 e 2030. Lula foi reeleito com ${nf(t2.lula.pct, 2)}% dos votos válidos. Aqui estão os dados, os sinais, os cenários e as estratégias do manual <i>Diagnóstico e estratégia para o campo democrático, 1989–2030</i>.</p>
+          <div class="w-cta"><a class="hbtn fill" href="#res0" id="goRes">Ler o resumo executivo</a><a class="hbtn line" href="#mapa">Explorar o resultado de 2026</a><a class="hbtn line" href="#busca">${icon('search')}Buscar no manual</a></div>
         </div>
-        <figure class="hero-fig">
-          <svg class="hero-map" viewBox="${D.meta.mapViewBox.join(' ')}" role="img" aria-label="Mapa do 2º turno de 2026 por unidade da Federação"><g stroke="#fff" stroke-width="1.4" stroke-linejoin="round">${mapPaths}</g></svg>
-          <figcaption><b>2º turno de 2026, por UF</b><span><i style="background:#3FAE62"></i>Lula à frente</span><span><i style="background:#3D5FA8"></i>Flávio à frente</span><span class="hf-n">Tom mais escuro: margem acima de 10 pontos</span></figcaption>
+        <figure class="w-fig">
+          <svg class="w-map" viewBox="${D.meta.mapViewBox.join(' ')}" role="img" aria-label="Mapa do 2º turno de 2026 por unidade da Federação"><g stroke="var(--card)" stroke-width="1.6" stroke-linejoin="round">${mapPaths}</g></svg>
+          <figcaption><b>2º turno de 2026, por UF</b><span><i style="background:#3FAE62"></i>Lula à frente</span><span><i style="background:#7E9BD8"></i>Flávio à frente</span><span class="hf-n">Tom mais forte: margem acima de 10 pontos</span></figcaption>
         </figure>
       </section>
-      <div class="grid g4" style="margin-top:16px">
-        <div class="card kpi g"><div class="n">${nf(t2.lula.pct, 2)}%</div><div class="l">Lula no 2º turno</div><div class="s">${nf(t2.lula.votos)} votos</div></div>
-        <div class="card kpi"><div class="n">${nf(t2.diferenca / 1e6, 1)} mi</div><div class="l">de vantagem</div><div class="s">margem superior à de 2022</div></div>
-        <div class="card kpi"><div class="n">+${nf(r.ganhoEntreTurnos.lula / 1e6, 1)} mi</div><div class="l">votos de Lula entre os turnos</div><div class="s">Flávio: +${nf(r.ganhoEntreTurnos.flavio / 1e6, 1)} mi</div></div>
-        <div class="card kpi"><div class="n">${nf(t2.abstencao, 2)}%</div><div class="l">abstenção no 2º turno</div><div class="s">1º turno: ${nf(t1.abstencao, 2)}%</div></div>
+      ${rec.length ? `<h2 class="h-sec">Continue de onde parou</h2><div class="recent">${rec.map(x => { const m = MODINFO[x.v]; return `<a class="rc" href="#${x.v}"><span class="rc-i c-${m.c}">${icon(m.i)}</span><span><b>${esc(m.t)}</b><small>${esc(m.s)} · ${ago(x.t)}</small></span></a>`; }).join('')}</div>` : ''}
+      <div class="stats" role="list">
+        <div class="st" role="listitem">${icon('chart', 'si')}<b>${nf(t2.lula.pct, 2)}%</b><span>Lula no 2º turno</span><small>${nf(t2.lula.votos)} votos</small></div>
+        <div class="st" role="listitem">${icon('target', 'si')}<b>${nf(t2.diferenca / 1e6, 1)} mi</b><span>de vantagem</span><small>margem superior à de 2022</small></div>
+        <div class="st" role="listitem">${icon('users', 'si')}<b>+${nf(r.ganhoEntreTurnos.lula / 1e6, 1)} mi</b><span>votos ganhos entre os turnos</span><small>Flávio: +${nf(r.ganhoEntreTurnos.flavio / 1e6, 1)} mi</small></div>
+        <div class="st" role="listitem">${icon('clock', 'si')}<b>${nf(t2.abstencao, 2)}%</b><span>abstenção no 2º turno</span><small>1º turno: ${nf(t1.abstencao, 2)}%</small></div>
       </div>
-      <h2>Módulos</h2>
-      <div class="grid g3">
-        ${[['mapa', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'],
-           ['congresso', 'Calculadora de coalizão', 'Simulação de maiorias na Câmara e no Senado de 2027'], ['historia', 'Série histórica', 'O PT nas urnas de 1989 a 2026'],
-           ['atores', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise'],
-           ['politicas', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'],
-           ['ctis', 'CTIS e PICAPS', 'Contribuição da inteligência cooperativa territorial ao plano'], ['documentos', 'Documentos', 'O manual completo em PDF e em Word']]
-          .map(([h, t, s]) => `<a class="card" href="#${h}" style="text-decoration:none"><h3 style="margin:0">${t}</h3><div class="src" style="margin:4px 0 0">${s}</div></a>`).join('')}
-      </div>
+      ${MODS.map(([g, c, it]) => `<h2 class="h-sec">${g}</h2><div class="tiles">${it.map(([h, i, t, s]) => `<a class="tile c-${c}" href="#${h}">${icon(i, 'ti')}<b>${t}</b><span>${s}</span></a>`).join('')}</div>`).join('')}
       <h2 id="resH">Resumo executivo</h2>
       <div class="doc" id="res0">${resumo.html}</div>`;
     labelTables(app);
     document.getElementById('goRes').addEventListener('click', e => { e.preventDefault(); document.getElementById('resH').scrollIntoView({ behavior: 'smooth' }); });
+  };
+
+  /* ---------- busca no texto do manual (funciona online, no contêiner e sem conexão) ---------- */
+  const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let IDX = null;
+  views.busca = (arg) => {
+    if (!IDX) IDX = M.parts.flatMap(p => p.sections.map(s => { const t = strip(s.html); return { p, s, t, n: norm(s.num + ' ' + s.title + ' ' + t) }; }));
+    const q0 = arg ? decodeURIComponent(arg) : '';
+    app.innerHTML = `<span class="tag">Consultar</span><h1>Buscar no manual</h1>
+      <p class="lead">Procure palavras, nomes ou temas em todas as seções do manual. A busca funciona também sem conexão.</p>
+      <form class="search" role="search" id="sf"><label class="sr" for="sq">Termo</label>${icon('search')}<input type="search" id="sq" placeholder="Ex.: Centrão, segurança pública, Doutrina Monroe" value="${esc(q0)}" autocomplete="off"><button class="hbtn fill" type="submit">Buscar</button></form>
+      <div class="chips">${['Centrão', 'segurança pública', 'governo paralelo', 'emendas', 'evangélicos', 'reforma tributária', 'PICAPS'].map(t => `<button type="button" class="chip" data-q="${t}">${t}</button>`).join('')}</div>
+      <div id="sr" aria-live="polite"></div>`;
+    const inp = document.getElementById('sq'), out = document.getElementById('sr');
+    function run(q) {
+      q = q.trim(); history.replaceState(null, '', '#busca' + (q ? '/' + encodeURIComponent(q) : ''));
+      if (q.length < 3) { out.innerHTML = q ? '<p class="src">Digite ao menos 3 letras.</p>' : ''; return; }
+      const terms = norm(q).split(/\s+/).filter(Boolean);
+      const hits = IDX.map(x => { let sc = 0; for (const w of terms) { const c = x.n.split(w).length - 1; if (!c) return null; sc += c + (norm(x.s.title).includes(w) ? 20 : 0); } return { x, sc }; }).filter(Boolean).sort((a, b) => b.sc - a.sc);
+      const snip = t => { const n = norm(t), i = n.indexOf(terms[0]); const a = Math.max(0, i - 90); let s = esc((a ? '…' : '') + t.slice(a, i + 170) + '…'); terms.forEach(w => { s = s.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(ch => { const m = { a: '[aáàâã]', e: '[eéê]', i: '[ií]', o: '[oóôõ]', u: '[uúü]', c: '[cç]' }; return m[ch] || ch; }).join('') + ')', 'gi'), '<mark>$1</mark>'); }); return s; };
+      out.innerHTML = `<p class="src">${hits.length ? `${hits.length} ${hits.length === 1 ? 'seção encontrada' : 'seções encontradas'} para <b>${esc(q)}</b>` : `Nada encontrado para <b>${esc(q)}</b>.`}</p>` +
+        hits.slice(0, 40).map(({ x }) => `<details class="hit"><summary><span class="hn">${esc(x.s.num || '')}</span><span><b>${esc(x.s.title)}</b><small>${esc((/^[0-9]+$/.test(String(x.p.n)) ? 'Parte ' + x.p.n + ' · ' : (x.p.n ? 'Anexo ' + x.p.n + ' · ' : '')) + (x.p.title || ''))}</small><span class="hs">${snip(x.t)}</span></span></summary><div class="doc">${x.s.html}</div></details>`).join('');
+      out.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) labelTables(d); }, { once: true }));
+    }
+    document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); run(inp.value); });
+    document.querySelectorAll('.chips .chip').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.q; run(b.dataset.q); }));
+    let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => run(inp.value), 300); });
+    if (q0) run(q0); else setTimeout(() => inp.focus(), 50);
   };
 
   views.mapa = () => {
@@ -548,8 +586,10 @@
     document.querySelectorAll('.sidebar a, .top-docs').forEach(a => { const on = a.getAttribute('href') === '#' + (views[v] ? v : 'inicio'); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     hideTip();
     fn(arg);
+    remember(views[v] ? v : 'inicio');
     document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
     if (v !== 'politicas') window.scrollTo({ top: 0 });
+    if (v === 'busca') return;
   }
   document.querySelector('.menu-btn').addEventListener('click', e => { const o = document.body.classList.toggle('nav-open'); e.currentTarget.setAttribute('aria-expanded', o); });
   document.querySelector('.scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
