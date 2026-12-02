@@ -2,7 +2,7 @@
 
 **Aplicação:** https://jefersonunb.github.io/brasil-1989-2030/ · o manual completo, em PDF e em Word, está na seção [Documentos](https://jefersonunb.github.io/brasil-1989-2030/#documentos)
 
-Aplicação web estática que acompanha o manual *Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030* (edição ampliada após o 2º turno, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Todos os números e textos provêm do manual.
+Aplicação web que acompanha o manual *Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030* (edição ampliada após o 2º turno, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Todos os números e textos provêm do manual.
 
 ## O que há na aplicação
 
@@ -22,36 +22,88 @@ Aplicação web estática que acompanha o manual *Manual teórico-analítico e g
 | CTIS e PICAPS | Trajetória, matriz de contribuição por eixo, ciclo da inteligência cooperativa, agenda e riscos | Anexo A |
 | Documentos | Manual completo em PDF e em Word | Todo o documento |
 
-## Como publicar no GitHub Pages
+## Onde a aplicação roda
 
-1. Crie um repositório no GitHub e envie o conteúdo desta pasta para a raiz do branch `main`:
-   ```bash
-   git init && git add . && git commit -m "Aplicação do manual"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-   git push -u origin main
-   ```
-2. No repositório, abra **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`, e salve.
-3. Em um ou dois minutos a aplicação estará em `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`.
+A mesma aplicação roda em dois lugares, a partir do mesmo código e do mesmo commit:
 
-A aplicação também funciona abrindo `index.html` diretamente no navegador, sem servidor.
+| Onde | Endereço | O que inclui |
+| --- | --- | --- |
+| Online (GitHub Pages) | https://jefersonunb.github.io/brasil-1989-2030/ | Front-end completo, dados e documentos |
+| Local (Docker Desktop) | http://localhost:8080 | Front-end completo, dados, documentos e a API em `/api` |
+
+O rodapé da aplicação informa onde ela está rodando e de qual versão (commit) veio, para conferir que os dois espelhos estão iguais.
+
+## Rodar no Docker Desktop
+
+Com o Docker Desktop aberto, em um terminal:
+
+```bash
+docker run -d --name brasil-1989-2030 -p 8080:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+```
+
+Abra http://localhost:8080. O contêiner aparece no Docker Desktop, em **Containers**, onde pode ser parado, iniciado e acompanhado (o indicador de saúde fica verde quando a aplicação responde).
+
+Para atualizar para a versão mais recente publicada:
+
+```bash
+docker pull ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker rm -f brasil-1989-2030
+docker run -d --name brasil-1989-2030 -p 8080:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+```
+
+### A partir do código (Docker Compose)
+
+```bash
+git clone https://github.com/Jefersonunb/brasil-1989-2030.git
+cd brasil-1989-2030
+docker compose up -d          # usa a imagem publicada
+docker compose up -d --build  # gera a imagem com o código desta pasta
+```
+
+### Sem Docker
+
+```bash
+npm install
+npm start      # http://localhost:8080
+npm test       # testes da API e do servidor
+```
+
+## API
+
+Disponível quando a aplicação roda no servidor (Docker ou `npm start`):
+
+| Rota | Retorna |
+| --- | --- |
+| `GET /api/health` | Situação do servidor (usada pelo Docker para o indicador de saúde) |
+| `GET /api/version` | Versão, commit e data de publicação |
+| `GET /api/data` | Todos os dados da aplicação (`/api/data/:chave` para uma parte, como `resultado` ou `geo`) |
+| `GET /api/manual` | Sumário do manual: partes e seções |
+| `GET /api/manual/secoes/:id` | Texto de uma seção (ex.: `s7-7`) |
+| `GET /api/busca?q=termo` | Busca no texto do manual |
+
+## Integração contínua
+
+A cada envio ao branch `main`, o fluxo `.github/workflows/ci-cd.yml`:
+
+1. roda os testes (`npm test`);
+2. gera a imagem Docker para Intel/AMD e Apple Silicon e a publica em `ghcr.io/jefersonunb/brasil-1989-2030` (etiquetas `latest` e o commit);
+3. publica a pasta `web/` no GitHub Pages.
+
+O andamento fica na aba **Actions** do repositório. Pull requests só rodam os testes e a geração da imagem, sem publicar.
 
 ## Estrutura
 
 ```
-index.html            página única
-assets/app.js         lógica e gráficos (JavaScript puro, sem dependências)
-assets/style.css      estilo, com tema claro e escuro
-assets/fonts/         fontes Barlow e Barlow Condensed (licença OFL)
-assets/figs/          figuras do manual
-data/data.json        dados estruturados extraídos do manual
-data/manual.json      texto integral do manual por parte e seção (HTML e tabelas)
-data/*.js             os mesmos dados, carregáveis sem servidor
-docs/                 o manual em PDF e em Word
+web/                  front-end (o que o GitHub Pages publica)
+  index.html          página da aplicação
+  assets/             estilos, scripts, fontes e figuras
+  data/               dados e texto do manual (JSON e JS)
+  docs/               o manual em PDF e em Word
+server/               servidor Node.js (Express) e API
+test/                 testes automatizados
+Dockerfile            imagem da aplicação
+docker-compose.yml    execução no Docker Desktop
+.github/workflows/    integração contínua (testes, imagem e Pages)
 ```
 
-## Dados
-
-`data/data.json` contém: resultado nacional dos dois turnos; os 27 estados (votação, vencedor do 1º turno, governador eleito e geometria do mapa); capitais; perfil do voto por segmento (Datafolha, 20–22/10/2026); séries históricas do PT; composição da Câmara e do Senado de 2027; Índice de Poder Estratégico dos atores; forças motrizes; dados de segurança pública de 2025; e as tabelas do manual (cenários, sinais de alerta, indicadores, riscos, coalizão, segmentos, agenda e políticas).
-
-Limites: não houve boca de urna no 2º turno de 2026, por isso o perfil por segmento indica direção, e não tamanho exato; a bancada do Senado varia em uma cadeira conforme a fonte; as matrizes de poder são o modelo analítico do manual. As fontes de cada número estão na Parte 12 do manual.
+A página também abre diretamente do arquivo `web/index.html`, sem servidor.

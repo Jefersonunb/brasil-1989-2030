@@ -355,3 +355,5 @@ details.anx summary{font-family:var(--serif);font-weight:600;font-size:17px}
   :root:not([data-theme="light"]) .top-docs:hover,:root:not([data-theme="light"]) .top-docs.on{color:var(--bar)}
   :root:not([data-theme="light"]) .box.y{background:#2A2414}
 }
+
+.foot .runtime{margin-top:6px;font-size:12px;letter-spacing:.02em}

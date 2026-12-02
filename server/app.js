@@ -1,0 +1,104 @@
+// Aplicação Express: serve o front-end (web/) e uma API JSON com os dados do manual.
+// O mesmo front-end é publicado no GitHub Pages; lá, as rotas /api não existem e a
+// aplicação funciona só com os arquivos estáticos.
+import express from 'express';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const WEB_DIR = process.env.WEB_DIR || path.join(root, 'web');
+
+const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
+const startedAt = new Date();
+
+// Os JSON do manual são lidos uma vez e mantidos em memória.
+const cache = new Map();
+async function loadJson(name) {
+  if (!cache.has(name)) cache.set(name, JSON.parse(await readFile(path.join(WEB_DIR, 'data', name), 'utf8')));
+  return cache.get(name);
+}
+
+export function versionInfo() {
+  return {
+    name: pkg.name,
+    version: pkg.version,
+    commit: process.env.GIT_SHA || 'local',
+    builtAt: process.env.BUILD_DATE || null,
+    mode: process.env.APP_MODE || 'servidor',
+  };
+}
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('trust proxy', true);
+
+  // Cabeçalhos de segurança básicos (sem CSP, porque a página usa estilos inline).
+  app.use((req, res, next) => {
+    res.set({
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'X-Frame-Options': 'SAMEORIGIN',
+    });
+    next();
+  });
+
+  /* ---------- API ---------- */
+  const api = express.Router();
+  api.get('/health', (req, res) => res.json({ status: 'ok', uptime: Math.round(process.uptime()), startedAt: startedAt.toISOString() }));
+  api.get('/version', (req, res) => res.json(versionInfo()));
+  api.get('/data', async (req, res, next) => { try { res.json(await loadJson('data.json')); } catch (e) { next(e); } });
+  api.get('/data/:key', async (req, res, next) => {
+    try {
+      const data = await loadJson('data.json');
+      if (!Object.hasOwn(data, req.params.key)) return res.status(404).json({ error: 'Chave não encontrada', chaves: Object.keys(data) });
+      res.json(data[req.params.key]);
+    } catch (e) { next(e); }
+  });
+  api.get('/manual', async (req, res, next) => {
+    try {
+      const m = await loadJson('manual.json');
+      // Sumário leve; o texto completo de cada seção vem por /api/manual/secoes/:id
+      res.json({ title: m.title, parts: m.parts.map(p => ({ num: p.num, title: p.title, sections: p.sections.map(s => ({ id: s.id, num: s.num, title: s.title })) })) });
+    } catch (e) { next(e); }
+  });
+  api.get('/manual/secoes/:id', async (req, res, next) => {
+    try {
+      const m = await loadJson('manual.json');
+      for (const p of m.parts) for (const s of p.sections) if (s.id === req.params.id) return res.json(s);
+      res.status(404).json({ error: 'Seção não encontrada' });
+    } catch (e) { next(e); }
+  });
+  api.get('/busca', async (req, res, next) => {
+    try {
+      const q = String(req.query.q || '').trim().toLowerCase();
+      if (q.length < 3) return res.status(400).json({ error: 'Informe ao menos 3 caracteres em ?q=' });
+      const m = await loadJson('manual.json');
+      const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const hits = [];
+      for (const p of m.parts) for (const s of p.sections) {
+        const t = strip(s.html), i = t.toLowerCase().indexOf(q);
+        if (i >= 0) hits.push({ id: s.id, num: s.num, title: s.title, trecho: '…' + t.slice(Math.max(0, i - 80), i + q.length + 120).trim() + '…' });
+      }
+      res.json({ q, total: hits.length, resultados: hits.slice(0, 50) });
+    } catch (e) { next(e); }
+  });
+  api.use((req, res) => res.status(404).json({ error: 'Rota da API não encontrada' }));
+  app.use('/api', api);
+
+  /* ---------- front-end estático ---------- */
+  app.use(express.static(WEB_DIR, {
+    extensions: ['html'],
+    setHeaders(res, file) {
+      if (/\.(html|json)$/.test(file) || file.endsWith(path.join('data', 'data.js')) || file.endsWith(path.join('data', 'manual.js'))) res.set('Cache-Control', 'no-cache');
+      else if (file.includes(`${path.sep}docs${path.sep}`)) res.set('Cache-Control', 'public, max-age=3600');
+      else res.set('Cache-Control', 'public, max-age=86400');
+    },
+  }));
+  app.use((req, res) => res.status(404).sendFile(path.join(WEB_DIR, 'index.html')));
+
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Erro interno' }); });
+  return app;
+}

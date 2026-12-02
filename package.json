@@ -1,0 +1,17 @@
+{
+  "name": "brasil-1989-2030",
+  "version": "1.0.0",
+  "description": "Aplicação web do manual Diagnóstico e estratégia para o campo democrático, 1989–2030",
+  "private": true,
+  "type": "module",
+  "main": "server/index.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
