@@ -29,7 +29,7 @@ export function versionInfo() {
   };
 }
 
-export function createApp({ monitor = null } = {}) {
+export function createApp({ monitor = null, integracao = null } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true);
@@ -85,6 +85,12 @@ export function createApp({ monitor = null } = {}) {
     } catch (e) { next(e); }
   });
   // monitores em tempo real (só existem no servidor; no GitHub Pages os arquivos são gerados por coleta agendada)
+  // integração com o GitHub: versão em uso x último commit, e sincronização da coleta online
+  api.get('/integracao', async (req, res) => {
+    if (!integracao) return res.json({ ativa: false });
+    if (req.query.agora !== undefined) await integracao.verificarVersao();
+    res.json({ ativa: true, ...integracao.estado });
+  });
   api.get('/monitor/status', async (req, res) => {
     if (!monitor) return res.json({ ativo: false });
     res.json({ ativo: true, ocupado: monitor.ocupado, ...monitor.status });

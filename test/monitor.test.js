@@ -96,3 +96,10 @@ test('edições de novembro de 2026 no repositório', async () => {
     assert.equal(e.status, 'fechada'); assert.ok(e.narrativa.sintese.length > 100); assert.ok(e.blocos.length >= 2);
   }
 });
+
+test('integração com o GitHub exposta na API', async () => {
+  const srv = createApp({ integracao: { estado: { repositorio: 'x/y', versao: { emDia: true }, sincronizacao: { ligada: false } }, verificarVersao: async () => {} } }).listen(0);
+  const r = await fetch(`http://127.0.0.1:${srv.address().port}/api/integracao`).then(x => x.json());
+  assert.equal(r.ativa, true); assert.equal(r.versao.emDia, true);
+  srv.close();
+});

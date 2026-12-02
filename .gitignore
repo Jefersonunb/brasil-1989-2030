@@ -3,3 +3,5 @@ web/version.json
 .DS_Store
 dados-monitor/
 web/monitor/
+scripts/sismografo.env
+scripts/*.log

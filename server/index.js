@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { createApp, versionInfo } from './app.js';
 import { Monitor } from './monitor/index.js';
+import { Integracao } from './github.js';
 
 const port = Number(process.env.PORT) || 8080;
 const host = process.env.HOST || '0.0.0.0';
@@ -12,7 +13,8 @@ if (process.env.MONITOR !== 'off') {
   await monitor.iniciar();
   monitor.agendar();
 }
-const server = createApp({ monitor }).listen(port, host, () => {
+const integracao = new Integracao(); if (process.env.INTEGRACAO !== 'off') integracao.iniciar();
+const server = createApp({ monitor, integracao }).listen(port, host, () => {
   const v = versionInfo();
   console.log(`Aplicação ${v.name} ${v.version} (commit ${v.commit}) em http://localhost:${port}${monitor ? ' · monitores ligados' : ''}`);
 });
