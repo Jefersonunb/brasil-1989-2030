@@ -73,7 +73,9 @@
 
   /* ---------- módulos (usados na página inicial e no histórico) ---------- */
   const MODS = [
-    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['congresso', 'landmark', 'Calculadora de coalizão', 'Maiorias na Câmara e no Senado de 2027']]],
+    ['Poder Executivo · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
+    ['Congresso', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
+    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região']]],
     ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
     ['Consultar', 'rosa', [['busca', 'search', 'Buscar no manual', 'Procure qualquer termo nas 148 páginas'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
@@ -112,10 +114,12 @@
         <div class="st" role="listitem">${icon('users', 'si')}<b>+${nf(r.ganhoEntreTurnos.lula / 1e6, 1)} mi</b><span>votos ganhos entre os turnos</span><small>Flávio: +${nf(r.ganhoEntreTurnos.flavio / 1e6, 1)} mi</small></div>
         <div class="st" role="listitem">${icon('clock', 'si')}<b>${nf(t2.abstencao, 2)}%</b><span>abstenção no 2º turno</span><small>1º turno: ${nf(t1.abstencao, 2)}%</small></div>
       </div>
+      <div id="aoVivo"></div>
       ${MODS.map(([g, c, it]) => `<h2 class="h-sec">${g}</h2><div class="tiles">${it.map(([h, i, t, s]) => `<a class="tile c-${c}" href="#${h}">${icon(i, 'ti')}<b>${t}</b><span>${s}</span></a>`).join('')}</div>`).join('')}
       <h2 id="resH">Resumo executivo</h2>
       <div class="doc" id="res0">${resumo.html}</div>`;
     labelTables(app);
+    if (window.SISMO) window.SISMO.aoVivo(document.getElementById('aoVivo'));
     document.getElementById('goRes').addEventListener('click', e => { e.preventDefault(); document.getElementById('resH').scrollIntoView({ behavior: 'smooth' }); });
   };
 
@@ -579,6 +583,9 @@
         <div class="dbtn"><a class="btn fill" href="${d.pdf}" download>PDF · ${d.pdfMB}</a><a class="btn line" href="${d.docx}" download>Word · ${d.docxMB}</a></div></div></article>`).join('')}</div>`;
   };
 
+  /* monitores e Congresso (assets/monitor.js) substituem ou acrescentam módulos */
+  Object.assign(views, (window.SISMO && window.SISMO.views) || {});
+
   /* ---------------- router ---------------- */
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'inicio').split('/');
@@ -589,6 +596,7 @@
     remember(views[v] ? v : 'inicio');
     document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
     if (v !== 'politicas') window.scrollTo({ top: 0 });
+    if (window.SISMO) window.SISMO.saiu(v);
     if (v === 'busca') return;
   }
   document.querySelector('.menu-btn').addEventListener('click', e => { const o = document.body.classList.toggle('nav-open'); e.currentTarget.setAttribute('aria-expanded', o); });

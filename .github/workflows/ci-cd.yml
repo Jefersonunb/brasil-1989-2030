@@ -2,6 +2,8 @@
 # A cada push no main: testa o servidor, publica a imagem Docker no GitHub Container
 # Registry (ghcr.io) e publica o mesmo front-end (web/) no GitHub Pages.
 # Os dois espelhos recebem o mesmo version.json, com o commit de origem.
+# A cada 30 minutos (agendamento), refaz só a coleta dos monitores e republica o Pages;
+# no contêiner, o próprio servidor coleta continuamente.
 name: CI/CD
 
 on:
@@ -9,9 +11,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
 
 concurrency:
-  group: ci-cd-${{ github.ref }}
+  group: ci-cd-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 env:
@@ -30,6 +34,7 @@ jobs:
       - run: npm test
 
   docker:
+    if: github.event_name != 'schedule'
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -76,11 +81,37 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --omit=dev
+      # o estado dos monitores (histórico acumulado) passa de uma execução para a outra pelo cache
+      - uses: actions/cache/restore@v4
+        with:
+          path: .monitor
+          key: monitor-${{ github.run_id }}
+          restore-keys: monitor-
+      - name: Coletar monitores (discursos, atos, Congresso)
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_SENHA: ${{ secrets.INLABS_SENHA }}
+        run: |
+          node server/monitor/run.js .monitor || true
+          mkdir -p web/monitor && cp .monitor/*.json web/monitor/ 2>/dev/null || true
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .monitor
+          key: monitor-${{ github.run_id }}
       - name: Gerar version.json e carimbar o service worker
         run: |
           printf '{"commit":"%s","builtAt":"%s","origem":"github-pages"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > web/version.json

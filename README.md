@@ -11,7 +11,11 @@ O **Sismógrafo** é a aplicação de análise de conjuntura política federal p
 | Início | Números do 2º turno e resumo executivo | Resumo, 3.2 |
 | Mapa 2026 | Mapa interativo por UF (2º turno, 1º turno, governadores), ranking e capitais | 3.2, 3.3 |
 | Perfil do voto | Vantagem de Lula por sexo, renda, escolaridade, religião, raça e região | 3.4, 9.8 |
-| Congresso | Calculadora de coalizão para Câmara e Senado com limiares de votação | 3.2, 9.3 |
+| Discursos e eventos (ao vivo) | Falas do presidente, do vice e dos ministros (página de discursos do Planalto, CanalGov, Agência Gov, Agência Brasil e imprensa), com o modelo de análise: tendências por tema, termos em alta, janelas de oportunidade, questões sensíveis e possibilidades de parceria | 9.2, Parte 10 |
+| Atos normativos (ao vivo) | Decretos, medidas provisórias, portarias e instruções normativas da Presidência e dos ministérios, por órgão e tema | — |
+| Composição de forças | Plenários da Câmara e do Senado cadeira a cadeira (bancadas de 2027 ou em exercício hoje), círculos de coalizão, marcos de votação e arquitetura da coalizão | 3.2, 9.3 |
+| Composição e mudanças (ao vivo) | Parlamentares em exercício, trocas de partido, saldo por partido, revezamento entre titulares e suplentes | — |
+| Sessões e tramitação (ao vivo) | Sessões dos plenários, reuniões de comissões e pautas, votações e projetos em tramitação, com destaque para os ligados às políticas do manual | Parte 10 |
 | Série histórica | PT na Presidência, na Câmara e nas prefeituras, 1989–2026 | 2.2, 2.7, 3.2 |
 | Atores | Índice de Poder Estratégico, redes e sociometria | 6.1, 6.2, 7.2 |
 | Conjuntura e foresight | Monitor de sinais e cenários, forças motrizes e sinais fracos | 6.4, 7.3, 7.4, 7.6 |
@@ -21,6 +25,30 @@ O **Sismógrafo** é a aplicação de análise de conjuntura política federal p
 | Metas e riscos | Indicadores 2028–2030 e matriz de riscos | 6.4, 11.5, 11.6 |
 | CTIS e PICAPS | Trajetória, matriz de contribuição por eixo, ciclo da inteligência cooperativa, agenda e riscos | Anexo A |
 | Documentos | Manual completo em PDF e em Word | Todo o documento |
+
+## Monitores ao vivo
+
+Os módulos marcados como *ao vivo* leem fontes oficiais e jornalísticas e se atualizam sozinhos:
+
+| Monitor | Fontes | Frequência no contêiner |
+| --- | --- | --- |
+| Discursos e eventos | gov.br/planalto (discursos e pronunciamentos), CanalGov e canal de Lula no YouTube, Agência Gov, Agência Brasil, g1, Folha, Poder360, Metrópoles, CartaCapital | a cada 10 min |
+| Sessões e tramitação | Dados abertos da Câmara (eventos, pautas, votações, proposições) e do Senado (plenário, comissões, votações) | a cada 20 min |
+| Atos normativos | Diário Oficial da União (seção 1 e extras), legislação federal do Senado, medidas provisórias da Câmara | a cada 30 min |
+| Composição e mudanças | Dados abertos da Câmara (deputados em exercício e histórico de cada mandato) e do Senado (em exercício, afastados, filiações) | a cada 60 min |
+
+No contêiner, o próprio servidor coleta continuamente (botão **Atualizar agora** em cada módulo). Na versão online, uma coleta agendada no GitHub Actions republica os dados a cada 30 minutos. Cada módulo mostra quando foi atualizado e quais fontes responderam.
+
+**O modelo de análise** usa regras explícitas e verificáveis: dicionários de temas ligados às políticas 10.1 a 10.7 do manual e de sinais (oportunidade, sensibilidade, parceria). A tendência compara a média diária dos últimos 7 dias com a das 3 semanas anteriores; cada marcação mostra os termos que a justificaram, e as "janelas reforçadas" cruzam o que o governo fala com a pauta do Congresso e os atos publicados. O código está em `server/monitor/modelo.js`.
+
+**Portarias e instruções normativas.** A Imprensa Nacional bloqueia a leitura automatizada da página do DOU. O acesso oficial para isso é o [INLABS](https://inlabs.in.gov.br), gratuito, com cadastro. Depois de se cadastrar:
+
+- no contêiner, acrescente `-e INLABS_EMAIL=seu@email -e INLABS_SENHA=suasenha` ao `docker run`;
+- na versão online, crie os segredos `INLABS_EMAIL` e `INLABS_SENHA` em *Settings → Secrets and variables → Actions* do repositório.
+
+Sem isso, decretos e medidas provisórias continuam chegando pelos dados abertos do Senado e da Câmara.
+
+Para guardar o histórico coletado entre atualizações da imagem, use um volume: `-v sismografo-dados:/app/dados-monitor`. Para desligar os monitores, `-e MONITOR=off`.
 
 ## Onde a aplicação roda
 
@@ -38,7 +66,7 @@ O rodapé da aplicação informa onde ela está rodando e de qual versão (commi
 Com o Docker Desktop aberto, em um terminal:
 
 ```bash
-docker run -d --name brasil-1989-2030 -p 18090:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker run -d --name brasil-1989-2030 -p 18090:8080 -v sismografo-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
 Abra http://localhost:18090. A porta 18090 foi escolhida para não conflitar com outros serviços locais; se estiver ocupada, troque o primeiro número (por exemplo `-p 18095:8080`). O contêiner aparece no Docker Desktop, em **Containers**, onde pode ser parado, iniciado e acompanhado (o indicador de saúde fica verde quando a aplicação responde).
@@ -48,7 +76,7 @@ Para atualizar para a versão mais recente publicada:
 ```bash
 docker pull ghcr.io/jefersonunb/brasil-1989-2030:latest
 docker rm -f brasil-1989-2030
-docker run -d --name brasil-1989-2030 -p 18090:8080 --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker run -d --name brasil-1989-2030 -p 18090:8080 -v sismografo-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
 ### A partir do código (Docker Compose)
@@ -90,6 +118,9 @@ Disponível quando a aplicação roda no servidor (Docker ou `npm start`):
 | `GET /api/manual` | Sumário do manual: partes e seções |
 | `GET /api/manual/secoes/:id` | Texto de uma seção (ex.: `s7-7`) |
 | `GET /api/busca?q=termo` | Busca no texto do manual |
+| `GET /monitor/{falas,atos,composicao,agenda,analise,status}.json` | Dados dos monitores (o mesmo formato publicado no GitHub Pages) |
+| `GET /api/monitor/status` | Situação de cada fonte e de cada coleta |
+| `POST /api/monitor/atualizar?quais=falas,atos,agenda,composicao` | Inicia uma coleta imediata (no máximo uma por minuto) |
 
 ## Integração contínua
 
@@ -97,7 +128,9 @@ A cada envio ao branch `main`, o fluxo `.github/workflows/ci-cd.yml`:
 
 1. roda os testes (`npm test`);
 2. gera a imagem Docker para Intel/AMD e Apple Silicon e a publica em `ghcr.io/jefersonunb/brasil-1989-2030` (etiquetas `latest` e o commit);
-3. publica a pasta `web/` no GitHub Pages.
+3. coleta os monitores e publica a pasta `web/` no GitHub Pages.
+
+Além disso, a cada 30 minutos o mesmo fluxo refaz só a coleta dos monitores e republica o Pages (o histórico acumulado passa de uma execução para a outra pelo cache do Actions).
 
 O andamento fica na aba **Actions** do repositório. Pull requests só rodam os testes e a geração da imagem, sem publicar.
 
@@ -111,6 +144,7 @@ web/                  front-end (o que o GitHub Pages publica)
   data/               dados e texto do manual (JSON e JS)
   docs/               o manual em PDF e em Word
 server/               servidor Node.js (Express) e API
+  monitor/            coletores (falas, atos, Congresso), modelo de análise e agendador
 test/                 testes automatizados
 Dockerfile            imagem da aplicação
 docker-compose.yml    execução no Docker Desktop

@@ -1,11 +1,21 @@
+import path from 'node:path';
 import { createApp, versionInfo } from './app.js';
+import { Monitor } from './monitor/index.js';
 
 const port = Number(process.env.PORT) || 8080;
 const host = process.env.HOST || '0.0.0.0';
-const server = createApp().listen(port, host, () => {
+
+// Monitores em tempo real (discursos, atos normativos, Congresso). Desligue com MONITOR=off.
+let monitor = null;
+if (process.env.MONITOR !== 'off') {
+  monitor = new Monitor(process.env.MONITOR_DIR || path.resolve('dados-monitor'));
+  await monitor.iniciar();
+  monitor.agendar();
+}
+const server = createApp({ monitor }).listen(port, host, () => {
   const v = versionInfo();
-  console.log(`Aplicação ${v.name} ${v.version} (commit ${v.commit}) em http://localhost:${port}`);
+  console.log(`Aplicação ${v.name} ${v.version} (commit ${v.commit}) em http://localhost:${port}${monitor ? ' · monitores ligados' : ''}`);
 });
 
 // Encerramento limpo quando o Docker para o contêiner.
-for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 5000).unref(); });
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { monitor?.parar(); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 5000).unref(); });

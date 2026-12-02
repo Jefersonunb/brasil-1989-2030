@@ -1,0 +1,80 @@
+// Orquestra os monitores: coleta, aplica o modelo e grava os arquivos que a interface lê.
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import path from 'node:path';
+import { coletarFalas } from './falas.js';
+import { coletarAtos } from './atos.js';
+import { coletarComposicao, coletarAgenda } from './congresso.js';
+import { analisar, analisarTexto } from './modelo.js';
+
+export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'status'];
+export const INTERVALOS = { falas: 10, agenda: 20, atos: 30, composicao: 60 }; // minutos
+
+export class Monitor {
+  constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }
+  async iniciar() {
+    await mkdir(path.join(this.dir, 'estado'), { recursive: true });
+    for (const k of ['falas', 'atos', 'composicao', 'agenda']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
+    this.status = (await this.ler('status.json')) || this.status;
+    this.status.fontes ||= {}; this.status.tarefas ||= {};
+  }
+  async ler(rel) { try { return JSON.parse(await readFile(path.join(this.dir, rel), 'utf8')); } catch { return null; } }
+  async gravar(rel, obj) { const f = path.join(this.dir, rel), tmp = f + '.tmp'; await writeFile(tmp, JSON.stringify(obj)); await rename(tmp, f); }
+  async arquivo(nome) { try { return await readFile(path.join(this.dir, nome + '.json'), 'utf8'); } catch { return null; } }
+
+  async tarefa(nome) {
+    const t0 = Date.now(); let r;
+    if (nome === 'falas') {
+      const ant = this.estado.falas || {};
+      r = await coletarFalas(ant.itens || [], ant.ministros || {});
+      r.itens.forEach(x => { x.analise ||= analisarTexto(`${x.titulo}. ${x.resumo || ''} ${x.texto ? x.texto.slice(0, 4000) : ''}`); });
+      this.estado.falas = { itens: r.itens, ministros: r.ministros };
+      await this.gravar('estado/falas.json', this.estado.falas);
+      await this.gravar('falas.json', { atualizadoEm: new Date().toISOString(), ministros: r.ministros, itens: r.itens.map(({ texto, ...x }) => x) });
+    } else if (nome === 'atos') {
+      r = await coletarAtos(this.estado.atos || {});
+      r.itens.forEach(x => { x.analise ||= analisarTexto(`${x.titulo}. ${x.ementa || ''}`); });
+      this.estado.atos = { itens: r.itens, diasLidos: r.diasLidos };
+      await this.gravar('estado/atos.json', this.estado.atos);
+      await this.gravar('atos.json', { atualizadoEm: new Date().toISOString(), itens: r.itens });
+    } else if (nome === 'agenda') {
+      r = await coletarAgenda();
+      r.eventos.forEach(e => e.pauta.forEach(i => { i.analise = analisarTexto(i.ementa || ''); }));
+      r.proposicoes.forEach(p => { p.analise = analisarTexto(p.ementa || ''); });
+      const { status, ...dados } = r;
+      if (r.eventos.length || !this.estado.agenda) this.estado.agenda = dados;
+      await this.gravar('estado/agenda.json', this.estado.agenda);
+      await this.gravar('agenda.json', { atualizadoEm: new Date().toISOString(), ...this.estado.agenda });
+    } else if (nome === 'composicao') {
+      r = await coletarComposicao(this.estado.composicao || {});
+      const { status, ...dados } = r;
+      this.estado.composicao = dados;
+      await this.gravar('estado/composicao.json', dados);
+      const c = dados.camara, s = dados.senado;
+      await this.gravar('composicao.json', { atualizadoEm: new Date().toISOString(),
+        camara: c && { legislatura: c.legislatura, total: c.total, membros: c.membros, eventos: c.historico?.eventos || [], historicoEm: c.historico?.em },
+        senado: s && { total: s.total, membros: s.membros, afastados: s.afastados, eventos: s.eventos },
+        detectadas: dados.detectadas || [] });
+    }
+    for (const s of r.status || []) this.status.fontes[s.id] = { ...s, tarefa: nome, em: new Date().toISOString() };
+    this.status.tarefas[nome] = { em: new Date().toISOString(), ms: Date.now() - t0, intervaloMin: INTERVALOS[nome] };
+    // o modelo agregado é refeito a cada coleta
+    await this.gravar('analise.json', analisar({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {} }));
+    this.status.atualizadoEm = new Date().toISOString();
+    await this.gravar('status.json', this.status);
+  }
+  async executar(nomes = Object.keys(INTERVALOS)) {
+    nomes.forEach(n => this.fila.add(n));
+    if (this.ocupado) return false;
+    this.ocupado = true;
+    try {
+      while (this.fila.size) { const n = this.fila.values().next().value; this.fila.delete(n); try { await this.tarefa(n); } catch (e) { this.status.tarefas[n] = { em: new Date().toISOString(), erro: String(e.message || e), intervaloMin: INTERVALOS[n] }; console.error(`[monitor] ${n}:`, e.message || e); } }
+    } finally { this.ocupado = false; }
+    return true;
+  }
+  agendar() {
+    const vencidas = () => Object.entries(INTERVALOS).filter(([n, min]) => { const t = this.status.tarefas[n]?.em; return !t || Date.now() - new Date(t).getTime() >= min * 60e3 - 15e3; }).map(([n]) => n);
+    const ciclo = () => { const v = vencidas(); if (v.length) this.executar(v).catch(() => {}); };
+    setTimeout(ciclo, 2000); this.timer = setInterval(ciclo, 60e3); this.timer.unref?.();
+  }
+  parar() { clearInterval(this.timer); }
+}

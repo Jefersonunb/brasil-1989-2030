@@ -1,0 +1,360 @@
+/* Sismógrafo · monitores em tempo real do Poder Executivo e do Congresso, e plenários cadeira a cadeira.
+   Os dados vêm de monitor/*.json: no contêiner, o servidor coleta continuamente; no GitHub Pages,
+   uma coleta agendada republica os arquivos a cada 30 minutos. */
+(function () {
+  'use strict';
+  const D = window.DATA;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const nf = v => Number(v || 0).toLocaleString('pt-BR');
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const dt = (iso, hora = true) => { if (!iso) return '—'; const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: hora ? undefined : 'numeric' }) + (hora && iso.length > 10 ? ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : ''); };
+  const ago = iso => { if (!iso) return 'ainda não coletado'; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'agora há pouco' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
+  const diaISO = (k = 0) => { const d = new Date(Date.now() - 3 * 3600e3 + k * 864e5); return d.toISOString().slice(0, 10); };
+  const diaLongo = d => { const t = new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  // migrações automáticas por fusão ou incorporação de partidos (não são decisões individuais)
+  const FUSAO = { PSC: ['PODE'], PATRIOTA: ['PRD'], PTB: ['PRD'], PROS: ['SOLIDARIEDADE'] };
+  const porFusao = t => (FUSAO[chave(t.de)] || []).includes(chave(t.para));
+  const linkExt = (url, txt) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${txt}</a>` : txt;
+  const corta = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
+
+  /* ---------- dica flutuante ---------- */
+  const tip = () => document.getElementById('tip');
+  function dicas(root) {
+    root.querySelectorAll('[data-tip]').forEach(n => {
+      n.addEventListener('mousemove', e => { const t = tip(); t.innerHTML = n.getAttribute('data-tip'); t.style.opacity = 1; t.style.left = Math.min(e.clientX + 14, innerWidth - 270) + 'px'; t.style.top = (e.clientY + 14) + 'px'; });
+      n.addEventListener('mouseleave', () => { tip().style.opacity = 0; });
+    });
+  }
+
+  /* ---------- temas do modelo (os mesmos de server/monitor/modelo.js) ---------- */
+  const TEMAS = { seguranca: ['Segurança pública', '10.1'], custo: ['Custo de vida e energia', '10.2'], trabalho: ['Trabalho e renda', '10.3'], saude: ['Saúde e cuidado', '10.4'], desenvolvimento: ['Desenvolvimento e indústria', '10.5'], digital: ['Soberania digital', '10.6'], integridade: ['Integridade do Estado', '10.7'], fiscal: ['Fiscal e tributos'], social: ['Proteção social'], educacao: ['Educação'], ambiente: ['Clima e ambiente'], agro: ['Agro e reforma agrária'], externa: ['Política externa'], institucional: ['Relação entre Poderes'] };
+  const tchip = id => { const t = TEMAS[id]; if (!t) return ''; return t[1] ? `<a class="tchip pri" href="#politicas/s${t[1].replace('.', '-')}" title="Política ${t[1]} do manual">${esc(t[0])}<b>${t[1]}</b></a>` : `<span class="tchip">${esc(t[0])}</span>`; };
+  const temasDe = x => (x.analise?.temas || x.temas || []).slice(0, 3).map(tchip).join('');
+  const opcoesTema = () => `<option value="">Todos os temas</option>` + Object.entries(TEMAS).map(([k, [n, p]]) => `<option value="${k}">${esc(n)}${p ? ' · ' + p : ''}</option>`).join('');
+
+  /* ---------- dados ---------- */
+  const memo = {}; let servidor = null;
+  async function mon(nome, novo = false) {
+    if (!novo && memo[nome] && Date.now() - memo[nome].t < 30e3) return memo[nome].d;
+    try { const r = await fetch(`monitor/${nome}.json`, { cache: 'no-cache' }); if (!r.ok) throw 0; const d = await r.json(); memo[nome] = { t: Date.now(), d }; return d; }
+    catch { return memo[nome]?.d || null; }
+  }
+  async function modoServidor() {
+    if (servidor !== null) return servidor;
+    try { const r = await fetch('api/monitor/status', { cache: 'no-store' }); servidor = r.ok && (await r.json()).ativo === true; } catch { servidor = false; }
+    return servidor;
+  }
+  // reatualiza a vista enquanto ela estiver aberta
+  let vigia = null;
+  function vigiar(nome, fn, ms = 60e3) { clearInterval(vigia); vigia = setInterval(() => { if (!location.hash.startsWith('#' + nome)) { clearInterval(vigia); return; } fn(); }, ms); }
+
+  async function barraStatus(el, tarefas, dados) {
+    const [st, srv] = await Promise.all([mon('status', true), modoServidor()]);
+    const fontes = Object.values(st?.fontes || {}).filter(f => tarefas.includes(f.tarefa));
+    const ok = fontes.filter(f => f.ok).length;
+    const quando = dados?.atualizadoEm;
+    el.innerHTML = `<div class="livebar"><span class="pulse ${quando && Date.now() - new Date(quando) < 90 * 60e3 ? 'on' : ''}"></span>
+      <span><b>Atualizado ${ago(quando)}</b>${quando ? ` · ${dt(quando)}` : ''}</span>
+      <span class="lb-m">${srv ? 'Coleta contínua neste servidor' : 'Versão online: coleta a cada 30 minutos'}</span>
+      <details class="lb-f"><summary>${ok} de ${fontes.length} fontes respondendo</summary><ul>${fontes.map(f => `<li class="${f.ok ? 'ok' : 'no'}"><b>${f.ok ? '✓' : '✗'}</b> ${esc(f.nome)}${f.ok ? '' : ` · <span>${esc(f.erro)}</span>`}</li>`).join('')}</ul></details>
+      ${srv ? `<button class="hbtn line sm" id="lbUp">${icon('refresh')}Atualizar agora</button>` : ''}</div>`;
+    const b = el.querySelector('#lbUp');
+    if (b) b.addEventListener('click', async () => {
+      b.disabled = true; b.lastChild.textContent = 'Coletando…';
+      const r = await fetch('api/monitor/atualizar?quais=' + tarefas.join(','), { method: 'POST' }).catch(() => null);
+      if (r && r.status === 429) { b.lastChild.textContent = 'Aguarde 1 minuto'; return; }
+      const t0 = Date.now();
+      const espera = setInterval(async () => { const s = await fetch('api/monitor/status', { cache: 'no-store' }).then(r => r.json()).catch(() => ({})); if ((!s.ocupado && Date.now() - t0 > 4000) || Date.now() - t0 > 180e3) { clearInterval(espera); Object.keys(memo).forEach(k => delete memo[k]); window.dispatchEvent(new HashChangeEvent('hashchange')); } }, 3000);
+    });
+  }
+  const vazio = (msg) => `<div class="card empty">${icon('live')}<p>${msg}</p></div>`;
+  const semDados = () => vazio('Os monitores ainda não têm dados. No contêiner, a primeira coleta leva cerca de um minuto depois que o servidor inicia; na versão online, os dados chegam com a próxima publicação agendada.');
+
+  /* ================= plenário cadeira a cadeira ================= */
+  const ORDEM_ESQ = ['PSOL', 'PSOL-REDE', 'REDE', 'PCDOB', 'PT', 'PT-PCDOB-PV', 'PV', 'PSB', 'PDT'];
+  const ORDEM_DIR = ['REPUBLICANOS*', 'MISSAO', 'NOVO', 'PL'];
+  const CORES = { PT: '#C8102E', 'PT-PCDOB-PV': '#C8102E', PCDOB: '#8E1B2B', PV: '#4E9A3A', PSB: '#E8862A', PSOL: '#8E44AD', 'PSOL-REDE': '#8E44AD', REDE: '#1FA39B', PDT: '#E25E5E',
+    PSD: '#D9A21B', MDB: '#A9812C', PP: '#7C8DA6', UNIAO: '#5E9FB8', 'UNIAO-PP': '#5E9FB8', REPUBLICANOS: '#7FA36B', PODE: '#9C89B8', PODEMOS: '#9C89B8', PSDB: '#6FA8DC', 'PSDB-CIDADANIA': '#6FA8DC', CIDADANIA: '#A3C1AD', AVANTE: '#C38D9E', SOLIDARIEDADE: '#E3B505', 'PRD-SOLIDARIEDADE': '#BFA16A', PRD: '#BFA16A',
+    PL: '#18326E', NOVO: '#3E6FD8', MISSAO: '#2B4F9E', 'SEM PARTIDO': '#B8BEC8', 'S/PARTIDO': '#B8BEC8' };
+  const chave = p => norm(p).toUpperCase().replace(/\s+/g, ' ').trim();
+  const corPartido = p => CORES[chave(p)] || '#A7A9AC';
+  const blocoDe = p => { const k = chave(p); if (ORDEM_ESQ.includes(k)) return 'Esquerda'; if (['PL', 'NOVO', 'MISSAO'].includes(k)) return 'Direita ideológica'; if (/SEM PARTIDO|S\/PARTIDO/.test(k)) return 'Sem partido'; return 'Centro'; };
+  function ordenarPartidos(P) {
+    const pos = p => { const k = chave(p.p), b = p.bloco || blocoDe(p.p); if (b === 'Esquerda') return [0, ORDEM_ESQ.indexOf(k) < 0 ? 50 : ORDEM_ESQ.indexOf(k)]; if (b === 'Direita ideológica') return [2, ORDEM_DIR.indexOf(k) < 0 ? 0 : ORDEM_DIR.indexOf(k)]; if (b === 'Sem partido') return [3, 0]; return [1, -p.c]; };
+    return [...P].sort((a, b) => { const x = pos(a), y = pos(b); return x[0] - y[0] || x[1] - y[1]; });
+  }
+  function plenario(cadeiras, { largura = 620, centro = '', sub = '' } = {}) {
+    const N = cadeiras.length; if (!N) return '';
+    const R = Math.max(3, Math.round(Math.sqrt(N / 4.3))), r0 = 0.44;
+    const raios = Array.from({ length: R }, (_, i) => r0 + (1 - r0) * i / (R - 1)), soma = raios.reduce((a, b) => a + b, 0);
+    const n = raios.map(r => Math.floor(N * r / soma)); let falta = N - n.reduce((a, b) => a + b, 0); for (let i = R - 1; falta > 0; i = (i - 1 + R) % R, falta--) n[i]++;
+    const pos = []; raios.forEach((r, i) => { for (let j = 0; j < n[i]; j++) pos.push({ r, a: n[i] > 1 ? Math.PI * (1 - j / (n[i] - 1)) : Math.PI / 2 }); });
+    pos.sort((p, q) => q.a - p.a || p.r - q.r);
+    const pad = 14, Rpx = largura / 2 - pad, cx = largura / 2, cy = Rpx + pad, alt = cy + pad + 6;
+    const dot = Math.min(Rpx * (1 - r0) / (R - 1) * 0.42, Math.PI * r0 * Rpx / n[0] * 0.42);
+    const g = cadeiras.map((c, k) => { const p = pos[k], x = cx + p.r * Rpx * Math.cos(p.a), y = cy - p.r * Rpx * Math.sin(p.a); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dot.toFixed(2)}" fill="${c.cor}" class="${c.on === false ? 'off' : ''}" data-tip="${esc(c.tip)}"/>`; }).join('');
+    return `<svg class="plen" viewBox="0 0 ${largura} ${alt.toFixed(0)}" role="img" aria-label="Plenário com ${N} cadeiras">${g}
+      <text x="${cx}" y="${cy - Rpx * r0 * 0.3}" text-anchor="middle" class="pl-n">${centro}</text><text x="${cx}" y="${cy - 4}" text-anchor="middle" class="pl-s">${sub}</text></svg>`;
+  }
+
+  /* ================= Congresso · composição de forças ================= */
+  const PRESETS = {
+    esquerda: { n: 'Núcleo de esquerda', f: p => (p.bloco || blocoDe(p.p)) === 'Esquerda' },
+    anel: { n: '+ MDB e PSD', f: p => (p.bloco || blocoDe(p.p)) === 'Esquerda' || ['MDB', 'PSD'].includes(chave(p.p)) },
+    ampla: { n: 'Coalizão ampla', f: p => !['Direita ideológica', 'Sem partido'].includes(p.bloco || blocoDe(p.p)) },
+    oposicao: { n: 'Bloco de direita', f: p => (p.bloco || blocoDe(p.p)) === 'Direita ideológica' || ['PP', 'REPUBLICANOS', 'UNIAO-PP'].includes(chave(p.p)) },
+  };
+  const LIMIARES = { camara: D.camara2027.limiares, senado: D.senado2027.limiares };
+  const subnav = (base, atual, itens) => `<nav class="subnav" aria-label="Subdivisões">${itens.map(([k, t, i]) => `<a href="#${base}/${k}" class="${k === atual ? 'on' : ''}" ${k === atual ? 'aria-current="page"' : ''}>${icon(i)}${t}</a>`).join('')}</nav>`;
+  const CASAS = [['camara', 'Câmara dos Deputados', 'landmark'], ['senado', 'Senado Federal', 'seats']];
+
+  async function viewCongresso(arg) {
+    const [casaArg, fonteArg] = String(arg || '').split('-');
+    const casa = casaArg === 'senado' ? 'senado' : 'camara';
+    let fonte = fonteArg === 'atual' ? 'atual' : '2027';
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Congresso · Seções 3.2 e 9.3</span><h1>Composição de forças</h1>
+      <p class="lead">Cada ponto é uma cadeira. Escolha os partidos, ou um dos círculos de coalizão do manual, para ver quantas cadeiras a coalizão soma e quais marcos de votação ela alcança.</p>
+      ${subnav('congresso', casa, CASAS)}
+      <div class="controls"><div class="seg" id="fonte"><button data-v="2027" class="${fonte === '2027' ? 'on' : ''}">Bancadas eleitas para 2027</button><button data-v="atual" class="${fonte === 'atual' ? 'on' : ''}">Em exercício hoje</button></div>
+      <div class="seg" id="pre">${Object.entries(PRESETS).map(([k, p]) => `<button data-v="${k}">${p.n}</button>`).join('')}<button data-v="none">Limpar</button></div></div>
+      <div class="plen-grid"><div class="card plen-card"><div id="plen"></div><div id="leg" class="legend"></div></div>
+      <div class="card"><div id="tot"></div><h3>Marcos de votação</h3><div id="thr"></div><h3>Partidos e federações</h3><div id="plist" class="ptylist"></div></div></div>
+      <h2>Arquitetura da coalizão proposta</h2><div class="card" id="arq"></div><p class="src" id="srcC"></p>`;
+    const C = D.tabelas.coalizao;
+    $('#arq').innerHTML = `<div class="scroll"><table class="stack tbl"><thead><tr>${C.header.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${C.rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(C.header[i])}">${esc(c).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    let comp = null, on = null;
+    async function partidos() {
+      if (fonte === '2027') { const src = casa === 'camara' ? D.camara2027 : D.senado2027; return { P: src.partidos.map(p => ({ p: p.p, c: p.c, bloco: p.bloco || blocoDe(p.p) })), membros: null, fonteTxt: casa === 'camara' ? 'Bancadas eleitas em 2026 para a legislatura de 2027 (Agência Câmara e CNN Brasil, 5/10/2026; Seções 3.2 e 9.3)' : 'Senado a partir de 2027 (Agência Senado, 25/10/2026; Seção 3.2)' }; }
+      comp = comp || await mon('composicao');
+      const c = comp?.[casa]; if (!c) return null;
+      const cont = {}; c.membros.forEach(m => { cont[m.partido] = (cont[m.partido] || 0) + 1; });
+      return { P: Object.entries(cont).map(([p, n]) => ({ p, c: n, bloco: blocoDe(p) })), membros: c.membros, fonteTxt: `Parlamentares em exercício hoje (${casa === 'camara' ? 'Câmara dos Deputados' : 'Senado Federal'}, dados abertos) · atualizado ${ago(comp.atualizadoEm)}` };
+    }
+    async function desenhar() {
+      const d = await partidos();
+      if (!d) { $('#plen').innerHTML = semDados(); ['#leg', '#tot', '#thr', '#plist'].forEach(s => { $(s).innerHTML = ''; }); return; }
+      const P = ordenarPartidos(d.P), total = P.reduce((s, p) => s + p.c, 0);
+      if (!on) on = new Set(P.filter(PRESETS.anel.f).map(p => p.p));
+      const soma = P.filter(p => on.has(p.p)).reduce((s, p) => s + p.c, 0);
+      let cad = [];
+      if (d.membros) { const porP = {}; d.membros.forEach(m => (porP[m.partido] ||= []).push(m)); P.forEach(p => (porP[p.p] || []).sort((a, b) => a.nome.localeCompare(b.nome)).forEach(m => cad.push({ cor: corPartido(p.p), on: on.has(p.p), tip: `<b>${esc(m.nome)}</b><br>${esc(m.partido)}-${esc(m.uf)}${m.condicao && m.condicao !== 'Titular' ? ' · ' + esc(m.condicao) : ''}` }))); }
+      else P.forEach(p => { for (let k = 0; k < p.c; k++) cad.push({ cor: corPartido(p.p), on: on.has(p.p), tip: `<b>${esc(p.p)}</b>: ${p.c} cadeiras` }); });
+      $('#plen').innerHTML = plenario(cad, { largura: 640, centro: nf(soma), sub: `cadeiras na coalizão, de ${total}` });
+      $('#leg').innerHTML = P.map(p => `<span class="${on.has(p.p) ? '' : 'off'}"><i style="background:${corPartido(p.p)}"></i>${esc(p.p)} <b>${p.c}</b></span>`).join('');
+      $('#tot').innerHTML = `<div class="kpi"><div class="n">${soma}</div><div class="l">de ${total} cadeiras · ${Math.round(soma / total * 100)}% da casa</div></div>`;
+      $('#thr').innerHTML = LIMIARES[casa].map(l => `<div class="marco ${soma >= l.v ? 'ok' : ''}"><div><b>${esc(l.n)}</b><span>${l.v} votos · ${soma >= l.v ? 'alcançado' : `faltam ${l.v - soma}`}</span></div><div class="mbar"><i style="width:${Math.min(100, soma / l.v * 100)}%"></i></div></div>`).join('');
+      $('#plist').innerHTML = ['Esquerda', 'Centro', 'Direita ideológica', 'Sem partido'].map(b => { const ps = P.filter(p => (p.bloco || blocoDe(p.p)) === b); return ps.length ? `<div class="pgrp"><span>${b}</span>${ps.map(p => `<label class="party"><input type="checkbox" data-p="${esc(p.p)}" ${on.has(p.p) ? 'checked' : ''}><i style="background:${corPartido(p.p)}"></i>${esc(p.p)}<span class="c">${p.c}</span></label>`).join('')}</div>` : ''; }).join('');
+      $('#plist').querySelectorAll('input').forEach(i => i.addEventListener('change', () => { i.checked ? on.add(i.dataset.p) : on.delete(i.dataset.p); desenhar(); }));
+      $('#srcC').textContent = 'Fonte: ' + d.fonteTxt;
+      dicas($('#plen'));
+      desenhar.P = P;
+    }
+    app.querySelectorAll('#fonte button').forEach(b => b.addEventListener('click', () => { fonte = b.dataset.v; on = null; app.querySelectorAll('#fonte button').forEach(x => x.classList.toggle('on', x === b)); history.replaceState(null, '', `#congresso/${casa}${fonte === 'atual' ? '-atual' : ''}`); desenhar(); }));
+    app.querySelectorAll('#pre button').forEach(b => b.addEventListener('click', () => { const P = desenhar.P || []; on = new Set(b.dataset.v === 'none' ? [] : P.filter(PRESETS[b.dataset.v].f).map(p => p.p)); desenhar(); }));
+    await desenhar();
+  }
+
+  /* ================= Congresso · composição e mudanças ================= */
+  async function viewComposicao(arg) {
+    const casa = arg === 'senado' ? 'senado' : 'camara', nomeCasa = casa === 'camara' ? 'Câmara' : 'Senado';
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Congresso · ao vivo</span><h1>Composição e mudanças</h1>
+      <p class="lead">Quem ocupa cada cadeira hoje, as trocas de partido desde o início da legislatura e o revezamento entre titulares e suplentes, a partir dos dados abertos da Câmara e do Senado.</p>
+      ${subnav('composicao', casa, CASAS)}<div id="lb"></div><div id="cx"><p class="muted">Carregando…</p></div>`;
+    const render = async () => {
+      const comp = await mon('composicao'); barraStatus($('#lb'), ['composicao'], comp);
+      const c = comp?.[casa]; if (!c) { $('#cx').innerHTML = semDados(); return; }
+      const ev = [...(c.eventos || []), ...(comp.detectadas || []).filter(e => e.casa === nomeCasa)].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+      const todasTrocas = ev.filter(e => e.tipo === 'partido'), trocas = todasTrocas.filter(t => !porFusao(t)), fusoes = todasTrocas.length - trocas.length, mov = ev.filter(e => e.tipo !== 'partido');
+      const sup = c.membros.filter(m => m.condicao && m.condicao !== 'Titular');
+      const d30 = ev.filter(e => e.data && Date.now() - new Date(e.data) < 30 * 864e5).length;
+      const cont = {}; c.membros.forEach(m => { cont[m.partido] = (cont[m.partido] || 0) + 1; });
+      const P = ordenarPartidos(Object.entries(cont).map(([p, n]) => ({ p, c: n })));
+      const cad = []; P.forEach(p => c.membros.filter(m => m.partido === p.p).sort((a, b) => a.nome.localeCompare(b.nome)).forEach(m => cad.push({ cor: corPartido(p.p), on: !(m.condicao && m.condicao !== 'Titular') || true, tip: `<b>${esc(m.nome)}</b><br>${esc(m.partido)}-${esc(m.uf)}${m.condicao && m.condicao !== 'Titular' ? '<br>' + esc(m.condicao) + (m.titular ? ' no lugar de ' + esc(m.titular) : '') : ''}` })));
+      const saldo = {}; trocas.forEach(t => { saldo[t.para] = (saldo[t.para] || 0) + 1; saldo[t.de] = (saldo[t.de] || 0) - 1; });
+      const sal = Object.entries(saldo).filter(([, v]) => v).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...sal.map(([, v]) => Math.abs(v)));
+      $('#cx').innerHTML = `<div class="stats">
+          <div class="st">${icon('seats', 'si')}<b>${c.membros.length}</b><span>em exercício</span><small>de ${c.total} cadeiras</small></div>
+          <div class="st">${icon('users', 'si')}<b>${sup.length}</b><span>suplentes em exercício</span><small>${casa === 'senado' ? (c.afastados || []).filter(a => /titular/i.test(a.condicao)).length + ' titulares afastados' : 'titulares licenciados ou no Executivo'}</small></div>
+          <div class="st">${icon('swap', 'si')}<b>${trocas.length}</b><span>trocas de partido</span><small>desde ${casa === 'camara' && c.legislatura ? dt(c.legislatura.inicio, false) : '1/2/2023'}${fusoes ? ` · sem ${fusoes} por fusão` : ''}</small></div>
+          <div class="st">${icon('clock', 'si')}<b>${d30}</b><span>movimentações em 30 dias</span><small>trocas, posses e licenças</small></div></div>
+        <div class="plen-grid"><div class="card plen-card">${plenario(cad, { largura: 640, centro: nf(c.membros.length), sub: 'em exercício hoje' })}<div class="legend">${P.map(p => `<span><i style="background:${corPartido(p.p)}"></i>${esc(p.p)} <b>${p.c}</b></span>`).join('')}</div></div>
+        <div class="card"><h3 style="margin-top:0">Saldo das trocas de partido</h3><p class="muted sm">Entradas menos saídas de parlamentares nesta legislatura, sem contar as migrações automáticas por fusão de partidos (PSC → Podemos, PTB e Patriota → PRD, PROS → Solidariedade).</p>
+          ${sal.length ? `<div class="hbars">${sal.map(([p, v]) => `<div class="hb"><span>${esc(p)}</span><div class="hb-t"><i class="${v > 0 ? 'pos' : 'neg'}" style="width:${Math.abs(v) / mx * 50}%;${v > 0 ? 'left:50%' : `right:50%`}"></i></div><b class="${v > 0 ? 'pos' : 'neg'}">${v > 0 ? '+' : ''}${v}</b></div>`).join('')}</div>` : '<p class="muted">Nenhuma troca registrada.</p>'}</div></div>
+        ${casa === 'senado' ? `<h2>Suplentes em exercício</h2><div class="card">${tabela(['Suplente', 'Partido-UF', 'No lugar de', 'Desde'], sup.sort((a, b) => String(b.desde).localeCompare(String(a.desde))).map(m => [esc(m.nome) + ` <span class="pill">${esc(m.condicao)}</span>`, `${esc(m.partido)}-${esc(m.uf)}`, esc(m.titular || '—'), dt(m.desde, false)]))}</div>
+          <h2>Titulares afastados</h2><div class="card">${tabela(['Titular', 'Partido-UF', 'Motivo', 'Desde'], (c.afastados || []).filter(a => /titular/i.test(a.condicao)).map(a => [esc(a.nome), `${esc(a.partido || '—')}-${esc(a.uf || '')}`, esc(a.causa || '—'), dt(a.desde, false)]))}</div>` : ''}
+        <h2>Trocas de partido</h2><div class="filters"><input type="search" id="fT" placeholder="Filtrar por nome, partido ou UF" aria-label="Filtrar trocas"></div>
+        <div class="card" id="tT"></div>
+        <h2>Titulares e suplentes: entradas e saídas</h2><div class="filters"><select id="fM" aria-label="Tipo de movimento"><option value="">Entradas e saídas</option><option value="entrada">Só entradas</option><option value="saida">Só saídas</option></select><input type="search" id="fMq" placeholder="Filtrar por nome, partido, UF ou motivo" aria-label="Filtrar movimentos"></div>
+        <div class="card" id="tM"></div>
+        <p class="src">Fonte: ${casa === 'camara' ? 'Câmara dos Deputados, dados abertos (deputados em exercício e histórico de cada mandato)' : 'Senado Federal, dados abertos (senadores em exercício, afastados e filiações partidárias)'}. Marcados com ● foram detectados pelo monitor ao comparar duas leituras seguidas.</p>`;
+      const desenhaT = () => { const q = norm($('#fT').value); $('#tT').innerHTML = tabela(['Data', 'Parlamentar', 'UF', 'De', 'Para'], trocas.filter(t => !q || norm(`${t.nome} ${t.de} ${t.para} ${t.uf}`).includes(q)).slice(0, 300).map(t => [dt(t.data, false), (t.detectado ? '● ' : '') + esc(t.nome), esc(t.uf), `<span class="pdot" style="--c:${corPartido(t.de)}">${esc(t.de)}</span>`, `<span class="pdot" style="--c:${corPartido(t.para)}">${esc(t.para)}</span>`]), 'Nenhuma troca encontrada.'); };
+      const desenhaM = () => { const q = norm($('#fMq').value), k = $('#fM').value; $('#tM').innerHTML = tabela(['Data', 'Parlamentar', 'Partido-UF', 'Movimento', 'Condição', 'Motivo'], mov.filter(m => (!k || m.tipo === k) && (!q || norm(`${m.nome} ${m.partido} ${m.uf} ${m.motivo}`).includes(q))).slice(0, 300).map(m => [dt(m.data, false), (m.detectado ? '● ' : '') + esc(m.nome), `${esc(m.partido || '—')}-${esc(m.uf || '')}`, m.tipo === 'entrada' ? '<span class="badge ok">Entrada</span>' : '<span class="badge no">Saída</span>', esc(m.condicao || '—'), esc(m.motivo || '')]), 'Nenhum movimento encontrado.'); };
+      $('#fT').addEventListener('input', desenhaT); $('#fM').addEventListener('change', desenhaM); $('#fMq').addEventListener('input', desenhaM);
+      desenhaT(); desenhaM(); dicas($('#cx'));
+    };
+    await render(); vigiar('composicao', render, 5 * 60e3);
+  }
+  function tabela(cab, linhas, vazioTxt = 'Sem registros.') {
+    if (!linhas.length) return `<p class="muted">${vazioTxt}</p>`;
+    return `<div class="scroll"><table class="stack tbl"><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${linhas.map(l => `<tr>${l.map((c, i) => `<td data-label="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  /* ================= Congresso · sessões e tramitação ================= */
+  async function viewLegislativo(arg) {
+    const aba = ['agenda', 'votacoes', 'tramitacao'].includes(arg) ? arg : 'agenda';
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Congresso · ao vivo</span><h1>Sessões e tramitação</h1>
+      <p class="lead">Sessões dos plenários, reuniões das comissões com suas pautas, votações recentes e projetos em tramitação na Câmara e no Senado. Os itens ligados às políticas do manual aparecem destacados.</p>
+      ${subnav('legislativo', aba, [['agenda', 'Sessões e comissões', 'calendar'], ['tramitacao', 'Projetos em tramitação', 'scroll'], ['votacoes', 'Votações', 'landmark']])}
+      <div id="lb"></div>
+      <div class="filters"><div class="seg" id="fC"><button data-v="" class="on">Câmara e Senado</button><button data-v="Câmara">Câmara</button><button data-v="Senado">Senado</button></div>
+        <select id="fTe" aria-label="Tema">${opcoesTema()}</select><input type="search" id="fQ" placeholder="Buscar órgão, projeto ou assunto" aria-label="Buscar">
+        ${aba === 'agenda' ? '<label class="chk"><input type="checkbox" id="fD"> Só deliberativas</label><label class="chk"><input type="checkbox" id="fAnt"> Incluir dias anteriores</label>' : ''}</div><div id="lx"><p class="muted">Carregando…</p></div>`;
+    let casa = '';
+    app.querySelectorAll('#fC button').forEach(b => b.addEventListener('click', () => { casa = b.dataset.v; app.querySelectorAll('#fC button').forEach(x => x.classList.toggle('on', x === b)); desenhar(); }));
+    ['#fTe', '#fQ', '#fD', '#fAnt'].forEach(s => { const e = $(s); if (e) e.addEventListener(e.type === 'search' ? 'input' : 'change', () => desenhar()); });
+    let A = null;
+    const itemPauta = i => `<li>${linkExt(i.url, `<b>${esc(i.titulo)}</b>`)}${i.regime ? ` <span class="pill">${esc(i.regime)}</span>` : ''}${i.ementa ? `<span class="em">${esc(i.ementa)}</span>` : ''}<span class="mt">${i.relator ? 'Relator: ' + esc(i.relator) + ' · ' : ''}${temasDe(i)}</span></li>`;
+    function desenhar() {
+      if (!A) { $('#lx').innerHTML = semDados(); return; }
+      const te = $('#fTe').value, q = norm($('#fQ').value), so = $('#fD')?.checked;
+      const casaOk = x => !casa || x.casa === casa;
+      const temaOk = x => !te || (x.analise?.temas || []).includes(te);
+      if (aba === 'agenda') {
+        const ant = $('#fAnt')?.checked, hoje0 = diaISO();
+        const evs = A.eventos.filter(e => casaOk(e) && (ant || String(e.inicio).slice(0, 10) >= hoje0) && (!so || /deliberativ/i.test(e.tipo)) && (!te || e.pauta.some(temaOk)) && (!q || norm(`${e.tipo} ${e.descricao} ${e.orgaos.map(o => o.sigla + ' ' + o.nome).join(' ')} ${e.pauta.map(i => i.titulo + ' ' + i.ementa).join(' ')}`).includes(q)));
+        const dias = {}; evs.forEach(e => (dias[String(e.inicio).slice(0, 10)] ||= []).push(e));
+        const hoje = diaISO();
+        $('#lx').innerHTML = Object.keys(dias).length ? Object.entries(dias).sort().map(([d, es]) => `<h3 class="day ${d === hoje ? 'hoje' : ''}">${diaLongo(d)}${d === hoje ? ' <span class="badge live">hoje</span>' : ''}<small>${es.length} ${es.length > 1 ? 'eventos' : 'evento'}</small></h3>
+          <div class="evs">${es.map(e => { const pa = te ? e.pauta.filter(temaOk) : e.pauta, pri = e.pauta.filter(i => (i.analise?.temas || []).some(t => TEMAS[t]?.[1])).length; return `<article class="ev ${/cancel/i.test(e.situacao) ? 'cancel' : ''}">
+            <div class="ev-h"><span class="ev-t">${String(e.inicio).slice(11, 16) || '—'}</span><span class="badge ${e.casa === 'Câmara' ? 'cd' : 'sf'}">${e.casa}</span><b>${esc(e.orgaos.map(o => o.sigla).filter(Boolean).join(', '))}</b><span class="ev-n">${esc(e.orgaos[0]?.nome || '')}</span><span class="badge ${/cancel/i.test(e.situacao) ? 'no' : /encerr|realizad/i.test(e.situacao) ? 'mute' : /andamento/i.test(e.situacao) ? 'live' : ''}">${esc(e.situacao || '')}</span></div>
+            <p class="ev-d"><b>${esc(e.tipo)}</b>${e.descricao ? ' · ' + esc(corta(e.descricao, 260)) : ''}</p>
+            ${e.pauta.length ? `<details ${te || q ? 'open' : ''}><summary>Pauta: ${e.pauta.length} ${e.pauta.length > 1 ? 'itens' : 'item'}${pri ? ` · <span class="pri-n">${pri} ligado${pri > 1 ? 's' : ''} às políticas do manual</span>` : ''}</summary><ul class="pauta">${pa.map(itemPauta).join('')}</ul></details>` : ''}
+            <a class="ev-l" href="${esc(e.url)}" target="_blank" rel="noopener">${icon('arrow')}Página oficial</a></article>`; }).join('')}</div>`).join('') : '<p class="muted">Nenhum evento com esses filtros.</p>';
+      } else if (aba === 'votacoes') {
+        const vs = A.votacoes.filter(v => casaOk(v) && (!q || norm(`${v.descricao} ${v.orgao}`).includes(q)));
+        $('#lx').innerHTML = `<div class="card">${tabela(['Data', 'Casa', 'Órgão', 'O que foi votado', 'Resultado'], vs.slice(0, 250).map(v => [dt(v.data), `<span class="badge ${v.casa === 'Câmara' ? 'cd' : 'sf'}">${v.casa}</span>`, esc(v.orgao || ''), linkExt(v.url, esc(corta(v.descricao, 320))), v.aprovada === true ? '<span class="badge ok">Aprovada</span>' : v.aprovada === false ? '<span class="badge no">Rejeitada</span>' : '—']), 'Nenhuma votação no período.')}</div><p class="src">Câmara: votações em plenário e comissões nos últimos 10 dias. Senado: votações nominais em plenário.</p>`;
+      } else {
+        const pautas = A.eventos.filter(e => e.inicio >= diaISO(-1) && !/cancel/i.test(e.situacao) && casaOk(e)).flatMap(e => e.pauta.map(i => ({ ...i, casa: e.casa, orgao: e.orgaos.map(o => o.sigla).join(', '), plen: /PLEN|^CN$/.test(e.orgaos[0]?.sigla || '') || /sess[aã]o/i.test(e.tipo), quando: e.inicio })));
+        const f = x => temaOk(x) && (!q || norm(`${x.titulo} ${x.ementa} ${x.orgao}`).includes(q));
+        const com = pautas.filter(x => !x.plen && f(x)), plen = pautas.filter(x => x.plen && f(x));
+        const props = A.proposicoes.filter(p => casaOk(p) && temaOk(p) && (!q || norm(`${p.sigla} ${p.ementa} ${p.orgao} ${p.tramitacao}`).includes(q)));
+        const lista = xs => xs.length ? `<ul class="pauta grande">${xs.slice(0, 150).map(i => `<li><span class="mt"><span class="badge ${i.casa === 'Câmara' ? 'cd' : 'sf'}">${i.casa}</span> ${esc(i.orgao)} · ${dt(i.quando)}</span>${linkExt(i.url, `<b>${esc(i.titulo)}</b>`)}${i.regime ? ` <span class="pill">${esc(i.regime)}</span>` : ''}${i.ementa ? `<span class="em">${esc(i.ementa)}</span>` : ''}<span class="mt">${i.relator ? 'Relator: ' + esc(i.relator) + ' · ' : ''}${temasDe(i)}</span></li>`).join('')}</ul>` : '<p class="muted">Nada com esses filtros.</p>';
+        $('#lx').innerHTML = `<h2>Na pauta das comissões <small class="muted">${com.length}</small></h2><div class="card">${lista(com)}</div>
+          <h2>Em votação nos plenários <small class="muted">${plen.length}</small></h2><div class="card">${lista(plen)}</div>
+          <h2>Movimentações recentes na Câmara <small class="muted">${props.length}</small></h2><div class="card">${tabela(['Proposição', 'Ementa', 'Onde está', 'Último andamento', 'Temas'], props.map(p => [linkExt(p.url, `<b>${esc(p.sigla)}</b>`), esc(corta(p.ementa, 220)), esc(p.orgao || '—'), `${esc(p.tramitacao || p.situacao || '—')}<br><small class="muted">${dt(p.data)}</small>`, temasDe(p) || '—']), 'Nenhuma proposição.')}</div>`;
+      }
+    }
+    const render = async () => { A = await mon('agenda'); barraStatus($('#lb'), ['agenda'], A); desenhar(); };
+    await render(); vigiar('legislativo', render, 3 * 60e3);
+  }
+
+  /* ================= Executivo · discursos e eventos ================= */
+  const TEND = { alta: ['up', 'Em alta', 'ok'], queda: ['down', 'Em queda', 'no'], 'estável': ['arrow', 'Estável', 'mute'], 'em evidência': ['up', 'Em evidência', 'live'], 'sem histórico': ['clock', 'Sem histórico', 'mute'] };
+  async function viewFalas() {
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Poder Executivo · ao vivo</span><h1>Discursos e eventos</h1>
+      <p class="lead">Entrevistas, discursos e declarações do presidente, do vice e dos ministros, reunidos da página de discursos da Presidência, dos canais oficiais e da imprensa. Um modelo de regras explícitas lê esse material e aponta tendências, janelas de oportunidade, questões sensíveis e possibilidades de parceria.</p>
+      <div id="lb"></div><div id="fx"><p class="muted">Carregando…</p></div>`;
+    const render = async () => {
+      const [F, A] = await Promise.all([mon('falas'), mon('analise')]);
+      barraStatus($('#lb'), ['falas'], F);
+      if (!F || !A) { $('#fx').innerHTML = semDados(); return; }
+      const sete = F.itens.filter(f => Date.now() - new Date(f.data) < 7 * 864e5);
+      const pres = sete.filter(f => f.atores.some(a => /Presidente/.test(a))).length, mins = sete.filter(f => f.atores.some(a => /Ministro/.test(a))).length;
+      const sinal = (k, titulo, ic, txt) => `<div class="card sig sig-${k}"><h3>${icon(ic)}${titulo}</h3><p class="muted sm">${txt}</p><ol>${A[k].map((x, i) => `<li class="${i >= 5 ? 'mais' : ''}"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo)}</a><span class="mt">${dt(x.data)} · ${esc(x.fonte)} · ${esc(x.atores.join(', '))}</span><span class="mt">${x.temas.map(tchip).join('')}${x.termos.map(t => `<span class="term">${esc(t)}</span>`).join('')}</span></li>`).join('') || '<li class="muted">Nada marcado no período.</li>'}</ol>${A[k].length > 5 ? `<button class="lnk" data-mais>Ver mais ${A[k].length - 5}</button>` : ''}</div>`;
+      const maxT = Math.max(1, ...A.temas.map(t => t.n7));
+      $('#fx').innerHTML = `<div class="stats">
+          <div class="st">${icon('mic', 'si')}<b>${sete.length}</b><span>falas em 7 dias</span><small>${F.itens.length} no acervo</small></div>
+          <div class="st">${icon('landmark', 'si')}<b>${pres}</b><span>do presidente</span><small>em 7 dias</small></div>
+          <div class="st">${icon('users', 'si')}<b>${mins}</b><span>de ministros</span><small>${Object.keys(F.ministros || {}).length} ministros identificados</small></div>
+          <div class="st">${icon('up', 'si')}<b>${A.temas.filter(t => t.tendencia === 'alta' || t.tendencia === 'em evidência').length}</b><span>temas em alta</span><small>contra as 3 semanas anteriores</small></div></div>
+        <h2>Leitura do modelo</h2>
+        <div class="sig-grid">${sinal('janelas', 'Janelas de oportunidade', 'bulb', 'Anúncios, programas e propostas em temas de política pública.')}${sinal('sensiveis', 'Questões sensíveis', 'alert', 'Crises, críticas, conflitos e pressões que pedem atenção.')}${sinal('parcerias', 'Possibilidades de parceria', 'link', 'Acordos e cooperação com estados, municípios, setor privado e outros países.')}</div>
+        ${A.cruzadas.length ? `<div class="card cruz"><h3>${icon('target')}Janelas reforçadas pelo Congresso e pelos atos</h3><p class="muted sm">Temas em que o governo está falando e que, ao mesmo tempo, estão na pauta do Congresso ou em atos publicados nas duas últimas semanas.</p><div class="cz">${A.cruzadas.slice(0, 8).map(c => `<div>${tchip(c.tema)}<span><b>${c.falas}</b> falas em 7 dias · <b>${c.pauta}</b> itens em pauta · <b>${c.atos}</b> atos</span></div>`).join('')}</div></div>` : ''}
+        <div class="grid g2"><div class="card"><h3 style="margin-top:0">Tendências por tema</h3><div class="tend">${A.temas.filter(t => t.n28).map(t => { const [ic, rot, cl] = TEND[t.tendencia] || TEND['estável']; return `<div class="tr"><div class="tr-n">${tchip(t.id)}</div><div class="tr-b"><i style="width:${t.n7 / maxT * 100}%"></i></div><b>${t.n7}</b><span class="badge ${cl}">${icon(ic)}${rot}${t.tendencia === 'alta' || t.tendencia === 'queda' ? ` ${t.variacao > 0 ? '+' : ''}${t.variacao}%` : ''}</span></div>`; }).join('')}</div><p class="muted sm">Barras: falas nos últimos 7 dias. A tendência compara com a média das 3 semanas anteriores.</p></div>
+          <div class="card"><h3 style="margin-top:0">Termos em alta</h3><div class="chips">${A.emAlta.map(t => `<button class="chip" data-q="${esc(t.termo)}">${esc(t.termo)} <small>${t.n}</small></button>`).join('') || '<span class="muted">Sem destaque.</span>'}</div>
+            <h3>Quem está falando, e sobre o quê</h3><ul class="atores">${A.atores.map(a => `<li><b>${esc(a.ator)}</b><span>${a.n}</span><span class="mt">${a.temas.map(tchip).join('')}</span></li>`).join('')}</ul></div></div>
+        <details class="metodo"><summary>Como o modelo funciona</summary><p>${esc(A.metodo)}</p></details>
+        <h2>Todas as falas</h2>
+        <div class="filters"><select id="fA" aria-label="Quem fala"><option value="">Todos</option><option value="Presidente">Presidente</option><option value="Vice">Vice-presidente</option><option value="Ministro">Ministros</option></select>
+          <select id="fTi" aria-label="Tipo"><option value="">Todos os tipos</option>${[...new Set(F.itens.map(f => f.tipo))].sort().map(t => `<option>${esc(t)}</option>`).join('')}</select>
+          <select id="fTe" aria-label="Tema">${opcoesTema()}</select>
+          <select id="fF" aria-label="Fonte"><option value="">Todas as fontes</option>${[...new Map(F.itens.map(f => [f.fonte, f.fonteNome])).entries()].map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select>
+          <input type="search" id="fQ" placeholder="Buscar nas falas" aria-label="Buscar nas falas"></div>
+        <div id="feed"></div>
+        <p class="src">Fontes: ${linkExt('https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos', 'Planalto, discursos e pronunciamentos')}, CanalGov e canal de Lula no YouTube, Agência Gov, Agência Brasil e imprensa (g1, Folha, Poder360, Metrópoles, CartaCapital). Da imprensa entram só as matérias cujo título traz a fala de um integrante do governo.</p>`;
+      $('#fx').querySelectorAll('[data-mais]').forEach(b => b.addEventListener('click', () => { b.closest('.sig').classList.add('aberto'); b.remove(); }));
+      $('#fx').querySelectorAll('.chips .chip').forEach(b => b.addEventListener('click', () => { $('#fQ').value = b.dataset.q; feed(); $('#fQ').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+      const feed = () => {
+        const a = $('#fA').value, ti = $('#fTi').value, te = $('#fTe').value, fo = $('#fF').value, q = norm($('#fQ').value);
+        const xs = F.itens.filter(f => (!a || f.atores.some(x => x.includes(a))) && (!ti || f.tipo === ti) && (!te || (f.analise?.temas || []).includes(te)) && (!fo || f.fonte === fo) && (!q || norm(f.titulo + ' ' + f.resumo).includes(q)));
+        $('#feed').innerHTML = xs.length ? xs.slice(0, 200).map(f => { const s = f.analise?.sinais || {}; return `<article class="fala"><div class="fa-h"><span class="badge t-${norm(f.tipo)}">${esc(f.tipo)}</span><span>${dt(f.data)}</span><span class="muted">${esc(f.fonteNome)}</span>${s.janela ? `<span class="sg j" title="Janela de oportunidade: ${esc(s.janela.join(', '))}">${icon('bulb')}</span>` : ''}${s.sensivel ? `<span class="sg s" title="Questão sensível: ${esc(s.sensivel.join(', '))}">${icon('alert')}</span>` : ''}${s.parceria ? `<span class="sg p" title="Parceria: ${esc(s.parceria.join(', '))}">${icon('link')}</span>` : ''}</div>
+          <h3>${linkExt(f.url, esc(f.titulo))}</h3>${f.resumo ? `<p>${esc(corta(f.resumo, 300))}</p>` : ''}<div class="mt">${f.atores.map(x => `<span class="pill">${esc(x)}</span>`).join('')}${temasDe(f)}</div></article>`; }).join('') + (xs.length > 200 ? `<p class="muted">Mostrando 200 de ${xs.length}. Use os filtros para refinar.</p>` : '') : '<p class="muted">Nenhuma fala com esses filtros.</p>';
+      };
+      ['#fA', '#fTi', '#fTe', '#fF'].forEach(s => $(s).addEventListener('change', feed)); $('#fQ').addEventListener('input', feed);
+      feed();
+    };
+    await render(); vigiar('falas', render, 2 * 60e3);
+  }
+
+  /* ================= Executivo · atos normativos ================= */
+  const TIPOS_ATO = ['Decreto', 'Medida Provisória', 'Portaria', 'Instrução Normativa'];
+  async function viewAtos() {
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Poder Executivo · ao vivo</span><h1>Atos normativos</h1>
+      <p class="lead">Decretos, medidas provisórias, portarias e instruções normativas da Presidência da República e de todos os ministérios, publicados no Diário Oficial da União, com o tema de política pública de cada ato.</p>
+      <div id="lb"></div><div id="ax"><p class="muted">Carregando…</p></div>`;
+    let tipo = '';
+    const render = async () => {
+      const [X, st] = await Promise.all([mon('atos'), mon('status')]);
+      barraStatus($('#lb'), ['atos'], X);
+      if (!X) { $('#ax').innerHTML = semDados(); return; }
+      const dou = st?.fontes?.dou;
+      const sete = X.itens.filter(a => a.data >= diaISO(-7));
+      const orgs = {}; X.itens.forEach(a => { orgs[a.orgao] = (orgs[a.orgao] || 0) + 1; });
+      const orgL = Object.entries(orgs).sort((a, b) => b[1] - a[1]);
+      $('#ax').innerHTML = `${dou && !dou.ok ? `<div class="card aviso">${icon('alert')}<div><b>Portarias e instruções normativas dependem do Diário Oficial.</b> ${esc(dou.erro)} Enquanto isso, decretos e medidas provisórias chegam pelos dados abertos do Senado e da Câmara.</div></div>` : ''}
+        <div class="stats">${TIPOS_ATO.map(t => `<button class="st st-btn ${tipo === t ? 'on' : ''}" data-t="${t}">${icon(t === 'Decreto' ? 'scroll' : t === 'Medida Provisória' ? 'landmark' : t === 'Portaria' ? 'file' : 'clipboard', 'si')}<b>${sete.filter(a => a.tipo === t).length}</b><span>${t === 'Medida Provisória' ? 'Medidas provisórias' : t === 'Instrução Normativa' ? 'Instruções normativas' : t + 's'}</span><small>em 7 dias · ${X.itens.filter(a => a.tipo === t).length} em 45 dias</small></button>`).join('')}</div>
+        <div class="grid g2"><div class="card"><h3 style="margin-top:0">Quem mais publicou (45 dias)</h3><div class="hbars one">${orgL.slice(0, 10).map(([o, n]) => `<div class="hb"><span title="${esc(o)}">${esc(o.replace(/^Ministério d[aoe]s? /, 'M. '))}</span><div class="hb-t"><i class="pos" style="left:0;width:${n / orgL[0][1] * 100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>
+          <div class="card"><h3 style="margin-top:0">Temas dos atos (45 dias)</h3><div class="chips">${Object.entries(X.itens.reduce((m, a) => { (a.analise?.temas || []).slice(0, 1).forEach(t => { m[t] = (m[t] || 0) + 1; }); return m; }, {})).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<button class="chip" data-te="${t}">${esc(TEMAS[t]?.[0] || t)} <small>${n}</small></button>`).join('') || '<span class="muted">—</span>'}</div></div></div>
+        <div class="filters"><select id="fO" aria-label="Órgão"><option value="">Todos os órgãos</option>${orgL.map(([o, n]) => `<option value="${esc(o)}">${esc(o)} (${n})</option>`).join('')}</select>
+          <select id="fTe" aria-label="Tema">${opcoesTema()}</select><select id="fP" aria-label="Período"><option value="7">Últimos 7 dias</option><option value="15">15 dias</option><option value="45" selected>45 dias</option></select>
+          <input type="search" id="fQ" placeholder="Buscar número, assunto ou órgão" aria-label="Buscar atos">${tipo ? `<button class="hbtn line sm" id="fLimpa">Limpar tipo: ${esc(tipo)}</button>` : ''}</div>
+        <div id="alist"></div>
+        <p class="src">Fontes: Diário Oficial da União, seção 1 e edições extras (Imprensa Nacional); legislação federal do Senado e medidas provisórias da Câmara (dados abertos).</p>`;
+      $('#ax').querySelectorAll('.st-btn').forEach(b => b.addEventListener('click', () => { tipo = tipo === b.dataset.t ? '' : b.dataset.t; render(); }));
+      $('#ax').querySelectorAll('[data-te]').forEach(b => b.addEventListener('click', () => { $('#fTe').value = b.dataset.te; lista(); }));
+      $('#fLimpa')?.addEventListener('click', () => { tipo = ''; render(); });
+      const lista = () => {
+        const o = $('#fO').value, te = $('#fTe').value, p = +$('#fP').value, q = norm($('#fQ').value);
+        const xs = X.itens.filter(a => (!tipo || a.tipo === tipo) && (!o || a.orgao === o) && (!te || (a.analise?.temas || []).includes(te)) && a.data >= diaISO(-p) && (!q || norm(`${a.titulo} ${a.ementa} ${a.orgao} ${a.unidade}`).includes(q)));
+        const dias = {}; xs.slice(0, 400).forEach(a => (dias[a.data] ||= []).push(a));
+        $('#alist').innerHTML = xs.length ? Object.entries(dias).sort((a, b) => b[0].localeCompare(a[0])).map(([d, as]) => `<h3 class="day">${diaLongo(d)}<small>${as.length} ${as.length > 1 ? 'atos' : 'ato'}</small></h3>${as.map(a => `<article class="ato"><div class="fa-h"><span class="badge a-${norm(a.tipo).replace(/\s/g, '')}">${esc(a.tipo)}</span><b>${esc(a.orgao)}</b>${a.unidade ? `<span class="muted">${esc(corta(a.unidade, 90))}</span>` : ''}</div><h4>${linkExt(a.url, esc(a.titulo))}</h4>${a.ementa ? `<p>${esc(corta(a.ementa, 340))}</p>` : ''}<div class="mt">${temasDe(a)}<span class="muted sm">${esc(a.fonte)}${a.pagina ? ' · pág. ' + esc(a.pagina) : ''}</span></div></article>`).join('')}`).join('') + (xs.length > 400 ? `<p class="muted">Mostrando 400 de ${xs.length}.</p>` : '') : '<p class="muted">Nenhum ato com esses filtros.</p>';
+      };
+      ['#fO', '#fTe', '#fP'].forEach(s => $(s).addEventListener('change', lista)); $('#fQ').addEventListener('input', lista);
+      lista();
+    };
+    await render(); vigiar('atos', render, 5 * 60e3);
+  }
+
+  /* ================= página inicial: agora no Sismógrafo ================= */
+  async function aoVivo(el) {
+    if (!el) return;
+    const [F, A, X] = await Promise.all([mon('falas'), mon('agenda'), mon('atos')]);
+    if (!F && !A && !X) return;
+    const f = F?.itens?.[0];
+    const prox = (A?.eventos || []).filter(e => e.inicio >= new Date(Date.now() - 3 * 3600e3 - 2 * 3600e3).toISOString().slice(0, 16) && !/cancel|encerr|realizad/i.test(e.situacao) && /deliberativ/i.test(e.tipo))[0];
+    const hoje = (X?.itens || []).filter(a => a.data >= diaISO(-1));
+    el.innerHTML = `<h2 class="h-sec"><span class="pulse on"></span>Agora no Sismógrafo</h2><div class="recent vivo">
+      ${f ? `<a class="rc" href="#falas"><span class="rc-i c-verde">${icon('mic')}</span><span><b>${esc(corta(f.titulo, 90))}</b><small>${esc(f.atores[0] || '')} · ${ago(f.data)}</small></span></a>` : ''}
+      ${prox ? `<a class="rc" href="#legislativo"><span class="rc-i c-laranja">${icon('calendar')}</span><span><b>${esc(prox.orgaos.map(o => o.sigla).join(', '))} · ${esc(prox.tipo)}</b><small>${esc(prox.casa)} · ${dt(prox.inicio)} · ${prox.pauta.length} itens na pauta</small></span></a>` : ''}
+      ${X ? `<a class="rc" href="#atos"><span class="rc-i c-anil">${icon('scroll')}</span><span><b>${hoje.length} atos normativos desde ontem</b><small>${hoje[0] ? esc(corta(hoje[0].titulo, 60)) : 'Decretos, MPs, portarias e INs'}</small></span></a>` : ''}</div>`;
+  }
+
+  window.SISMO = { views: { congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
+})();

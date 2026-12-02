@@ -29,7 +29,7 @@ export function versionInfo() {
   };
 }
 
-export function createApp() {
+export function createApp({ monitor = null } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', true);
@@ -84,6 +84,20 @@ export function createApp() {
       res.json({ q, total: hits.length, resultados: hits.slice(0, 50) });
     } catch (e) { next(e); }
   });
+  // monitores em tempo real (só existem no servidor; no GitHub Pages os arquivos são gerados por coleta agendada)
+  api.get('/monitor/status', async (req, res) => {
+    if (!monitor) return res.json({ ativo: false });
+    res.json({ ativo: true, ocupado: monitor.ocupado, ...monitor.status });
+  });
+  let ultimoPedido = 0;
+  api.post('/monitor/atualizar', async (req, res) => {
+    if (!monitor) return res.status(503).json({ error: 'Monitor desligado neste servidor' });
+    if (Date.now() - ultimoPedido < 60e3) return res.status(429).json({ error: 'Aguarde um minuto entre atualizações manuais' });
+    ultimoPedido = Date.now();
+    const quais = String(req.query.quais || '').split(',').filter(x => ['falas', 'atos', 'agenda', 'composicao'].includes(x));
+    monitor.executar(quais.length ? quais : ['falas', 'agenda', 'atos']).catch(() => {});
+    res.status(202).json({ ok: true, mensagem: 'Coleta iniciada' });
+  });
   api.use((req, res) => res.status(404).json({ error: 'Rota da API não encontrada' }));
   app.use('/api', api);
 
@@ -96,6 +110,13 @@ export function createApp() {
       const stamp = process.env.GIT_SHA && process.env.GIT_SHA !== 'local' ? process.env.GIT_SHA : 'dev-' + startedAt.getTime();
       res.set({ 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }).send(src.replace('__BUILD__', stamp));
     } catch (e) { next(e); }
+  });
+
+  app.get('/monitor/:nome.json', async (req, res, next) => {
+    if (!monitor) return next();
+    const txt = await monitor.arquivo(req.params.nome);
+    if (!txt) return res.status(404).json({ error: 'Ainda coletando: tente em instantes' });
+    res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }).send(txt);
   });
 
   /* ---------- front-end estático ---------- */

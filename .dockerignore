@@ -7,3 +7,5 @@ docker-compose.yml
 Dockerfile
 .dockerignore
 web/version.json
+dados-monitor
+web/monitor

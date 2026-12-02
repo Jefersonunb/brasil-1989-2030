@@ -1,0 +1,6 @@
+// Coleta única (usada pela publicação agendada no GitHub Pages): node server/monitor/run.js <pasta>
+import { Monitor } from './index.js';
+const dir = process.argv[2] || 'web/monitor';
+const m = new Monitor(dir); await m.iniciar();
+await m.executar(['composicao', 'agenda', 'atos', 'falas']);
+for (const [k, v] of Object.entries(m.status.fontes)) console.log(`${v.ok ? 'ok   ' : 'falha'} ${k.padEnd(12)} ${v.ok ? (v.itens ?? v.dias ?? '') : v.erro}`);
