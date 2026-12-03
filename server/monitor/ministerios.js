@@ -144,7 +144,9 @@ function partidoDe(p) {
   if (/\(\s*\d{4}\s*[–-]\s*\d{4}\s*\)\s*\.?$/.test(p) && sig.length === 1) return `Sem partido (ex-${sig[0]})`;
   return sig.length ? sig[sig.length - 1] : null;
 }
-async function wikiJSON(u) { for (let k = 0; k < 3; k++) { try { return JSON.parse(await getText(u, { timeout: 20000, tentativas: 1 })); } catch { await new Promise(r => setTimeout(r, 3000 * (k + 1))); } } return null; }
+// se a Wikipédia não responde desta rede, desiste nesta coleta em vez de esperar pessoa por pessoa
+let wikiFalhas = 0;
+async function wikiJSON(u) { if (wikiFalhas >= 3) throw new Error('Wikipédia indisponível'); for (let k = 0; k < 3; k++) { try { const j = JSON.parse(await getText(u, { timeout: 20000, tentativas: 1 })); wikiFalhas = 0; return j; } catch { await new Promise(r => setTimeout(r, 3000 * (k + 1))); } } wikiFalhas++; throw new Error('Wikipédia indisponível'); }
 const PART = ['dos', 'das', 'de', 'da', 'do', 'e'];
 export async function perfilWikipedia(nome) {
   const toks = norm(nome).split(/\s+/).filter(t => t.length > 2 && !PART.includes(t));
@@ -170,8 +172,10 @@ function mandatoCongresso(nome, comp) {
   return null;
 }
 
-export async function coletarMinisterios(estado = {}, docs = [], comp = {}, curadoria = {}) {
-  const status = [];
+export async function coletarMinisterios(estado = {}, docs = [], comp = {}, curadoria = {}, reserva = []) {
+  // reserva: última lista publicada (GitHub Pages ou semente da imagem), usada quando as fontes oficiais não respondem desta rede
+  const res = Object.fromEntries((reserva || []).map(p => [p.slug, p]));
+  const status = []; wikiFalhas = 0;
   let planalto = estado.planalto || {};
   try { const r = await titularesPlanalto(); planalto = { titulares: r.titulares, atualizado: r.atualizado }; status.push({ id: 'min-planalto', nome: 'Planalto · Ministros e Ministras', ok: true, itens: Object.keys(r.titulares).length }); }
   catch (e) { status.push({ id: 'min-planalto', nome: 'Planalto · Ministros e Ministras', ok: false, erro: String(e.message || e) }); }
@@ -191,7 +195,9 @@ export async function coletarMinisterios(estado = {}, docs = [], comp = {}, cura
     let tit = e.ministro || (p && { nome: p.nome, cargo: p.cargo, desde: null });
     const mesma = (a, b) => tokensNome(a).filter(x => tokensNome(b).includes(x)).length >= 2;
     if (tit && p && mesma(p.nome, tit.nome)) tit = { ...tit, nomeCompleto: tit.nome, nome: p.nome };
-    return { slug, nome, curto, grupo, site: `https://www.gov.br/${slug}`, titular: tit || null, segundo: e.segundo || null, divergencia: p && tit && !mesma(p.nome, tit.nome) ? `A página do Planalto ainda informa ${p.nome}` : null };
+    const r = res[slug] || {}, limpa = x => x && { ...x };
+    if (!tit && r.titular) tit = { ...limpa(r.titular), reserva: true };
+    return { slug, nome, curto, grupo, site: `https://www.gov.br/${slug}`, titular: tit || null, segundo: e.segundo || (r.segundo ? { ...limpa(r.segundo), reserva: true } : null), divergencia: p && tit && !mesma(p.nome, tit.nome) ? `A página do Planalto ainda informa ${p.nome}` : null };
   });
   for (const nova of curadoria.pastasNovas || []) pastas.push({ slug: nova.slug, nome: nova.nome, curto: nova.curto, grupo: nova.grupo, nova: true, nota: nova.nota, titular: null, segundo: null });
   // perfis (Wikipédia relida a cada 7 dias por pessoa, no máximo 40 consultas por coleta)
@@ -203,8 +209,8 @@ export async function coletarMinisterios(estado = {}, docs = [], comp = {}, cura
   const perfil = x => {
     if (!x) return x; const ks = [x.nomeCompleto, x.nome].filter(Boolean).map(norm);
     const k = ks.find(q => cur[q]) || ks[0], w = ks.map(q => wiki[q]).find(o => o && o.pagina) || wiki[ks[0]] || {}, c = cur[k] || {}, m = mandatoCongresso(x.nomeCompleto || x.nome, comp) || {};
-    const v = f => c[f] ?? m[f] ?? w[f] ?? null;
-    return { ...x, partido: v('partido'), formacao: v('formacao'), uf: v('uf'), origem: c.origem ?? null, mandato: c.mandato ?? m.mandato ?? null, wikipedia: w.url || null, curado: Boolean(cur[k]) };
+    const v = f => c[f] ?? m[f] ?? w[f] ?? (x.reserva ? x[f] : null) ?? null;
+    return { ...x, partido: v('partido'), formacao: v('formacao'), uf: v('uf'), origem: c.origem ?? (x.reserva ? x.origem : null) ?? null, mandato: c.mandato ?? m.mandato ?? (x.reserva ? x.mandato : null) ?? null, wikipedia: w.url || (x.reserva ? x.wikipedia : null) || null, curado: Boolean(cur[k]) };
   };
   pastas.forEach(p => { p.titular = perfil(p.titular); p.segundo = perfil(p.segundo); });
   // próximo mandato: anúncios curados (confirmados) + detectados no noticiário

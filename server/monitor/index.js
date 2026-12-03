@@ -33,7 +33,10 @@ export class Monitor {
     if (nome === 'ministerios') {
       const cur = JSON.parse(await lerArquivo(CURADORIA, 'utf8').catch(() => '{}'));
       const docs = [...(this.estado.noticias?.itens || []), ...(this.estado.falas?.itens || [])];
-      r = await coletarMinisterios(this.estado.ministerios || {}, docs, this.estado.composicao || {}, cur);
+      let reserva = [];
+      try { const g = await fetch((process.env.PAGES_URL || 'https://jefersonunb.github.io/brasil-1989-2030') + '/monitor/ministerios.json', { signal: AbortSignal.timeout(15000) }); if (g.ok) reserva = (await g.json()).pastas || []; } catch {}
+      if (!reserva.some(p => p.titular)) reserva = JSON.parse(await lerArquivo(CURADORIA.replace('curadoria', 'semente'), 'utf8').catch(() => '{}')).pastas || [];
+      r = await coletarMinisterios(this.estado.ministerios || {}, docs, this.estado.composicao || {}, cur, reserva);
       this.estado.ministerios = r.estado;
       await this.gravar('estado/ministerios.json', r.estado);
       await this.gravar('ministerios.json', { atualizadoEm: new Date().toISOString(), planaltoAtualizado: r.planaltoAtualizado, eagendasEm: r.eagendasEm, pastas: r.pastas, anuncios: r.anuncios });

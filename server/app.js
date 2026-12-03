@@ -131,7 +131,8 @@ export function createApp({ monitor = null, integracao = null } = {}) {
     if (!monitor) return next();
     if (!/^[a-z]+$/.test(req.params.nome)) return next();
     let txt = await monitor.arquivo(req.params.nome), origem = 'conteiner';
-    if (!txt && process.env.ESPELHO_GITHUB !== 'off') { txt = await doGitHub(req.params.nome); origem = 'github-pages'; }
+    const vazio = t => { try { const d = JSON.parse(t); return req.params.nome === 'ministerios' && !(d.pastas || []).some(p => p.titular); } catch { return true; } };
+    if ((!txt || vazio(txt)) && process.env.ESPELHO_GITHUB !== 'off') { const g = await doGitHub(req.params.nome); if (g) { txt = g; origem = 'github-pages'; } }
     if (!txt) return res.status(404).json({ error: 'Ainda coletando: tente em instantes' });
     res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Origem-Dados': origem }).send(txt);
   });
