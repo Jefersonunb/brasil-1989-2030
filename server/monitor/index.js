@@ -13,7 +13,8 @@ import { gerarAnalises } from '../analises/edicoes.js';
 import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
 export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'ia', 'status'];
-export const INTERVALOS = { falas: 10, agenda: 20, atos: 30, composicao: 60, ministerios: 180, analises: 360 }; // minutos
+// a ordem define a prioridade na primeira coleta depois que o contêiner inicia
+export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, atos: 30, composicao: 60, analises: 360 }; // minutos
 
 export class Monitor {
   constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }

@@ -119,11 +119,21 @@ export function createApp({ monitor = null, integracao = null } = {}) {
     } catch (e) { next(e); }
   });
 
+  // dados dos monitores: os do próprio contêiner; enquanto ele não tiver um arquivo (primeira coleta
+  // ou fonte bloqueada na rede local), usa a cópia publicada no GitHub Pages
+  const espelho = new Map();
+  const PAGES = process.env.PAGES_URL || 'https://jefersonunb.github.io/brasil-1989-2030';
+  async function doGitHub(nome) {
+    const c = espelho.get(nome); if (c && Date.now() - c.t < 5 * 60e3) return c.txt;
+    try { const r = await fetch(`${PAGES}/monitor/${nome}.json`, { headers: { 'Cache-Control': 'no-cache' } }); if (!r.ok) return null; const txt = await r.text(); espelho.set(nome, { t: Date.now(), txt }); return txt; } catch { return null; }
+  }
   app.get('/monitor/:nome.json', async (req, res, next) => {
     if (!monitor) return next();
-    const txt = await monitor.arquivo(req.params.nome);
+    if (!/^[a-z]+$/.test(req.params.nome)) return next();
+    let txt = await monitor.arquivo(req.params.nome), origem = 'conteiner';
+    if (!txt && process.env.ESPELHO_GITHUB !== 'off') { txt = await doGitHub(req.params.nome); origem = 'github-pages'; }
     if (!txt) return res.status(404).json({ error: 'Ainda coletando: tente em instantes' });
-    res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' }).send(txt);
+    res.set({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Origem-Dados': origem }).send(txt);
   });
 
   // análises mensais: as geradas pelo servidor; as do repositório saem pelos arquivos estáticos
