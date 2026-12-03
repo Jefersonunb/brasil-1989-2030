@@ -18,7 +18,7 @@
   const MOSAICO = { RR: [1, 0], AP: [3, 0], AC: [0, 1], AM: [1, 1], PA: [2, 1], MA: [3, 1], CE: [4, 1], RN: [5, 1], RO: [1, 2], MT: [2, 2], TO: [3, 2], PI: [4, 2], PB: [5, 2], MS: [2, 3], GO: [3, 3], BA: [4, 3], PE: [5, 3], SP: [2, 4], DF: [3, 4], MG: [4, 4], AL: [5, 4], PR: [2, 5], RJ: [3, 5], ES: [4, 5], SE: [5, 5], SC: [2, 6], RS: [2, 7] };
   function mosaico(valor, { cor = v => v ? '#2F9C87' : 'var(--line-2)', texto = () => '', tip = uf => uf, lado = 50 } = {}) {
     const g = Object.entries(MOSAICO).map(([uf, [c, l]]) => { const v = valor(uf), x = c * (lado + 4), y = l * (lado + 4);
-      return `<g data-tip="${U().esc(tip(uf, v))}"><rect x="${x}" y="${y}" width="${lado}" height="${lado}" rx="9" fill="${cor(v, uf)}"/><text x="${x + lado / 2}" y="${y + 21}" text-anchor="middle" class="xm-uf${v ? ' on' : ''}">${uf}</text><text x="${x + lado / 2}" y="${y + 38}" text-anchor="middle" class="xm-n${v ? ' on' : ''}">${texto(v, uf)}</text></g>`; }).join('');
+      return `<g data-uf="${uf}" data-tip="${U().esc(tip(uf, v))}"><rect x="${x}" y="${y}" width="${lado}" height="${lado}" rx="9" fill="${cor(v, uf)}"/><text x="${x + lado / 2}" y="${y + 21}" text-anchor="middle" class="xm-uf${v ? ' on' : ''}">${uf}</text><text x="${x + lado / 2}" y="${y + 38}" text-anchor="middle" class="xm-n${v ? ' on' : ''}">${texto(v, uf)}</text></g>`; }).join('');
     return `<svg class="xmosaico" viewBox="0 0 ${6 * (lado + 4)} ${8 * (lado + 4)}" role="img" aria-label="Mosaico do Brasil, uma peça por unidade da Federação">${g}</svg>`;
   }
 
@@ -208,6 +208,176 @@
     el.innerHTML = cartao('A semana no Congresso', 'Câmara e Senado lado a lado, dia a dia. A cor de cada bloco indica o tipo de reunião; passe o mouse para ver o assunto.',
       `<div class="scroll">${grade}</div><div class="xlegenda">${Object.entries(NOMES).map(([k, n]) => `<span class="x-${k}"><i></i>${n}</span>`).join('')}</div>`, 'Fonte: agendas oficiais da Câmara e do Senado (dados abertos).');
     el.querySelectorAll('.xg-mais').forEach(b => b.addEventListener('click', () => { b.parentElement.querySelectorAll('a[hidden]').forEach(a => { a.hidden = false; }); b.remove(); }));
+  };
+
+
+  /* =================== Etapa 2: Análise =================== */
+  const numBR = s => parseFloat(String(s).replace(/\./g, '').replace(',', '.'));
+  async function edicaoDestaque(sub) { const idx = await dado('analises/indice.json'); const id = idx?.subsecoes?.[sub]?.destaque; return id ? dado(`analises/${sub}/${id}.json`) : null; }
+
+  /* Série histórica: pobreza e desigualdade em linhas, com os governos ao fundo */
+  V.historia = async el => {
+    const T = window.DATA?.tabelas?.pobreza; if (!T) { el.innerHTML = ''; return; }
+    const anos = T.header.slice(1).map(Number), linhas = T.rows.map(r => ({ nome: r[0], v: r.slice(1).map(numBR) }));
+    const GOV = [['FHC', 1995, 2002.99, '#9AA3AE'], ['Lula 1 e 2', 2003, 2010.99, '#C8102E'], ['Dilma', 2011, 2016.4, '#E77F9A'], ['Temer', 2016.4, 2018.99, '#8E5BB5'], ['Bolsonaro', 2019, 2022.99, '#23409A'], ['Lula 3', 2023, 2026, '#C8102E']];
+    const painel = (sel, titulo, unidade) => { const ls = linhas.filter(sel); const W = 520, H = 250, x = a => 40 + (a - 1995) / (2026 - 1995) * (W - 60), max = Math.max(...ls.flatMap(l => l.v)) * 1.1, y = v => 20 + (1 - v / max) * (H - 50);
+      const COR = ['#D9632B', '#23409A', '#2F9C87'];
+      const faixas = GOV.map(([n, a, b, c], i) => `<rect x="${x(a)}" y="20" width="${x(b) - x(a)}" height="${H - 50}" fill="${c}" opacity="${i % 2 ? .07 : .12}"/><text x="${(x(a) + x(b)) / 2}" y="${H - 16}" text-anchor="middle" class="xc-m">${n}</text>`).join('');
+      const tic = [0, .25, .5, .75, 1].map(f => max / 1.1 * f).map(v => `<line x1="40" x2="${W - 20}" y1="${y(v)}" y2="${y(v)}" class="xc-grid"/><text x="34" y="${y(v) + 4}" text-anchor="end" class="xc-m">${Math.round(v)}</text>`).join('');
+      const ser = ls.map((l, i) => `<polyline points="${anos.map((a, j) => `${x(a)},${y(l.v[j])}`).join(' ')}" fill="none" stroke="${COR[i]}" stroke-width="2.5"/>${anos.map((a, j) => `<circle cx="${x(a)}" cy="${y(l.v[j])}" r="4" fill="${COR[i]}" data-tip="<b>${U().esc(l.nome)}</b><br>${a}: ${String(T.rows.find(r => r[0] === l.nome)[j + 1])}"/>`).join('')}`).join('');
+      return `<div><h4 class="xh4">${titulo}</h4><svg class="xline" viewBox="0 0 ${W} ${H}">${faixas}${tic}${anos.map(a => `<text x="${x(a)}" y="${H - 2}" text-anchor="middle" class="xc-m">${a}</text>`).join('')}${ser}</svg>
+        <div class="xlegenda">${ls.map((l, i) => `<span><i style="background:${COR[i]}"></i>${U().esc(l.nome.replace(/\s*\(.*\)/, ''))} <small class="muted">${unidade}</small></span>`).join('')}</div></div>`; };
+    el.innerHTML = cartao('Pobreza e desigualdade ao longo dos governos', 'Os mesmos números da tabela "Pobreza e desigualdade", em linhas. As faixas coloridas ao fundo marcam cada governo.',
+      `<div class="grid g2">${painel(l => /%|Gini/.test(l.nome), 'Em proporção', '')}${painel(l => /milh/.test(l.nome), 'Em milhões de pessoas', '')}</div>`, 'Fonte: IPEA, conforme a Seção 2.2 do manual. Pontos marcam os anos com dado.');
+  };
+
+  /* Atores: Índice de Poder do manual × do mês */
+  V.atores = async el => {
+    const E = await edicaoDestaque('atores'); const b = E?.blocos?.find(x => x.id === 'ipe');
+    if (!b) { el.innerHTML = cartao('Quem ganhou ou perdeu poder no mês', '', vazio('A análise do mês ainda não tem o Índice de Poder ajustado.')); return; }
+    const L = b.linhas.map(l => ({ ...l, d: (l.ipeMes ?? l.ipe) - l.ipe })).sort((a, b2) => b2.d - a.d || b2.ipeMes - a.ipeMes);
+    const W = 640, rh = 26, H = 30 + L.length * rh, x = v => 190 + v / 100 * (W - 230);
+    const COR = { progressista: '#C8102E', conservadora: '#23409A', disputa: '#C98A12' };
+    const corR = r => COR[Object.keys(COR).find(k => String(r).toLowerCase().startsWith(k.slice(0, 6)))] || '#9AA3AE';
+    const g = L.map((l, i) => { const yy = 30 + i * rh, a = x(l.ipe), m = x(l.ipeMes ?? l.ipe), c = corR(l.rede);
+      return `<g data-tip="<b>${U().esc(l.nome)}</b><br>IPE do manual: ${l.ipe}<br>IPE do mês: ${l.ipeMes ?? l.ipe} (${l.d > 0 ? '+' : ''}${l.d})<br>Menções no mês: ${l.mencoes ?? 0}"><text x="180" y="${yy + 4}" text-anchor="end" class="xs-t">${U().esc(l.nome)}</text>
+        <line x1="${a}" x2="${m}" y1="${yy}" y2="${yy}" stroke="${l.d >= 0 ? '#1E9A4B' : '#B4232A'}" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="${a}" cy="${yy}" r="5" fill="var(--card)" stroke="${c}" stroke-width="2"/><circle cx="${m}" cy="${yy}" r="6" fill="${c}"/>
+        <text x="${Math.max(a, m) + 12}" y="${yy + 4}" class="xs-t"><tspan class="${l.d > 0 ? 'ok' : l.d < 0 ? 'no' : 'muted'}">${l.d > 0 ? '+' : ''}${l.d}</tspan></text></g>`; }).join('');
+    el.innerHTML = cartao(`Quem ganhou ou perdeu poder em ${U().esc(E.titulo?.replace(/^.*?·\s*/, '') || 'no mês')}`, 'Para cada ator, o círculo vazado é o Índice de Poder Estratégico do manual e o cheio, o índice ajustado pela visibilidade no mês. Verde: ganhou; vermelho: perdeu.',
+      `<div class="scroll"><svg class="xdb" viewBox="0 0 ${W} ${H}">${[0, 25, 50, 75, 100].map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="14" y2="${H}" class="xc-grid"/><text x="${x(v)}" y="10" text-anchor="middle" class="xc-m">${v}</text>`).join('')}${g}</svg></div>
+       <div class="xlegenda"><span><i style="background:#C8102E"></i>rede progressista</span><span><i style="background:#23409A"></i>rede conservadora</span><span><i style="background:#C98A12"></i>em disputa</span><span class="muted">· ○ manual  ● mês</span></div>`,
+      `Fonte: análise mensal de Atores (${U().esc(E.periodo?.rotulo || E.id || '')}), com os dados da tabela "Índice de Poder Estratégico ajustado pelo mês".`);
+  };
+
+  /* Conjuntura e foresight: distância de cada sinal até o limiar */
+  V.foresight = async el => {
+    const Vt = await U().mon('votacoes');
+    const vs = (Vt?.votacoes || []).filter(v => v.casa === 'c' && (v.gov === 'S' || v.gov === 'N') && v.resultado);
+    const real = vs.length ? Math.round(vs.filter(v => (v.resultado === 'Aprovado' ? 'S' : 'N') === v.gov).length / vs.length * 100) : null;
+    const S = [
+      { id: 'brent', nome: 'Brent', un: 'US$', min: 60, max: 160, lim: 120, ruim: 'acima', txt: 'choque de energia acima de US$ 120' },
+      { id: 'apr', nome: 'Aprovação do governo', un: '%', min: 15, max: 65, lim: 30, ruim: 'abaixo', txt: 'crise de aprovação abaixo de 30%' },
+      { id: 'vit', nome: 'Vitória em votações nominais', un: '%', min: 40, max: 100, lim: 70, ruim: 'abaixo', txt: 'coalizão em risco abaixo de 70%', real },
+      { id: 'inf', nome: 'Inflação de alimentos (12 meses)', un: '%', min: 0, max: 15, lim: 8, ruim: 'acima', txt: 'alerta acima de 8%' } ];
+    const pinta = () => {
+      el.querySelector('#xgg').innerHTML = S.map(s => { const inp = document.getElementById(s.id); const v = inp ? Number(inp.value) : s.real ?? s.min; const p = q => (q - s.min) / (s.max - s.min) * 100;
+        const zona = s.ruim === 'acima' ? `left:${p(s.lim)}%;right:0` : `left:0;width:${p(s.lim)}%`;
+        const dist = s.ruim === 'acima' ? s.lim - v : v - s.lim, alerta = dist <= 0, perto = !alerta && dist <= (s.max - s.min) * .1;
+        return `<div class="xgg"><div class="xgg-t"><b>${s.nome}</b><span class="${alerta ? 'no' : perto ? 'xwarn' : 'ok'}">${alerta ? 'limiar ultrapassado' : `faltam ${String(Math.round(Math.abs(dist) * 10) / 10).replace('.', ',')} ${s.un === 'US$' ? 'dólares' : 'pontos'} para o limiar`}</span></div>
+          <div class="xgg-b"><span class="xgg-z" style="${zona}"></span><span class="xgg-l" style="left:${p(s.lim)}%"></span><span class="xgg-v${alerta ? ' al' : ''}" style="left:${Math.min(100, Math.max(0, p(v)))}%" title="${v}"></span>${s.real != null ? `<span class="xgg-r" style="left:${p(s.real)}%" title="real: ${s.real}%"></span>` : ''}</div>
+          <div class="xgg-e"><span>${s.min}</span><span>${s.txt}</span><span>${s.max}</span></div>${s.real != null ? `<small class="muted">◆ valor real medido pelo SIEC na Câmara desde 26/10/2026: <b>${s.real}%</b> (${vs.length} votações com orientação do governo)</small>` : ''}</div>`; }).join(''); };
+    el.innerHTML = cartao('Quão perto do limiar está cada sinal de alerta', 'O ponto mostra o valor informado no Monitor de sinais acima; a faixa vermelha é a zona de alerta da Seção 6.4. Mexa nos controles do monitor e as barras acompanham.', `<div id="xgg" class="xgg-l0"></div>`, 'Limiares da Seção 6.4 do manual; vitória real calculada a partir das votações nominais da Câmara.');
+    pinta(); S.forEach(s => document.getElementById(s.id)?.addEventListener('input', pinta));
+  };
+
+  /* Geopolítica: países mais citados (mosaico do mundo) */
+  const PAISES = { EUA: [1, 1, 'Estados Unidos', /\b(EUA|Estados Unidos|americano|norte-americano|Washington|Casa Branca|Trump)\b/i], CAN: [1, 0, 'Canadá', /\bCanad[áa]\b/i], MEX: [0, 2, 'México', /\bM[ée]xico\b/i], CUB: [2, 2, 'Cuba', /\bCuba\b/i], VEN: [2, 3, 'Venezuela', /\bVenezuela|venezuelan/i], COL: [1, 3, 'Colômbia', /\bCol[ôo]mbia/i], PER: [1, 4, 'Peru', /\bPeru\b/i], BRA: [2, 4, 'Brasil', null], BOL: [1, 5, 'Bolívia', /\bBol[íi]via/i], PRY: [2, 5, 'Paraguai', /\bParaguai/i], CHL: [0, 6, 'Chile', /\bChile\b|chilen/i], ARG: [1, 6, 'Argentina', /\bArgentin|\bMilei\b/i], URY: [2, 6, 'Uruguai', /\bUruguai|Montevid[ée]u/i],
+    GBR: [5, 0, 'Reino Unido', /\bReino Unido|Londres|brit[âa]nic/i], NOR: [6, 0, 'Noruega', /\bNoruega/i], FRA: [5, 1, 'França', /\bFran[çc]a\b|franc[êe]s|Macron/i], DEU: [6, 1, 'Alemanha', /\bAlemanha|alem[ãa]/i], RUS: [8, 0, 'Rússia', /\bR[úu]ssia|russo|Putin|Moscou/i], PRT: [4, 2, 'Portugal', /\bPortugal|portugu[êe]s(?! brasileiro)/i], ESP: [5, 2, 'Espanha', /\bEspanha|espanhol/i], ITA: [6, 2, 'Itália', /\bIt[áa]lia|italian|Vaticano|papa\b/i], UKR: [7, 1, 'Ucrânia', /\bUcr[âa]nia|Zelensk/i], TUR: [7, 2, 'Turquia', /\bTurquia/i],
+    MAR: [5, 3, 'Marrocos', /\bMarrocos/i], EGY: [6, 3, 'Egito', /\bEgito/i], ISR: [7, 3, 'Israel', /\bIsrael|israelense|Netanyahu/i], PSE: [7, 4, 'Palestina', /\bPalestin|\bGaza\b/i], IRN: [8, 3, 'Irã', /\bIr[ãa]\b|iranian/i], SAU: [8, 4, 'Arábia Saudita', /\bAr[áa]bia Saudita|saudit/i], ARE: [9, 4, 'Emirados Árabes', /\bEmirados/i],
+    NGA: [5, 5, 'Nigéria', /\bNig[ée]ria/i], AGO: [6, 6, 'Angola', /\bAngola/i], MOZ: [7, 6, 'Moçambique', /\bMo[çc]ambique/i], ZAF: [6, 7, 'África do Sul', /\b[ÁA]frica do Sul|sul-african/i], ETH: [7, 5, 'Etiópia', /\bEti[óo]pia/i],
+    CHN: [10, 2, 'China', /\bChin[ae]s?\b|chin[êe]s|Pequim|Xi Jinping/i], JPN: [12, 2, 'Japão', /\bJap[ãa]o|japon[êe]s/i], KOR: [11, 2, 'Coreia do Sul', /\bCoreia/i], IND: [9, 3, 'Índia', /\b[ÍI]ndia\b|indian[oa]|Modi\b/i], VNM: [11, 3, 'Vietnã', /\bVietn[ãa]/i], PHL: [12, 3, 'Filipinas', /\bFilipinas/i], IDN: [11, 4, 'Indonésia', /\bIndon[ée]sia/i], MYS: [10, 4, 'Malásia', /\bMal[áa]sia/i], SGP: [10, 5, 'Singapura', /\bSingapura/i], AUS: [12, 6, 'Austrália', /\bAustr[áa]lia/i] };
+  V.geopolitica = async el => {
+    const [F, A] = await Promise.all([U().mon('falas'), U().mon('atos')]); const desde = Date.now() - 60 * 864e5;
+    const textos = [...(F?.itens || []).filter(x => new Date(x.data).getTime() >= desde).map(x => ({ t: `${x.titulo} ${x.resumo || ''}`, x })), ...(A?.itens || []).filter(x => new Date(x.data + 'T12:00:00Z').getTime() >= desde).map(x => ({ t: `${x.titulo} ${x.ementa || ''}`, x }))];
+    const cont = {}, ex = {}; textos.forEach(({ t, x }) => Object.entries(PAISES).forEach(([k, [, , , re]]) => { if (re && re.test(t)) { cont[k] = (cont[k] || 0) + 1; (ex[k] ||= []).push(x.titulo); } }));
+    const max = Math.max(1, ...Object.values(cont)), L = 46;
+    const tiles = Object.entries(PAISES).map(([k, [c, r, nome]]) => { const n = cont[k] || 0, xx = c * (L + 4), yy = r * (L + 4), br = k === 'BRA';
+      return `<g data-tip="<b>${nome}</b>${br ? '' : `: ${n} menção(ões)${(ex[k] || []).slice(0, 3).map(t => '<br>· ' + U().esc(String(t).slice(0, 70))).join('')}`}"><rect x="${xx}" y="${yy}" width="${L}" height="${L}" rx="8" fill="${br ? '#1E9A4B' : n ? `rgba(35,64,154,${(.2 + .8 * n / max).toFixed(2)})` : 'var(--line-2)'}"/><text x="${xx + L / 2}" y="${yy + 20}" text-anchor="middle" class="xm-uf${n || br ? ' on' : ''}">${k}</text><text x="${xx + L / 2}" y="${yy + 36}" text-anchor="middle" class="xm-n${n ? ' on' : ''}">${br ? '★' : n || ''}</text></g>`; }).join('');
+    const rank = Object.entries(cont).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    el.innerHTML = cartao('Com quem o Brasil está conversando', 'Países citados nas falas do governo e nos atos dos últimos 60 dias. Cada peça é um país, na posição aproximada do mapa; quanto mais escuro, mais menções.',
+      `<div class="xm-grid xm-mundo"><div class="scroll"><svg class="xmosaico" viewBox="0 0 ${13 * (L + 4)} ${8 * (L + 4)}" style="min-width:520px">${tiles}</svg></div>
+       <div><h4 class="xh4">Mais citados</h4>${rank.length ? `<ol class="xrank">${rank.map(([k, n]) => `<li><b title="${PAISES[k][2]}">${k}</b><span class="xbar"><i style="width:${n / max * 100}%;background:#23409A"></i></span><span>${n}</span></li>`).join('')}</ol>` : vazio('Nenhum país citado no período.')}<p class="muted sm">Contagem por texto (título e resumo), sem distinguir o tom da menção.</p></div></div>`,
+      'Fontes: monitores de discursos e eventos e de atos normativos.');
+  };
+
+  /* Estado, plataformas e método: as quatro gramáticas */
+  V.teoria = async el => {
+    let T = null; const busca = o => { if (T || !o || typeof o !== 'object') return; if (Array.isArray(o.header) && o.header[0] === 'Gramática') { T = o; return; } Object.values(o).forEach(busca); }; busca(window.MANUAL);
+    if (!T) { el.innerHTML = ''; return; }
+    const [F, A] = await Promise.all([U().mon('falas'), U().mon('atos')]); const desde = Date.now() - 30 * 864e5;
+    const textos = [...(F?.itens || []).filter(x => new Date(x.data).getTime() >= desde).map(x => `${x.titulo} ${x.resumo || ''}`), ...(A?.itens || []).filter(x => new Date(x.data + 'T12:00:00Z').getTime() >= desde).map(x => `${x.titulo} ${x.ementa || ''}`)];
+    const RE = { Clientelismo: /emenda|orçamento secreto|prefeit|indicaç/i, Corporativismo: /sindica|servidor|carreira|categoria|greve|corpora/i, 'Insulamento burocrático': /Banco Central|Receita Federal|Itamaraty|Embrapa|Fiocruz|BNDES|autonomia|ag[êe]ncia reguladora/i, 'Universalismo de procedimentos': /Cadastro Único|Bolsa Família|\bSUS\b|\bPix\b|gov\.br|Pé-de-Meia|benefício|direito/i };
+    const POS = { Clientelismo: [0, 0], Corporativismo: [0, 1], 'Insulamento burocrático': [1, 0], 'Universalismo de procedimentos': [1, 1] };
+    const n = Object.fromEntries(Object.entries(RE).map(([k, re]) => [k, textos.filter(t => re.test(t)).length])), max = Math.max(1, ...Object.values(n));
+    const cel = r => { const [nome, logica, expr, risco, estr] = r; const k = n[nome] ?? 0, op = .06 + .3 * k / max;
+      return `<div class="xq-c" style="grid-column:${POS[nome][1] + 1};grid-row:${POS[nome][0] + 1};--op:${op.toFixed(2)}"><div class="xq-h"><b>${U().esc(nome)}</b><span class="pill">${k} menção(ões) no mês</span></div><p class="sm"><b>Lógica:</b> ${U().esc(logica)}</p><p class="sm"><b>Risco:</b> ${U().esc(risco)}</p><p class="sm muted"><b>Estratégia:</b> ${U().esc(estr)}</p></div>`; };
+    el.innerHTML = cartao('As quatro gramáticas do Estado brasileiro', 'As quatro gramáticas da Seção 3.8 lado a lado: as duas de cima operam por troca e negociação política; as duas de baixo, por técnica e por regras impessoais. Quanto mais forte a cor, mais o tema apareceu nas falas e atos dos últimos 30 dias.',
+      `<div class="xq">${T.rows.filter(r => POS[r[0]]).map(cel).join('')}</div>`,
+      'Fonte: quadro da Seção 3.8 do manual; contagem por termos-chave nos monitores de discursos e de atos.');
+  };
+
+
+  /* =================== Etapa 3: Estratégia e Resultado de 2026 =================== */
+  const primeiroNum = s => { const t = String(s || '').replace(/\([^)]*\)/g, '').replace(/\./g, ''); if (/^\s*(a medir|a mapear|série|—|-\s*$)/i.test(t)) return null; const m = t.match(/[−-]?\d+(,\d+)?/); if (!m) return null; const v = parseFloat(m[0].replace('−', '-').replace(',', '.')); return v >= 1990 && v <= 2035 && !/%/.test(t) ? null : v; };
+  const curto = (s, n = 60) => { s = String(s || '').split(/[;:]/)[0]; return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+
+  /* Políticas: cronograma 2027–2030 */
+  V.politicas = async el => {
+    const T = window.DATA?.tabelas?.agenda; if (!T) { el.innerHTML = ''; return; }
+    const anos = [2027, 2028, 2029, 2030];
+    const linhas = T.rows.map(r => `<div class="xgt-e">${U().esc(r[0])}</div>
+      <div class="xgt-b xgt-ent" style="grid-column:2 / span 2" data-tip="<b>${U().esc(r[0])} · entregas 2027–2028</b><br>${U().esc(r[2])}">${icon('clipboard')}<span>${U().esc(curto(r[2], 70))}</span></div>
+      <div class="xgt-b xgt-meta" style="grid-column:4 / span 2" data-tip="<b>${U().esc(r[0])} · meta para 2030</b><br>${U().esc(r[3])}<br><i>Público decisivo:</i> ${U().esc(r[4])}">${icon('target')}<span>${U().esc(curto(r[3], 70))}</span></div>`).join('');
+    el.innerHTML = cartao('Cronograma 2027–2030', 'O que cada eixo da agenda deve entregar no primeiro biênio e a meta para o fim do mandato. Passe o mouse para ler o texto completo.',
+      `<div class="scroll"><div class="xgt"><div></div>${anos.map(a => `<div class="xgt-a">${a}</div>`).join('')}${linhas}</div></div>
+       <div class="xlegenda"><span><i style="background:#2F9C87"></i>entregas 2027–2028</span><span><i style="background:#23409A"></i>meta para 2030</span></div>`, 'Fonte: quadro "Agenda de políticas públicas (síntese)" do manual.');
+  };
+
+  /* Metas e riscos: barras de meta e mapa de calor dos riscos */
+  V.metas = async el => {
+    const D = window.DATA?.tabelas; if (!D) { el.innerHTML = ''; return; }
+    const Vt = await U().mon('votacoes'); const vs = (Vt?.votacoes || []).filter(v => v.casa === 'c' && (v.gov === 'S' || v.gov === 'N') && v.resultado);
+    const agora = { 'Taxa de vitória': vs.length ? Math.round(vs.filter(v => (v.resultado === 'Aprovado' ? 'S' : 'N') === v.gov).length / vs.length * 100) : null };
+    const barras = D.indicadores.rows.map(r => { const b = primeiroNum(r[1]), m28 = primeiroNum(r[2]), m30 = primeiroNum(r[3]); const now = Object.entries(agora).find(([k]) => r[0].startsWith(k))?.[1] ?? null;
+      const vals = [b, m28, m30, now].filter(v => v !== null); if (vals.length < 2) return `<div class="xbl"><div class="xbl-t"><b>${U().esc(r[0])}</b><small class="muted">${U().esc(r[1])} · 2028: ${U().esc(r[2])} · 2030: ${U().esc(r[3])}</small></div><div class="xbl-s muted sm">sem valores numéricos suficientes para o gráfico</div></div>`;
+      const mn = Math.min(...vals), mx = Math.max(...vals), pad = (mx - mn || Math.abs(mx) || 1) * .1, lo = mn >= 0 ? Math.max(0, mn - pad) : mn - pad, hi = mx + pad, p = v => (v - lo) / (hi - lo) * 100;
+      const alvo = m30 ?? m28;
+      return `<div class="xbl"><div class="xbl-t"><b>${U().esc(r[0])}</b><small class="muted">linha de base: ${U().esc(r[1])}</small></div>
+        <div class="xbl-b">${b !== null && alvo !== null ? `<span class="xbl-f" style="left:${Math.min(p(b), p(alvo))}%;width:${Math.abs(p(alvo) - p(b))}%"></span>` : ''}
+          ${b !== null ? `<span class="xbl-m xbl-base" style="left:${p(b)}%" data-tip="Linha de base: ${U().esc(r[1])}"></span>` : ''}${m28 !== null ? `<span class="xbl-m xbl-28" style="left:${p(m28)}%" data-tip="Meta 2028: ${U().esc(r[2])}"><em>2028</em></span>` : ''}${m30 !== null ? `<span class="xbl-m xbl-30" style="left:${p(m30)}%" data-tip="Meta 2030: ${U().esc(r[3])}"><em>2030</em></span>` : ''}${now !== null ? `<span class="xbl-now" style="left:${p(now)}%" data-tip="Agora (medido pelo SIEC): ${now}"></span>` : ''}</div></div>`; }).join('');
+    const NIV = ['Baixa', 'Média', 'Alta'], IMP = ['Baixo', 'Médio', 'Alto'], nv = s => NIV.findIndex(n => norm(s).startsWith(norm(n).slice(0, 3))), ni = s => IMP.findIndex(n => norm(s).startsWith(norm(n).slice(0, 3)));
+    const R = D.riscos.rows.map((r, i) => ({ i: i + 1, r, p: nv(r[1]), im: ni(r[2]) }));
+    const cel = (p, im) => { const xs = R.filter(x => x.p === p && x.im === im), sev = p + im;
+      return `<div class="xrk-c sev${sev}">${xs.map(x => `<span class="xrk-n" data-tip="<b>${x.i}. ${U().esc(x.r[0])}</b><br>Probabilidade ${U().esc(x.r[1])} · impacto ${U().esc(x.r[2])}<br><i>Mitigação:</i> ${U().esc(x.r[3])}">${x.i}</span>`).join('')}</div>`; };
+    const mapa = `<div class="xrk"><div class="xrk-y">probabilidade</div>${[2, 1, 0].map(p => `<div class="xrk-l">${NIV[p]}</div>${[0, 1, 2].map(im => cel(p, im)).join('')}`).join('')}<div></div><div></div>${IMP.map(n => `<div class="xrk-l c">${n}</div>`).join('')}<div></div><div></div><div class="xrk-x">impacto</div></div>`;
+    el.innerHTML = cartao('Distância até as metas', 'Para cada indicador, a faixa vai da linha de base até a meta; os marcadores mostram as metas de 2028 e 2030 e, quando o SIEC já mede, o valor atual (losango).',
+      `<div class="xbl-l">${barras}</div><div class="xlegenda"><span><i style="background:#9AA3AE"></i>linha de base</span><span><i style="background:#2F9C87"></i>meta 2028</span><span><i style="background:#23409A"></i>meta 2030</span><span><i style="background:#D9632B;transform:rotate(45deg)"></i>agora</span></div>`, 'Fonte: quadro de indicadores das Seções 11.5 e 11.6; valor atual da taxa de vitória a partir das votações nominais da Câmara.') +
+      cartao('Mapa de calor dos riscos', 'Cada número é um risco da matriz do manual, posicionado pela probabilidade e pelo impacto. Quanto mais para o canto superior direito, mais urgente. Passe o mouse para ver a mitigação.',
+      `<div class="xrk-w">${mapa}<ol class="xrk-lista">${R.map(x => `<li><b>${x.i}.</b> ${U().esc(x.r[0])}</li>`).join('')}</ol></div>`, 'Fonte: matriz de riscos do manual (Seção 11.6).');
+  };
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  /* CTIS e PICAPS: matriz de calor eixo × capacidade */
+  V.ctis = async el => {
+    const C = window.DATA?.ctis; if (!C?.matriz) { el.innerHTML = ''; return; }
+    const NV = ['sem contribuição direta', 'contribuição pontual', 'contribuição relevante', 'contribuição central'];
+    const top = C.eixos.map((e, i) => [e, C.matriz[i].reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    el.innerHTML = cartao('Onde o CTIS e a PICAPS mais contribuem', 'Cada linha é um eixo do plano e cada coluna, uma capacidade. Quanto mais escuro, maior a contribuição.',
+      `<div class="scroll"><table class="xhm"><thead><tr><th></th>${C.capacidades.map(c => `<th><span>${U().esc(c)}</span></th>`).join('')}<th>total</th></tr></thead><tbody>${C.eixos.map((e, i) => `<tr><th>${U().esc(e)}</th>${C.matriz[i].map((v, j) => `<td class="hm${v}" data-tip="<b>${U().esc(e)}</b> × ${U().esc(C.capacidades[j])}<br>${NV[v]}">${v || ''}</td>`).join('')}<td class="xhm-t">${C.matriz[i].reduce((a, b) => a + b, 0)}</td></tr>`).join('')}</tbody></table></div>
+       <div class="xlegenda">${NV.map((n, v) => `<span><i class="hm${v}"></i>${n}</span>`).join('')}</div><p class="sm"><b>Eixos com maior contribuição somada:</b> ${top.map(([e, s]) => `${U().esc(e)} (${s})`).join(', ')}.</p>`, 'Fonte: Anexo A do manual (contribuições por eixo do plano).');
+  };
+
+  /* Mapa 2026: mosaico com o mesmo tamanho para todos os estados */
+  V.mapa = async el => {
+    const E = window.DATA?.estados; if (!E) { el.innerHTML = ''; return; }
+    const by = Object.fromEntries(E.map(s => [s.uf, s]));
+    const mix = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+    const cor = uf => { const s = by[uf]; if (!s) return 'var(--line-2)'; const v = s.lula2t, t = Math.min(Math.abs(v - 50) / 25, 1); return v >= 50 ? mix('#BFE5CC', '#007A2E', t) : mix('#C9D3E8', '#001F5E', t); };
+    const svg = mosaico(uf => by[uf]?.lula2t ?? null, { cor: (v, uf) => cor(uf), texto: v => v == null ? '' : String(Math.round(v)) + '%', tip: (uf, v) => { const s = by[uf]; return s ? `<b>${U().esc(s.nome)}</b><br>Lula ${String(s.lula2t).replace('.', ',')}% · Flávio ${String(s.flavio2t).replace('.', ',')}%<br>Governador: ${U().esc(s.governador || '—')} (${U().esc(s.partidoGov || '')})` : uf; }, lado: 56 });
+    const venc = E.filter(s => s.lula2t >= 50).length;
+    el.innerHTML = cartao('O 2º turno com todos os estados do mesmo tamanho', 'No mapa geográfico, estados grandes e pouco populosos parecem pesar mais. Aqui cada estado ocupa o mesmo espaço; verde, vitória de Lula; azul, de Flávio. Quanto mais escuro, maior a margem.',
+      `<div class="xm-grid"><div class="xm-branco">${svg}</div><div><p class="xbig"><b>${venc}</b> de ${E.length} unidades da Federação com Lula à frente no 2º turno</p>
+       <div class="xlegenda"><span><i style="background:#001F5E"></i>Flávio por larga margem</span><span><i style="background:#C9D3E8"></i>Flávio por pouco</span><span><i style="background:#BFE5CC"></i>Lula por pouco</span><span><i style="background:#007A2E"></i>Lula por larga margem</span></div></div></div>`, 'Fonte: TSE, resultado do 2º turno de 2026 (Seção 3.3).');
+    el.querySelectorAll('.xm-branco g[data-uf]').forEach(g => { const s = by[g.dataset.uf]; const claro = s && Math.abs(s.lula2t - 50) < 11; g.querySelectorAll('text').forEach(t => { t.classList.add('on'); if (claro) t.style.fill = '#1F2635'; }); });
+  };
+
+  /* Perfil do voto: de cada 10 eleitores do segmento */
+  V.perfil = async el => {
+    const S = window.DATA?.segmentos; if (!S?.grupos) { el.innerHTML = ''; return; }
+    const pessoa = (c, k) => `<svg viewBox="0 0 12 22" class="xpp" style="color:${c}" aria-hidden="true"><circle cx="6" cy="4" r="3.4" fill="currentColor"/><path d="M1.5 21V12a4.5 4.5 0 0 1 9 0v9z" fill="currentColor"/></svg>`;
+    const linha = ([nome, l, f]) => { const n = Math.round(l / 10); return `<div class="xpl" data-tip="<b>${U().esc(nome)}</b><br>Lula ${l}% · Flávio ${f}%"><span class="xpl-n">${U().esc(nome)}</span><span class="xpl-p">${Array.from({ length: 10 }, (_, i) => pessoa(i < n ? '#C8102E' : '#23409A')).join('')}</span><span class="xpl-v"><b>${n}</b> de 10</span></div>`; };
+    el.innerHTML = cartao('De cada 10 eleitores, quantos votaram em Lula', 'Cada boneco representa um em cada dez eleitores do segmento (votos válidos, arredondados): vermelho, Lula; azul, Flávio.',
+      `<div class="xpg">${S.grupos.map(g => `<div><h4 class="xh4">${U().esc(g.grupo)}</h4>${g.itens.map(linha).join('')}</div>`).join('')}</div>`, `Fonte: ${U().esc(S.fonte || 'Datafolha')}.`);
   };
 
   /* ---------- montagem: bloco "Mais visualizações" no fim da tela ---------- */
