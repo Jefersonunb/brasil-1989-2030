@@ -1,4 +1,4 @@
-﻿# Mantém o Sismógrafo do Docker Desktop igual ao GitHub.
+﻿# Mantém o SIEC do Docker Desktop igual ao GitHub.
 # Baixa a imagem mais recente publicada pelo GitHub Actions e, se ela mudou, recria o contêiner
 # com o mesmo nome, a mesma porta, o mesmo volume de dados e as variáveis de sismografo.env.
 # Uso manual:   powershell -ExecutionPolicy Bypass -File .\atualizar-sismografo.ps1

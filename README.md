@@ -1,8 +1,8 @@
-# Sismógrafo · Observatório da conjuntura política federal
+# SIEC · Sistema de Inteligência Estratégica da Conjuntura
 
 **Aplicação:** https://jefersonunb.github.io/brasil-1989-2030/ · o manual completo, em PDF e em Word, está na seção [Documentos](https://jefersonunb.github.io/brasil-1989-2030/#documentos)
 
-O **Sismógrafo** é a aplicação de análise de conjuntura política federal para 2027–2030. Acompanha o manual *Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030* (edição ampliada após o 2º turno, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Todos os números e textos provêm do manual.
+O **SIEC** é a aplicação de análise de conjuntura política federal para 2027–2030. Acompanha o manual *Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030* (edição ampliada após o 2º turno, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Todos os números e textos provêm do manual.
 
 ## O que há na aplicação
 
@@ -56,7 +56,7 @@ No contêiner, o próprio servidor coleta continuamente (botão **Atualizar agor
 
 **O modelo de análise** usa regras explícitas e verificáveis: dicionários de temas ligados às políticas 10.1 a 10.7 do manual e de sinais (oportunidade, sensibilidade, parceria). A tendência compara a média diária dos últimos 7 dias com a das 3 semanas anteriores; cada marcação mostra os termos que a justificaram, e as "janelas reforçadas" cruzam o que o governo fala com a pauta do Congresso e os atos publicados. O código está em `server/monitor/modelo.js`.
 
-**Briefing analítico por IA (opcional).** Com uma chave da API da Anthropic, o Sismógrafo gera, a cada 2 horas, um briefing que lê as falas, a pauta do Congresso, as votações, os atos e as mudanças na composição, cruza com as sete políticas do manual e aponta síntese, tendências, janelas de oportunidade (com ação sugerida), questões sensíveis (com gravidade e resposta), parcerias (com primeiro passo) e o que vigiar. Cada item cita as evidências coletadas (F = fala, P = pauta, A = ato, C = Congresso), com link. Sem chave, valem só os sinais por regras.
+**Briefing analítico por IA (opcional).** Com uma chave da API da Anthropic, o SIEC gera, a cada 2 horas, um briefing que lê as falas, a pauta do Congresso, as votações, os atos e as mudanças na composição, cruza com as sete políticas do manual e aponta síntese, tendências, janelas de oportunidade (com ação sugerida), questões sensíveis (com gravidade e resposta), parcerias (com primeiro passo) e o que vigiar. Cada item cita as evidências coletadas (F = fala, P = pauta, A = ato, C = Congresso), com link. Sem chave, valem só os sinais por regras.
 
 - no contêiner: `-e ANTHROPIC_API_KEY=sk-ant-...` (opcionais: `-e IA_MODELO=claude-opus-5-5` e `-e IA_INTERVALO_MIN=60`);
 - na versão online: segredo `ANTHROPIC_API_KEY` em *Settings → Secrets and variables → Actions* (e, se quiser, a variável `IA_MODELO`).

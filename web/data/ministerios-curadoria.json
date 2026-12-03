@@ -1,5 +1,5 @@
 {
- "_nota": "Curadoria do Sismógrafo. 'perfis' corrige ou completa o que vem das fontes automáticas (e-Agendas, Planalto, Wikipédia, Câmara e Senado), pela chave do nome sem acentos em minúsculas. 'proximoMandato' guarda os ministros já anunciados para o governo que começa em 1º de janeiro de 2027. Campos nulos ficam com a coleta automática.",
+ "_nota": "Curadoria do SIEC. 'perfis' corrige ou completa o que vem das fontes automáticas (e-Agendas, Planalto, Wikipédia, Câmara e Senado), pela chave do nome sem acentos em minúsculas. 'proximoMandato' guarda os ministros já anunciados para o governo que começa em 1º de janeiro de 2027. Campos nulos ficam com a coleta automática.",
  "perfis": {
   "miriam belchior": {
    "partido": "PT",

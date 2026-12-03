@@ -95,8 +95,8 @@
     app.innerHTML = `
       <section class="welcome" aria-label="Apresentação">
         <div class="w-in">
-          <span class="w-k">Observatório da conjuntura política federal · mandato 2027–2030</span>
-          <h1 class="w-t">Sismógrafo<span>registra os abalos antes que derrubem a estrutura</span></h1>
+          <span class="w-k">Conjuntura política federal · mandato 2027–2030</span>
+          <h1 class="w-t">SIEC<span>Sistema de Inteligência Estratégica da Conjuntura</span></h1>
           <p class="w-sub">Acompanha, de forma contínua, as falas do presidente e dos ministros, os atos do Executivo, o Congresso e o noticiário, e transforma esses sinais em tendências, alertas, cenários e estratégia. A base é o manual <i>Diagnóstico e estratégia para o campo democrático, 1989–2030</i>.</p>
           <div class="w-cta"><a class="hbtn fill" href="#foresight">${icon('radar')}Análise do mês</a><a class="hbtn line" href="#falas">${icon('mic')}Discursos e eventos</a><a class="hbtn line" href="#legislativo">${icon('calendar')}Congresso hoje</a></div>
           <p class="w-links"><a href="#res0" id="goRes">Resumo executivo do manual</a><span aria-hidden="true">·</span><a href="#busca">Buscar no manual</a><span aria-hidden="true">·</span><a href="#mapa">Resultado de 2026</a></p>

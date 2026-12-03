@@ -1,4 +1,4 @@
-/* Sismógrafo · monitores em tempo real do Poder Executivo e do Congresso, e plenários cadeira a cadeira.
+/* SIEC · monitores em tempo real do Poder Executivo e do Congresso, e plenários cadeira a cadeira.
    Os dados vêm de monitor/*.json: no contêiner, o servidor coleta continuamente; no GitHub Pages,
    uma coleta agendada republica os arquivos a cada 30 minutos. */
 (function () {
@@ -383,7 +383,7 @@
     await render(); vigiar('atos', render, 5 * 60e3);
   }
 
-  /* ================= página inicial: agora no Sismógrafo ================= */
+  /* ================= página inicial: agora no SIEC ================= */
   async function aoVivo(el) {
     if (!el) return;
     const [F, A, X] = await Promise.all([mon('falas'), mon('agenda'), mon('atos')]);
@@ -391,7 +391,7 @@
     const f = F?.itens?.[0];
     const prox = (A?.eventos || []).filter(e => e.inicio >= new Date(Date.now() - 3 * 3600e3 - 2 * 3600e3).toISOString().slice(0, 16) && !/cancel|encerr|realizad/i.test(e.situacao) && /deliberativ/i.test(e.tipo))[0];
     const hoje = (X?.itens || []).filter(a => a.data >= diaISO(-1));
-    el.innerHTML = `<h2 class="h-sec"><span class="pulse on"></span>Agora no Sismógrafo</h2><div class="recent vivo">
+    el.innerHTML = `<h2 class="h-sec"><span class="pulse on"></span>Agora no SIEC</h2><div class="recent vivo">
       ${f ? `<a class="rc" href="#falas"><span class="rc-i c-verde">${icon('mic')}</span><span><b>${esc(corta(f.titulo, 90))}</b><small>${esc(f.atores[0] || '')} · ${ago(f.data)}</small></span></a>` : ''}
       ${prox ? `<a class="rc" href="#legislativo"><span class="rc-i c-laranja">${icon('calendar')}</span><span><b>${esc(prox.orgaos.map(o => o.sigla).join(', '))} · ${esc(prox.tipo)}</b><small>${esc(prox.casa)} · ${dt(prox.inicio)} · ${prox.pauta.length} itens na pauta</small></span></a>` : ''}
       ${X ? `<a class="rc" href="#atos"><span class="rc-i c-anil">${icon('scroll')}</span><span><b>${hoje.length} atos normativos desde ontem</b><small>${hoje[0] ? esc(corta(hoje[0].titulo, 60)) : 'Decretos, MPs, portarias e INs'}</small></span></a>` : ''}</div>`;
@@ -528,7 +528,7 @@
           <div class="st"><b>${pct(ix?.fidelidade)}</b><span>fidelidade ao partido</span><small>${contraP} voto(s) contra a orientação do partido</small></div>
         </div>
         <h2>Histórico de votos</h2><div class="card">${tabela(['Data', 'Matéria', 'Voto', 'Partido orientou', 'Governo orientou'], linhas.map(({ v, c, o }) => [dt(v.data), `<a href="#votacoes/v:${esc(v.id)}"><b>${esc(v.materia || 'Votação')}</b></a><br><small class="muted">${esc(corta(v.objeto || v.descricao, 140))}</small>`, vPill(c || 'F') + (c && (o === 'S' || o === 'N') && 'SN'.includes(c[0]) && c[0] !== o ? ' <span class="badge no">contra o partido</span>' : ''), vPill(o), vPill(v.gov)]))}</div>
-        <p class="src">Índices calculados pelo Sismógrafo a partir dos votos publicados pela ${casa === 'c' ? 'Câmara' : 'Senado'}, desde ${dt(V.inicio, false)}.</p>`;
+        <p class="src">Índices calculados pelo SIEC a partir dos votos publicados pela ${casa === 'c' ? 'Câmara' : 'Senado'}, desde ${dt(V.inicio, false)}.</p>`;
     }
     await render(); vigiar('votacoes', render, 5 * 60e3);
   }
@@ -561,11 +561,11 @@
           <div class="st">${icon('clock', 'si')}<b>${M.eagendasEm ? dt(M.eagendasEm, false).slice(0, 5) : '—'}</b><span>última varredura do e-Agendas</span><small>página do Planalto atualizada em ${esc(M.planaltoAtualizado || '—')}</small></div></div>
         ${prox.length ? `<h2>Próximo mandato · ministros anunciados</h2><div class="mn-anun">${prox.map(p => `<div class="card"><span class="mn-r">${esc(p.curto)}</span><b>${esc(p.proximo.nome)}</b><span class="muted sm">${[p.proximo.partido, p.proximo.origem].filter(Boolean).map(esc).join(' · ')}</span><span class="badge ${p.proximo.origemDado === 'deteccao' ? 'live' : 'ok'}">${p.proximo.origemDado === 'deteccao' ? 'detectado, a confirmar' : 'confirmado'} · ${dt(p.proximo.anunciadoEm, false)}</span></div>`).join('')}</div>` : ''}
         <div class="grid g2"><div class="card"><h3 style="margin-top:0">Titulares por partido</h3><div class="hbars one">${partL.map(([k, n]) => `<div class="hb"><span>${esc(k)}</span><div class="hb-t"><i class="pos" style="left:0;width:${n / mx * 100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>
-          <div class="card"><h3 style="margin-top:0">Como esta página se atualiza</h3><ul class="anl-l"><li>Titulares e secretários-executivos: e-Agendas da CGU (preenchido pelas próprias pastas), uma vez por dia, conferido com a página oficial de ministros do Planalto.</li><li>Perfis: Wikipédia (só quando o nome casa por inteiro), dados da Câmara e do Senado para mandatos, e curadoria do Sismógrafo.</li><li>Próximo mandato: anúncios confirmados pela curadoria e anúncios detectados no noticiário a cada coleta.</li></ul></div></div>
+          <div class="card"><h3 style="margin-top:0">Como esta página se atualiza</h3><ul class="anl-l"><li>Titulares e secretários-executivos: e-Agendas da CGU (preenchido pelas próprias pastas), uma vez por dia, conferido com a página oficial de ministros do Planalto.</li><li>Perfis: Wikipédia (só quando o nome casa por inteiro), dados da Câmara e do Senado para mandatos, e curadoria do SIEC.</li><li>Próximo mandato: anúncios confirmados pela curadoria e anúncios detectados no noticiário a cada coleta.</li></ul></div></div>
         <h2>Pastas</h2>
         <div class="filters"><div class="seg" id="fG"><button data-v="" class="on">Todas</button>${GRUPOS_MIN.map(g => `<button data-v="${g}">${g}</button>`).join('')}</div><input type="search" id="fQ" placeholder="Buscar pasta, nome, partido ou UF" aria-label="Buscar"></div>
         <div id="mlist" class="mn-grid"></div>
-        <p class="src">Fontes: ${linkExt('https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros-e-ministras', 'Planalto, Ministros e Ministras')}; ${linkExt('https://eagendas.cgu.gov.br/', 'CGU, e-Agendas')}; Wikipédia; Câmara e Senado (dados abertos); curadoria do Sismógrafo (arquivo <code>data/ministerios-curadoria.json</code>).</p>`;
+        <p class="src">Fontes: ${linkExt('https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros-e-ministras', 'Planalto, Ministros e Ministras')}; ${linkExt('https://eagendas.cgu.gov.br/', 'CGU, e-Agendas')}; Wikipédia; Câmara e Senado (dados abertos); curadoria do SIEC (arquivo <code>data/ministerios-curadoria.json</code>).</p>`;
       let g = '';
       const lista = () => {
         const q = norm($('#fQ').value);

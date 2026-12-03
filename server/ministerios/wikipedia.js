@@ -3,7 +3,7 @@
 import { semTags, norm } from '../monitor/util.js';
 
 const API = 'https://pt.wikipedia.org/w/api.php';
-const UA = { 'User-Agent': 'Sismografo/1.0 (observatorio de conjuntura; https://github.com/Jefersonunb/brasil-1989-2030)' };
+const UA = { 'User-Agent': 'SIEC/1.0 (sistema de inteligencia estrategica da conjuntura; https://github.com/Jefersonunb/brasil-1989-2030)' };
 export const PAGINA_GABINETE = 'Lista de membros do gabinete de Lula (2023–presente)';
 
 export async function wikitexto(titulo) {

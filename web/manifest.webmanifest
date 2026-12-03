@@ -1,7 +1,7 @@
 {
-  "name": "Sismógrafo · Observatório da conjuntura política federal",
-  "short_name": "Sismógrafo",
-  "description": "Observatório da conjuntura política federal, 2027–2030: resultado de 2026, Congresso, atores, cenários, geopolítica e políticas públicas.",
+  "name": "SIEC · Sistema de Inteligência Estratégica da Conjuntura",
+  "short_name": "SIEC",
+  "description": "Sistema de Inteligência Estratégica da Conjuntura, 2027–2030: resultado de 2026, Congresso, atores, cenários, geopolítica e políticas públicas.",
   "id": "./",
   "start_url": "./#inicio",
   "scope": "./",

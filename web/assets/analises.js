@@ -1,4 +1,4 @@
-/* Sismógrafo · análises mensais nas subseções de Análise (Série histórica, Atores, Conjuntura e
+/* SIEC · análises mensais nas subseções de Análise (Série histórica, Atores, Conjuntura e
    foresight, Geopolítica e soberania, Estado, plataformas e método). Cada subseção mostra, no alto,
    a edição mais completa e atual e, logo abaixo, a biblioteca de edições com filtro por período. */
 (function () {

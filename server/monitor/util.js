@@ -1,5 +1,5 @@
 // Utilitários de coleta: requisições com tempo-limite, fila com concorrência, limpeza de texto e leitura de RSS/Atom.
-const UA = 'Mozilla/5.0 (compatible; Sismografo/1.0; +https://github.com/Jefersonunb/brasil-1989-2030)';
+const UA = 'Mozilla/5.0 (compatible; SIEC/1.0; +https://github.com/Jefersonunb/brasil-1989-2030)';
 
 export async function getText(url, { timeout = 25000, headers = {}, tentativas = 2 } = {}) {
   let erro;
