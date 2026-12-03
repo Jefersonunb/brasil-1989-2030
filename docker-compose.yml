@@ -1,6 +1,7 @@
 # Docker Desktop: `docker compose up -d` e abra http://localhost:18090
 # Usa a imagem publicada no GitHub (mesma versão do site online).
 # Para gerar a imagem a partir do código desta pasta: `docker compose up -d --build`
+name: siec
 services:
   app:
     image: ghcr.io/jefersonunb/brasil-1989-2030:latest
@@ -8,7 +9,7 @@ services:
       context: .
       args:
         GIT_SHA: local
-    container_name: brasil-1989-2030
+    container_name: siec
     ports:
       - "18090:8080"   # porta do computador : porta do contêiner
     restart: unless-stopped
@@ -18,7 +19,7 @@ services:
       - INLABS_SENHA=${INLABS_SENHA:-}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}   # briefing por IA (opcional)
     volumes:
-      - sismografo-dados:/app/dados-monitor   # histórico dos monitores
+      - siec-dados:/app/dados-monitor   # histórico dos monitores
 
 volumes:
-  sismografo-dados:
+  siec-dados:

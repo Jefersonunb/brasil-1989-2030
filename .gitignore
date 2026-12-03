@@ -4,4 +4,5 @@ web/version.json
 dados-monitor/
 web/monitor/
 scripts/sismografo.env
+scripts/siec.env
 scripts/*.log

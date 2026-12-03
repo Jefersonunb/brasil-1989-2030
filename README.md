@@ -70,25 +70,24 @@ O modelo padrão é `claude-sonnet-5-5`. Cada briefing envia cerca de 10 mil tok
 
 Sem isso, decretos e medidas provisórias continuam chegando pelos dados abertos do Senado e da Câmara.
 
-Para guardar o histórico coletado entre atualizações da imagem, use um volume: `-v sismografo-dados:/app/dados-monitor`. Para desligar os monitores, `-e MONITOR=off`.
+Para guardar o histórico coletado entre atualizações da imagem, use um volume: `-v siec-dados:/app/dados-monitor`. Para desligar os monitores, `-e MONITOR=off`.
 
 ## Trabalhar só no contêiner
 
 O código vive no GitHub e o contêiner é uma cópia dele: toda mudança publicada no `main` gera uma imagem nova em `ghcr.io`. Para o contêiner e o GitHub ficarem sempre iguais:
 
-1. **Contêiner acompanha o GitHub.** Baixe o script e o modelo de configuração para uma pasta, por exemplo `C:\Sismografo`:
+1. **Contêiner acompanha o GitHub.** Baixe o script para uma pasta, por exemplo `C:\SIEC`, e rode uma vez:
    ```powershell
-   mkdir C:\Sismografo; cd C:\Sismografo
-   iwr https://raw.githubusercontent.com/Jefersonunb/brasil-1989-2030/main/scripts/atualizar-sismografo.ps1 -OutFile atualizar-sismografo.ps1
-   iwr https://raw.githubusercontent.com/Jefersonunb/brasil-1989-2030/main/scripts/sismografo.env.exemplo -OutFile sismografo.env
-   powershell -ExecutionPolicy Bypass -File .\atualizar-sismografo.ps1
-   schtasks /Create /TN "Sismografo - atualizar" /SC MINUTE /MO 15 /TR "powershell -NoProfile -ExecutionPolicy Bypass -File C:\Sismografo\atualizar-sismografo.ps1" /F
+   mkdir C:\SIEC; cd C:\SIEC
+   iwr https://raw.githubusercontent.com/Jefersonunb/brasil-1989-2030/main/scripts/atualizar-siec.ps1 -OutFile atualizar-siec.ps1
+   iwr https://raw.githubusercontent.com/Jefersonunb/brasil-1989-2030/main/scripts/siec.env.exemplo -OutFile siec.env
+   powershell -ExecutionPolicy Bypass -File .\atualizar-siec.ps1
    ```
-   A cada 15 minutos o Windows confere se há imagem nova e, se houver, recria o contêiner com a mesma porta (18090), o mesmo volume de dados e as chaves de `sismografo.env`. O histórico fica em `atualizar-sismografo.log`.
-2. **GitHub acompanha o contêiner.** Crie um token em *GitHub → Settings → Developer settings → Fine-grained tokens*, só para este repositório, com a permissão *Actions: Read and write*, e coloque em `GITHUB_TOKEN=` no `sismografo.env`. O contêiner passa a disparar a coleta da versão online a cada 30 minutos (`GITHUB_SYNC_MIN` muda o intervalo).
+   O script cria o contêiner `siec` (porta 18090, volume `siec-dados`) e a tarefa agendada "SIEC - atualizar", que a cada 15 minutos confere se há imagem nova e recria o contêiner com as chaves de `siec.env`. O histórico fica em `atualizar-siec.log`. Quem já tinha a instalação anterior (Sismógrafo, contêiner `brasil-1989-2030`) pode rodar o mesmo comando: o script copia `sismografo.env` e o histórico do volume `sismografo-dados`, remove o contêiner antigo e troca a tarefa agendada.
+2. **GitHub acompanha o contêiner.** Crie um token em *GitHub → Settings → Developer settings → Fine-grained tokens*, só para este repositório, com a permissão *Actions: Read and write*, e coloque em `GITHUB_TOKEN=` no `siec.env`. O contêiner passa a disparar a coleta da versão online a cada 30 minutos (`GITHUB_SYNC_MIN` muda o intervalo).
 3. **Conferir.** `http://localhost:18090/api/integracao?agora` mostra a versão em uso, o último commit do GitHub, se o contêiner está em dia e quando foi a última sincronização.
 
-As mudanças de código e de conteúdo continuam indo para o GitHub (commit no `main`); o contêiner nunca deve ser editado por dentro, porque é recriado a cada atualização. Os dados coletados ficam no volume `sismografo-dados` e sobrevivem às atualizações; as análises mensais fechadas são guardadas no repositório pelo GitHub Actions.
+As mudanças de código e de conteúdo continuam indo para o GitHub (commit no `main`); o contêiner nunca deve ser editado por dentro, porque é recriado a cada atualização. Os dados coletados ficam no volume `siec-dados` e sobrevivem às atualizações; as análises mensais fechadas são guardadas no repositório pelo GitHub Actions.
 
 ## Onde a aplicação roda
 
@@ -106,7 +105,7 @@ O rodapé da aplicação informa onde ela está rodando e de qual versão (commi
 Com o Docker Desktop aberto, em um terminal:
 
 ```bash
-docker run -d --name brasil-1989-2030 -p 18090:8080 -v sismografo-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker run -d --name siec -p 18090:8080 -v siec-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
 Abra http://localhost:18090. A porta 18090 foi escolhida para não conflitar com outros serviços locais; se estiver ocupada, troque o primeiro número (por exemplo `-p 18095:8080`). O contêiner aparece no Docker Desktop, em **Containers**, onde pode ser parado, iniciado e acompanhado (o indicador de saúde fica verde quando a aplicação responde).
@@ -115,8 +114,8 @@ Para atualizar para a versão mais recente publicada:
 
 ```bash
 docker pull ghcr.io/jefersonunb/brasil-1989-2030:latest
-docker rm -f brasil-1989-2030
-docker run -d --name brasil-1989-2030 -p 18090:8080 -v sismografo-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
+docker rm -f siec
+docker run -d --name siec -p 18090:8080 -v siec-dados:/app/dados-monitor --restart unless-stopped ghcr.io/jefersonunb/brasil-1989-2030:latest
 ```
 
 ### A partir do código (Docker Compose)

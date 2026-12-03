@@ -8,7 +8,7 @@ RUN npm ci --omit=dev --no-audit --no-fund
 FROM node:22-alpine
 ARG GIT_SHA=local
 ARG BUILD_DATE=
-LABEL org.opencontainers.image.title="brasil-1989-2030" \
+LABEL org.opencontainers.image.title="SIEC" \
       org.opencontainers.image.description="SIEC · Sistema de Inteligência Estratégica da Conjuntura" \
       org.opencontainers.image.source="https://github.com/Jefersonunb/brasil-1989-2030" \
       org.opencontainers.image.url="https://jefersonunb.github.io/brasil-1989-2030/" \

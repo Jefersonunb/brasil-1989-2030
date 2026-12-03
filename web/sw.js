@@ -6,9 +6,9 @@ const SHELL = 'shell-' + BUILD;
 const RUNTIME = 'runtime-' + BUILD;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/style.css?v=12', 'assets/app.js?v=12', 'assets/monitor.js?v=7', 'assets/analises.js?v=2', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=2',
+  'assets/style.css?v=13', 'assets/app.js?v=13', 'assets/monitor.js?v=8', 'assets/analises.js?v=2', 'assets/extras.js?v=1', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=2',
   'data/data.js', 'data/manual.js',
-  'assets/icons/sismografo-icon-192.png', 'assets/icons/sismografo-icon-512.png', 'assets/icons/sismografo-favicon-32.png',
+  'assets/icons/siec-icon-192.png', 'assets/icons/siec-icon-512.png', 'assets/icons/siec-favicon-32.png',
   'assets/fonts/archivo-latin-700-normal.woff2', 'assets/fonts/archivo-latin-800-normal.woff2',
   'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2',
   'assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2',

@@ -624,6 +624,7 @@
     telaAtual = views[v] ? v : 'inicio'; marcaTabbar(telaAtual);
     app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra');
     fn(arg); appHead();
+    window.SIEC_EXTRAS?.(telaAtual, arg);
     if (window.SISMO?.analise && (window.SISMO.SUBS_ANALISE || []).includes(v)) window.SISMO.analise(v);
     remember(views[v] ? v : 'inicio');
     document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');

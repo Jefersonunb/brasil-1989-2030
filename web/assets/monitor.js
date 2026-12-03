@@ -620,5 +620,5 @@
       + card('#atos', 'scroll', atos7 ? nf(atos7.length) : '—', 'Atos normativos', atos7 ? `últimos 7 dias · ${nf(atos7.filter(a => a.tipo === 'Medida Provisória').length)} MPs` : 'últimos 7 dias');
   }
 
-  window.SISMO = { heroVivo, views: { votacoes: viewVotacoes, ministerios: viewMinisterios, congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
+  window.SISMO = { heroVivo, views: { votacoes: viewVotacoes, ministerios: viewMinisterios, congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario, util: { dicas, corPartido, ordenarPartidos, mon, chave, esc, nf, dt, norm } };
 })();
