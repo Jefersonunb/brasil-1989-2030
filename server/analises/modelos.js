@@ -2,6 +2,7 @@
 // atos, votações e mudanças no Congresso), a edição anterior e a base do manual, e devolve
 // indicadores, blocos (tabelas, barras, listas) e os elementos para a narrativa.
 import { norm } from '../monitor/util.js';
+import { indices } from '../monitor/votacoes.js';
 
 const borda = t => ' ' + t.trim() + (t.trim().length <= 4 ? ' ' : '');
 const prep = s => ' ' + norm(s).replace(/[^\w\s-]/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -93,6 +94,21 @@ const ATORES = {
   'Evangélicos': ['evangelico', 'evangelicos', 'evangelica', 'igreja', 'pastor', 'bancada evangelica'], 'Gov. de direita': ['tarcisio', 'zema', 'caiado', 'ratinho', 'jorginho mello'],
   'Movimentos': ['mst', 'cut', 'movimentos sociais', 'movimento social', 'sindicato', 'sindicatos', 'une'], 'Esquerda aliada': ['psol', 'pcdob', 'psb', 'pdt', 'boulos'],
 };
+// governismo e coesão das bancadas nas votações nominais do mês (monitor de votações, a partir de 26/10/2026)
+function blocosVotos({ nominais = [], parl = {} }) {
+  const out = [];
+  for (const [casa, nome] of [['c', 'Câmara'], ['s', 'Senado']]) {
+    const vs = nominais.filter(v => v.casa === casa); if (!vs.length) continue;
+    const ix = indices(vs, parl[casa] || {});
+    const P = ix.partidos.filter(p => p.membros >= (casa === 'c' ? 5 : 2));
+    out.push({ id: `votos-${casa}`, titulo: `${nome}: governismo e coesão das bancadas (${vs.length} votações nominais)`, tipo: 'tabela', cabecalho: ['Partido', 'Parlamentares', 'Governismo (%)', 'Coesão (Rice, 0–100)'], linhas: P.map(p => [p.partido, p.membros, p.governismo ?? '—', p.coesao]),
+      nota: 'Governismo: parcela dos votos Sim e Não da bancada iguais à orientação do governo. Coesão: índice de Rice, |Sim − Não| / (Sim + Não), média das votações. Detalhe voto a voto em Congresso → Votações nominais.' });
+    const ind = Object.entries(ix.parlamentares).filter(([, p]) => p.baseGov >= Math.max(2, Math.ceil(vs.length / 3)));
+    const faixa = (a, b) => ind.filter(([, p]) => p.governismo >= a && p.governismo < b).length;
+    out.push({ id: `mapa-${casa}`, titulo: `${nome}: mapa de governismo individual`, tipo: 'tabela', cabecalho: ['Faixa', 'Parlamentares'], linhas: [['Base fiel (90% ou mais)', faixa(90, 101)], ['Base condicional (60% a 89%)', faixa(60, 90)], ['Pêndulo (40% a 59%)', faixa(40, 60)], ['Oposição (menos de 40%)', faixa(0, 40)]], nota: 'Conta quem votou Sim ou Não em ao menos um terço das votações com orientação do governo no mês.' });
+  }
+  return out;
+}
 export function atores(ctx) {
   const { corpus, prev, base, comp } = ctx;
   const linhas = base.atores.ipe.map(([nome, ipe, rede]) => { const h = contar(corpus, ATORES[nome] || [norm(nome)]); const sens = h.filter(x => /crise|critica|denuncia|derrota|investigac|ataque|pressao|recua|desgaste/.test(x._n)).length; return { nome, ipe, rede, mencoes: h.length, sensiveis: sens, evidencias: top(h, 2) }; });
@@ -110,6 +126,7 @@ export function atores(ctx) {
     blocos: [
       { id: 'ipe', titulo: 'Índice de Poder Estratégico ajustado pelo mês', tipo: 'ipe', linhas, nota: 'IPE do mês = 75% do IPE do manual (Seção 6.1) + 25% da visibilidade no noticiário e nas falas do mês (0 a 100). É uma atualização experimental, para leitura de tendência.' },
       { id: 'redes', titulo: 'Peso das redes de atores', tipo: 'redes', linhas: redesL },
+      ...blocosVotos(ctx),
       { id: 'casas', titulo: 'Forças em exercício no Congresso', tipo: 'tabela', cabecalho: ['Casa', 'Esquerda', 'Centro', 'Direita', 'Total'], linhas: [['Câmara', cd.esquerda, cd.centro, cd.direita, cd.total], ['Senado', sf.esquerda, sf.centro, sf.direita, sf.total]] },
     ],
     fatos: { maisVisto, subiu, caiu, redesL, cd, sf },

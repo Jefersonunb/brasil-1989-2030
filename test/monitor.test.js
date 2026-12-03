@@ -114,3 +114,23 @@ test('ministérios: anúncios para 2027 e dados do Congresso eleito', async () =
   const cur = JSON.parse(await readFile(new URL('../web/data/ministerios-curadoria.json', import.meta.url), 'utf8'));
   assert.ok(cur.proximoMandato.some(p => p.pasta === 'fazenda'));
 });
+
+test('votações nominais: índices de governismo, fidelidade, presença e coesão', async () => {
+  const { indices, emSessao, chaveP } = await import('../server/monitor/votacoes.js');
+  const parl = { 1: ['A', 'PT', 'SP'], 2: ['B', 'PT', 'RJ'], 3: ['C', 'PL', 'MG'] };
+  const vs = [
+    { data: '2026-11-03T18:00', gov: 'S', orient: { PT: 'S', PL: 'N' }, votos: { 1: 'S', 2: 'S', 3: 'N' } },
+    { data: '2026-11-04T18:00', gov: 'N', orient: { PT: 'N', PL: 'S' }, votos: { 1: 'N', 2: 'S', 3: 'S' } },
+    { data: '2026-11-05T18:00', gov: null, orient: {}, votos: { 1: 'S', 3: 'F:MIS' } },
+  ];
+  const ix = indices(vs, parl, ['1', '2', '3']);
+  assert.equal(ix.parlamentares[1].governismo, 100);
+  assert.equal(ix.parlamentares[2].governismo, 50);
+  assert.equal(ix.parlamentares[2].fidelidade, 50);
+  assert.equal(ix.parlamentares[2].presenca, 66.7); // não votou na 3ª
+  assert.equal(ix.parlamentares[3].presenca, 66.7); // ausente em missão
+  assert.equal(ix.partidos.find(p => p.partido === 'PT').coesao, 50); // média de Rice: 1 e 0 (a 3ª, com 1 voto, não conta)
+  assert.equal(chaveP('Progressistas'), 'PP'); assert.equal(chaveP('UNIÃO'), 'UNIAO');
+  assert.equal(emSessao(new Date('2026-12-02T20:00:00Z')), true); // quarta, 17h em Brasília
+  assert.equal(emSessao(new Date('2026-12-06T20:00:00Z')), false); // domingo
+});

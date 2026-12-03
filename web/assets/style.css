@@ -786,3 +786,15 @@ th{color:var(--muted)}
 .mn-div{display:flex;gap:6px;align-items:center;font-size:12.5px;color:#A93226;margin:6px 0 0} .mn-div .i{width:16px;height:16px}
 .mn-anun{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px} .mn-anun .card{display:grid;gap:4px;border-left:5px solid var(--green)} .mn-anun b{font-family:var(--serif);font-size:18px}
 @media (max-width:640px){.mn-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* votações nominais */
+.vpill{display:inline-flex;align-items:center;gap:5px;font-size:.82em;font-weight:600;white-space:nowrap}
+.vpill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.vt-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start} .vt-h>div:first-child{flex:1 1 420px;min-width:0}
+.mt0{margin-top:0}
+.vt-l{list-style:none;padding:0;margin:0;display:grid;gap:6px} .vt-l li{padding:6px 0;border-bottom:1px solid var(--line-2)}
+.vt-f{display:flex;gap:16px;align-items:center} .vt-f img{width:72px;height:96px;object-fit:cover;border-radius:8px;background:var(--line-2)}
+tr.clic{cursor:pointer} tr.clic.on td{background:var(--line-2)}
+.plen circle.k{cursor:pointer}
+details.card summary{cursor:pointer}
+#bp td:first-child{white-space:nowrap} #bp table{font-size:.92em}

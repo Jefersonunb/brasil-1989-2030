@@ -81,6 +81,8 @@ export async function gerarAnalises(estado, dir, { forcarIA = false } = {}) {
   const hoje = hojeBR(), atual = hoje.slice(0, 7), anterior = mesAnterior(atual);
   const falas = estado.falas?.itens || [], atos = estado.atos?.itens || [], noticias = estado.noticias?.itens || [];
   const votosT = Object.values(estado.votosgov || {});
+  const nominaisT = Object.values(estado.votacoes?.cache || {}).filter(v => v.nominal);
+  const parlT = estado.votacoes?.parl || { c: {}, s: {} };
   const comp = estado.composicao || {};
   const eventos = [...(comp.camara?.historico?.eventos || []), ...(comp.senado?.eventos || []), ...(comp.detectadas || [])];
   const primeiroDado = [...noticias, ...falas].map(x => String(x.data).slice(0, 10)).sort()[0] || hoje;
@@ -95,7 +97,7 @@ export async function gerarAnalises(estado, dir, { forcarIA = false } = {}) {
       const dentro = x => { const d = String(x.data || '').slice(0, 10); return d >= de && d <= ate; };
       const hist = (await todas(raiz, sub)).filter(e => e.id < id);
       const prev = hist.filter(e => e.status === 'fechada').at(-1) || hist.at(-1) || null;
-      const ctx = { id, corpus, prev, base, comp, votos: votosT.filter(dentro), eventosMes: eventos.filter(dentro), falas: falas.filter(dentro), atosMes: atos.filter(dentro), registrosAnteriores: hist.map(e => e.registro).filter(Boolean) };
+      const ctx = { id, corpus, prev, base, comp, votos: votosT.filter(dentro), nominais: nominaisT.filter(dentro), parl: parlT, eventosMes: eventos.filter(dentro), falas: falas.filter(dentro), atosMes: atos.filter(dentro), registrosAnteriores: hist.map(e => e.registro).filter(Boolean) };
       const r = MODELOS[sub](ctx);
       const dias = Math.max(0, Math.round((new Date(ate) - new Date(de > primeiroDado ? de : primeiroDado)) / 864e5) + 1);
       const ed = { id, sub, titulo: `${NOMES[sub]} · ${rotuloMes(id)}`, status: fechar ? 'fechada' : 'parcial', periodo: { de, ate }, dias, geradoEm: new Date().toISOString(), base: { documentos: corpus.length, noticias: corpus.filter(d => d.tipoDoc === 'noticia').length, falas: corpus.filter(d => d.tipoDoc === 'fala').length, atos: ctx.atosMes.length, votacoes: ctx.votos.filter(v => v.vitoria !== null).length }, anterior: prev?.id || null, indicadores: r.indicadores, blocos: r.blocos, ...(r.registro ? { registro: r.registro } : {}) };

@@ -16,7 +16,7 @@
 <link rel="preload" href="assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* tema e tamanho do texto antes da pintura, para não piscar */try{var t=localStorage.getItem('tema'),f=localStorage.getItem('fonte');if(t)document.documentElement.dataset.theme=t;if(f)document.documentElement.dataset.fs=f;if(localStorage.getItem('menu')==='recolhido')document.documentElement.classList.add('nav-min')}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
@@ -42,7 +42,7 @@
 <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6.4-6.4"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+<symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 14h16v6H4zM8 14l-1-2M16 14l1-2"/><path d="M9 7.5l2.2 2.2L16 5"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
 <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M20 16.5l-5.8-3.3M4 16.5l5.8-3.3"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -87,6 +87,7 @@
     <div class="nav-g">Congresso</div>
     <a href="#congresso" title="Composição de forças"><svg class="i" aria-hidden="true"><use href="#i-seats"/></svg><span>Composição de forças</span></a>
     <a href="#composicao" title="Composição e mudanças"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg><span>Composição e mudanças</span><i class="live-dot" aria-hidden="true"></i></a>
+    <a href="#votacoes" title="Votações nominais"><svg class="i" aria-hidden="true"><use href="#i-vote"/></svg><span>Votações nominais</span><i class="live-dot" aria-hidden="true"></i></a>
     <a href="#legislativo" title="Sessões e tramitação"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>Sessões e tramitação</span><i class="live-dot" aria-hidden="true"></i></a>
     <div class="nav-g">Estratégia</div>
     <a href="#politicas" title="Políticas"><svg class="i" aria-hidden="true"><use href="#i-clipboard"/></svg><span>Políticas</span></a>
@@ -108,9 +109,9 @@
 <div id="tip" class="tip" role="tooltip"></div>
 <script src="data/data.js"></script>
 <script src="data/manual.js"></script>
-<script src="assets/monitor.js?v=5"></script>
+<script src="assets/monitor.js?v=6"></script>
 <script src="assets/analises.js?v=1"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=10"></script>
 <script src="assets/ui.js?v=1" defer></script>
 <script src="assets/runtime.js?v=1" defer></script>
 <script src="assets/pwa.js?v=2" defer></script>

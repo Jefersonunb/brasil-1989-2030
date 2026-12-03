@@ -5,6 +5,7 @@ import { coletarFalas } from './falas.js';
 import { coletarAtos } from './atos.js';
 import { coletarComposicao, coletarAgenda, coletarVotosGoverno } from './congresso.js';
 import { coletarMinisterios } from './ministerios.js';
+import { coletarVotacoes, emSessao } from './votacoes.js';
 import { readFile as lerArquivo } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const CURADORIA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'data', 'ministerios-curadoria.json');
@@ -12,15 +13,22 @@ import { analisar, analisarTexto } from './modelo.js';
 import { gerarAnalises } from '../analises/edicoes.js';
 import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
-export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'analise', 'ia', 'status'];
+export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'votacoes', 'analise', 'ia', 'status'];
 // a ordem define a prioridade na primeira coleta depois que o contêiner inicia
-export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, atos: 30, composicao: 60, analises: 360 }; // minutos
+export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, votacoes: 20, atos: 30, composicao: 60, analises: 360 }; // minutos
+// votações nominais: a cada 20 min em horário provável de sessão deliberativa (ou quando há sessão do plenário na agenda de hoje), senão a cada 3 h
+export function intervalo(nome, estado = {}) {
+  if (nome !== 'votacoes') return INTERVALOS[nome];
+  const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const plenarioHoje = (estado.agenda?.eventos || []).some(e => String(e.inicio || '').startsWith(hoje) && !/cancelad/i.test(e.situacao || '') && (e.orgaos || []).some(o => o.sigla === 'PLEN') && /deliberativ/i.test(`${e.tipo || ''} ${e.descricao || ''}`));
+  return emSessao() || plenarioHoje ? 20 : 180;
+}
 
 export class Monitor {
   constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }
   async iniciar() {
     await mkdir(path.join(this.dir, 'estado'), { recursive: true });
-    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
+    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios', 'votacoes']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
     this.status = (await this.ler('status.json')) || this.status;
     this.status.fontes ||= {}; this.status.tarefas ||= {};
   }
@@ -40,6 +48,11 @@ export class Monitor {
       this.estado.ministerios = r.estado;
       await this.gravar('estado/ministerios.json', r.estado);
       await this.gravar('ministerios.json', { atualizadoEm: new Date().toISOString(), planaltoAtualizado: r.planaltoAtualizado, eagendasEm: r.eagendasEm, pastas: r.pastas, anuncios: r.anuncios });
+    } else if (nome === 'votacoes') {
+      r = await coletarVotacoes(this.estado.votacoes || {}, this.estado.composicao || {});
+      this.estado.votacoes = r.estado;
+      await this.gravar('estado/votacoes.json', r.estado);
+      await this.gravar('votacoes.json', r.publico);
     } else if (nome === 'analises') {
       const log = await gerarAnalises(this.estado, this.dir);
       r = { status: [{ id: 'analises', nome: 'Análises mensais (5 subseções)', ok: true, itens: log.length }] };
@@ -80,7 +93,7 @@ export class Monitor {
         detectadas: dados.detectadas || [] });
     }
     for (const s of r.status || []) this.status.fontes[s.id] = { ...s, tarefa: nome, em: new Date().toISOString() };
-    this.status.tarefas[nome] = { em: new Date().toISOString(), ms: Date.now() - t0, intervaloMin: INTERVALOS[nome] };
+    this.status.tarefas[nome] = { em: new Date().toISOString(), ms: Date.now() - t0, intervaloMin: intervalo(nome, this.estado) };
     // o modelo agregado é refeito a cada coleta
     await this.gravar('analise.json', analisar({ falas: this.estado.falas?.itens || [], atos: this.estado.atos?.itens || [], agenda: this.estado.agenda || {}, noticias: this.estado.noticias?.itens || [] }));
     this.status.atualizadoEm = new Date().toISOString();
@@ -113,7 +126,7 @@ export class Monitor {
     return true;
   }
   agendar() {
-    const vencidas = () => Object.entries(INTERVALOS).filter(([n, min]) => { const t = this.status.tarefas[n]?.em; return !t || Date.now() - new Date(t).getTime() >= min * 60e3 - 15e3; }).map(([n]) => n);
+    const vencidas = () => Object.keys(INTERVALOS).map(n => [n, intervalo(n, this.estado)]).filter(([n, min]) => { const t = this.status.tarefas[n]?.em; return !t || Date.now() - new Date(t).getTime() >= min * 60e3 - 15e3; }).map(([n]) => n);
     const ciclo = () => { const v = vencidas(); if (v.length) this.executar(v).catch(() => {}); };
     setTimeout(ciclo, 2000); this.timer = setInterval(ciclo, 60e3); this.timer.unref?.();
   }
