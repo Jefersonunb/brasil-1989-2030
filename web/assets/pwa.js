@@ -17,14 +17,16 @@
   let reloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
   navigator.serviceWorker.register('sw.js').then(reg => {
-    const offer = (w) => show('Há uma nova versão da aplicação.', [{ label: 'Atualizar', run: () => w.postMessage('skipWaiting') }]);
+    // nova versão: aplica sozinha e recarrega a página (sem depender de clique)
+    const offer = (w) => { show('Atualizando para a nova versão…'); w.postMessage('skipWaiting'); };
     const track = (w) => w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     track(reg.installing);
     reg.addEventListener('updatefound', () => track(reg.installing));
     // Procura atualização ao voltar para a aplicação e a cada hora.
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
-    setInterval(() => reg.update().catch(() => {}), 3600e3);
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 15 * 60e3);
   }).catch(() => {});
 
   // Instalar
