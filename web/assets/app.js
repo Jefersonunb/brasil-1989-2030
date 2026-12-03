@@ -73,13 +73,14 @@
 
   /* ---------- módulos (usados na página inicial e no histórico) ---------- */
   const MODS = [
-    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Poder Executivo · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['ministerios', 'landmark', 'Ministérios', 'Titulares, secretários-executivos e os ministros anunciados para 2027'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
     ['Congresso', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['votacoes', 'vote', 'Votações nominais', 'Como cada deputado e senador votou, com governismo, fidelidade e presença'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
+    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
     ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
   ];
-  const MODINFO = {}; MODS.forEach(([, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c }; }));
+  const MODINFO = {}; MODS.forEach(([g, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c, g }; }));
+  Object.assign(MODINFO, { documentos: { i: 'file', t: 'Documentos', s: 'O manual completo em PDF e Word', c: 'anil', g: 'Resultado de 2026' }, busca: { i: 'search', t: 'Buscar no manual', s: 'Procure em todas as seções do manual', c: 'anil', g: 'Consulta' } });
   const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   function remember(v) {
@@ -586,13 +587,43 @@
   /* monitores e Congresso (assets/monitor.js) substituem ou acrescentam módulos */
   Object.assign(views, (window.SISMO && window.SISMO.views) || {});
 
+  /* ---------------- cabeçalho de tela no estilo de aplicativo ----------------
+     Cada módulo continua escrevendo tag + h1 + parágrafos de introdução; aqui eles viram um cabeçalho
+     compacto (ícone, grupo, título e resumo de uma linha), e a introdução longa fica em "Sobre esta tela". */
+  let telaAtual = 'inicio';
+  function appHead() {
+    const v = telaAtual, info = MODINFO[v]; if (v === 'inicio') return;
+    const h1 = app.querySelector(':scope > h1'); if (!h1 || app.querySelector(':scope > .page-head')) return;
+    const tag = h1.previousElementSibling?.matches('.tag') ? h1.previousElementSibling : null;
+    const leads = []; let n = h1.nextElementSibling; while (n && n.matches('p.lead')) { leads.push(n); n = n.nextElementSibling; }
+    const head = document.createElement('header'); head.className = `page-head t-${info?.c || 'anil'}`;
+    head.innerHTML = `<div class="ph-ic">${icon(info?.i || 'file')}</div><div class="ph-tx"><span class="ph-k">${tag && (info?.g || '').split('·')[0].trim() && tag.textContent.trim().startsWith((info?.g || '').split('·')[0].trim()) ? '' : esc(info?.g || '')}${tag ? `<em>${esc(tag.textContent)}</em>` : ''}</span></div>${leads.length ? `<button type="button" class="ph-info" aria-expanded="false">${icon('bulb')}<span>Sobre esta tela</span></button>` : ''}`;
+    h1.before(head); head.querySelector('.ph-tx').append(h1);
+    if (info?.s) { const sub = document.createElement('p'); sub.className = 'ph-s'; sub.textContent = info.s; h1.after(sub); }
+    if (tag) tag.remove();
+    if (leads.length) {
+      const about = document.createElement('div'); about.className = 'ph-about'; about.hidden = !store.get('sobre-aberto', false);
+      head.after(about); leads.forEach(l => about.append(l));
+      const b = head.querySelector('.ph-info'); b.setAttribute('aria-expanded', String(!about.hidden)); b.classList.toggle('on', !about.hidden);
+      b.addEventListener('click', () => { about.hidden = !about.hidden; b.setAttribute('aria-expanded', String(!about.hidden)); b.classList.toggle('on', !about.hidden); store.set('sobre-aberto', !about.hidden); });
+    }
+  }
+  new MutationObserver(() => appHead()).observe(app, { childList: true });
+  function marcaTabbar(v) {
+    const g = v === 'inicio' ? 'inicio' : MODINFO[v]?.g;
+    document.querySelectorAll('.tabbar a').forEach(a => { const on = a.dataset.g === g; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  }
+  document.querySelector('.tb-menu')?.addEventListener('click', () => { const o = document.body.classList.toggle('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', o); });
+
   /* ---------------- router ---------------- */
   function route() {
     const [v, arg] = (location.hash.slice(1) || 'inicio').split('/');
     const fn = views[v] || views.inicio;
     document.querySelectorAll('.sidebar a, .top-docs').forEach(a => { const on = a.getAttribute('href') === '#' + (views[v] ? v : 'inicio'); a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     hideTip();
-    fn(arg);
+    telaAtual = views[v] ? v : 'inicio'; marcaTabbar(telaAtual);
+    app.classList.remove('entra'); void app.offsetWidth; app.classList.add('entra');
+    fn(arg); appHead();
     if (window.SISMO?.analise && (window.SISMO.SUBS_ANALISE || []).includes(v)) window.SISMO.analise(v);
     remember(views[v] ? v : 'inicio');
     document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
@@ -602,7 +633,7 @@
   }
   document.querySelector('.menu-btn').addEventListener('click', e => { const o = document.body.classList.toggle('nav-open'); e.currentTarget.setAttribute('aria-expanded', o); });
   document.querySelector('.scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false'); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('nav-open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('nav-open'); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); location.hash = 'busca'; } });
   addEventListener('hashchange', route); route();
   let rw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; route(); } }, 250); });
 })();

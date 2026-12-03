@@ -88,7 +88,7 @@
     const app = document.getElementById('app'); if (!app || !SUBS.includes(sub)) return;
     const sec = document.createElement('section'); sec.className = 'anl'; sec.setAttribute('aria-label', 'Análise mensal');
     sec.innerHTML = `<p class="muted">Carregando a análise do mês…</p>`;
-    const ref = app.querySelector('.lead') || app.querySelector('h1');
+    const ref = app.querySelector(':scope > .ph-about') || app.querySelector(':scope > .page-head') || app.querySelector('.lead') || app.querySelector('h1');
     ref.after(sec);
     const base = document.createElement('h2'); base.id = 'anlBase'; base.className = 'anl-base'; base.innerHTML = `${icon('file')}Base do manual · outubro de 2026`;
     sec.after(base);
