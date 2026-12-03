@@ -12,6 +12,7 @@ O **Sismógrafo** é a aplicação de análise de conjuntura política federal p
 | Mapa 2026 | Mapa interativo por UF (2º turno, 1º turno, governadores), ranking e capitais | 3.2, 3.3 |
 | Perfil do voto | Vantagem de Lula por sexo, renda, escolaridade, religião, raça e região | 3.4, 9.8 |
 | Discursos e eventos (ao vivo) | Falas do presidente, do vice e dos ministros (página de discursos do Planalto, CanalGov, Agência Gov, Agência Brasil e imprensa), com o modelo de análise: tendências por tema, termos em alta, janelas de oportunidade, questões sensíveis e possibilidades de parceria | 9.2, Parte 10 |
+| Ministérios (atualização diária) | Todas as pastas com titular e segundo em comando (secretário-executivo), partido, formação, UF de origem, instituição de origem e mandato; ministros anunciados para o mandato que começa em 2027. Fontes: e-Agendas (CGU), página de ministros do Planalto, Wikipédia, Câmara e Senado, e a curadoria em `web/data/ministerios-curadoria.json` | — |
 | Atos normativos (ao vivo) | Decretos, medidas provisórias, portarias e instruções normativas da Presidência e dos ministérios, por órgão e tema | — |
 | Composição de forças | Plenários da Câmara e do Senado cadeira a cadeira (bancadas de 2027 ou em exercício hoje), círculos de coalizão, marcos de votação e arquitetura da coalizão | 3.2, 9.3 |
 | Composição e mudanças (ao vivo) | Parlamentares em exercício, trocas de partido, saldo por partido, revezamento entre titulares e suplentes | — |

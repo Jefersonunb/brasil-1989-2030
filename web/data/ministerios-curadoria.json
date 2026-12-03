@@ -1,0 +1,234 @@
+{
+ "_nota": "Curadoria do Sismógrafo. 'perfis' corrige ou completa o que vem das fontes automáticas (e-Agendas, Planalto, Wikipédia, Câmara e Senado), pela chave do nome sem acentos em minúsculas. 'proximoMandato' guarda os ministros já anunciados para o governo que começa em 1º de janeiro de 2027. Campos nulos ficam com a coleta automática.",
+ "perfis": {
+  "miriam belchior": {
+   "partido": "PT",
+   "formacao": "Engenharia de alimentos (Unicamp)",
+   "uf": "SP",
+   "origem": "Casa Civil (secretária-executiva, 2023–2026); ex-presidente da Caixa e ex-ministra do Planejamento"
+  },
+  "guilherme castro boulos": {
+   "partido": "PSOL",
+   "formacao": "Filosofia (USP)",
+   "uf": "SP",
+   "origem": "Movimento dos Trabalhadores Sem Teto (MTST)",
+   "mandato": "Deputado federal por SP (eleito em 2022)"
+  },
+  "jose nobre guimaraes": {
+   "partido": "PT",
+   "formacao": "Direito",
+   "uf": "CE",
+   "origem": "Câmara dos Deputados (ex-líder do governo)",
+   "mandato": "Deputado federal pelo CE"
+  },
+  "sidonio cardoso palmeira": {
+   "partido": "Sem partido",
+   "formacao": "Universidade Federal da Bahia",
+   "uf": "BA",
+   "origem": "Publicidade (marqueteiro das campanhas de Lula)"
+  },
+  "marcos antonio amaro dos santos": {
+   "partido": "Sem partido (militar)",
+   "formacao": "Academia Militar das Agulhas Negras",
+   "uf": "SP",
+   "origem": "Exército Brasileiro (general)"
+  },
+  "jorge rodrigo araujo messias": {
+   "partido": "Sem partido",
+   "formacao": "Direito (UFPE)",
+   "uf": "PE",
+   "origem": "Procuradoria-Geral da Fazenda Nacional (procurador de carreira)"
+  },
+  "vinicius marques de carvalho": {
+   "formacao": "Direito (USP); doutor pela USP e pela Universidade Paris 1",
+   "uf": "SP",
+   "origem": "USP (professor de Direito); ex-presidente do Cade"
+  },
+  "andre carlos alves de paula filho": {
+   "partido": "PSD",
+   "uf": "PE",
+   "origem": "Câmara dos Deputados; ministro da Pesca e Aquicultura (2023–2026)",
+   "mandato": "Deputado federal por PE"
+  },
+  "luciana barbosa de oliveira santos": {
+   "partido": "PCdoB",
+   "formacao": "Engenharia elétrica",
+   "uf": "PE",
+   "origem": "Presidência nacional do PCdoB; ex-vice-governadora de PE e ex-prefeita de Olinda"
+  },
+  "frederico de siqueira filho": {
+   "partido": "Sem partido",
+   "formacao": "Engenharia civil (UFPE); administração (PUC-Rio)",
+   "uf": "PE",
+   "origem": "Setor de telecomunicações (ex-presidente da Telebras)"
+  },
+  "margareth menezes da purificacao": {
+   "partido": "Sem partido",
+   "formacao": "Sem curso superior",
+   "uf": "BA",
+   "origem": "Música (cantora e compositora)"
+  },
+  "jose mucio monteiro filho": {
+   "partido": "Sem partido",
+   "formacao": "Engenharia civil",
+   "uf": "PE",
+   "origem": "Tribunal de Contas da União (ex-ministro e ex-presidente)"
+  },
+  "fernanda machiaveli morao de oliveira": {
+   "origem": "Ministério do Desenvolvimento Agrário (secretária-executiva, 2023–2026)"
+  },
+  "jose wellington barroso de araujo dias": {
+   "partido": "PT",
+   "uf": "PI",
+   "origem": "Senado Federal; ex-governador do Piauí",
+   "mandato": "Senador pelo PI (mandato 2023–2031), licenciado"
+  },
+  "marcio fernando elias rosa": {
+   "partido": "Sem partido",
+   "formacao": "Direito",
+   "uf": "SP",
+   "origem": "MDIC (secretário-executivo, 2023–2026); ex-procurador-geral de Justiça de SP"
+  },
+  "leonardo osvaldo barchini rosa": {
+   "partido": "Sem partido",
+   "uf": "Nascido em Assunção (Paraguai)",
+   "origem": "Ministério da Educação (secretário-executivo, 2023–2026)"
+  },
+  "dario carnevalli durigan": {
+   "partido": "Sem partido",
+   "uf": "SP",
+   "origem": "Ministério da Fazenda (secretário-executivo, 2023–2026)"
+  },
+  "esther dweck": {
+   "partido": "PT",
+   "formacao": "Economia (UFRJ)",
+   "uf": "RJ",
+   "origem": "UFRJ (professora do Instituto de Economia)"
+  },
+  "antonio waldez goes da silva": {
+   "partido": "PDT",
+   "uf": "PA",
+   "origem": "Ex-governador do Amapá (quatro mandatos)"
+  },
+  "wellington cesar lima e silva": {
+   "partido": "Sem partido",
+   "formacao": "Direito (UFBA)",
+   "uf": "BA",
+   "origem": "Ministério Público da Bahia"
+  },
+  "joao paulo ribeiro capobianco": {
+   "partido": "Sem partido",
+   "formacao": "Biologia; doutor em Ciência Ambiental (USP)",
+   "uf": "SP",
+   "origem": "Ministério do Meio Ambiente (secretário-executivo, 2023–2026); movimento socioambiental"
+  },
+  "alexandre silveira de oliveira": {
+   "partido": "PSD",
+   "uf": "MG",
+   "origem": "Senado Federal",
+   "mandato": "Senador por MG (licenciado)"
+  },
+  "marcia helena carvalho lopes": {
+   "partido": "PT",
+   "formacao": "Serviço Social",
+   "origem": "Ex-ministra do Desenvolvimento Social e Combate à Fome (2010)"
+  },
+  "luiz henrique eloy amado": {
+   "partido": "Sem partido",
+   "formacao": "Direito; doutor em Antropologia Social (Museu Nacional/UFRJ)",
+   "uf": "MS",
+   "origem": "Articulação dos Povos Indígenas do Brasil (Apib); Ministério dos Povos Indígenas (secretário-executivo, 2023–2026)"
+  },
+  "wolney queiroz maciel": {
+   "partido": "PDT",
+   "uf": "PE",
+   "origem": "Ex-deputado federal por PE"
+  },
+  "mauro luiz iecker vieira": {
+   "partido": "Sem partido",
+   "formacao": "Direito; Instituto Rio Branco",
+   "uf": "RJ",
+   "origem": "Itamaraty (diplomata de carreira)"
+  },
+  "alexandre rocha santos padilha": {
+   "partido": "PT",
+   "formacao": "Medicina (Unicamp)",
+   "uf": "SP",
+   "origem": "Câmara dos Deputados; ex-ministro da Saúde (2011–2014)",
+   "mandato": "Deputado federal por SP (licenciado)"
+  },
+  "luiz marinho": {
+   "partido": "PT",
+   "formacao": "Sem curso superior",
+   "uf": "SP",
+   "origem": "Sindicato dos Metalúrgicos do ABC e CUT; ex-prefeito de São Bernardo do Campo"
+  },
+  "george andre palermo santoro": {
+   "partido": "Sem partido",
+   "origem": "Ministério dos Transportes (secretário-executivo, 2023–2026); ex-secretário da Fazenda de Alagoas"
+  },
+  "osmar ribeiro de almeida junior": {
+   "partido": "PCdoB",
+   "uf": "PI",
+   "origem": "Ex-deputado federal pelo PI"
+  },
+  "rogerio ceron de oliveira": {
+   "partido": "Sem partido",
+   "formacao": "Economia",
+   "origem": "Tesouro Nacional (ex-secretário); ex-secretário da Fazenda da cidade de São Paulo"
+  },
+  "rachel barros de oliveira": {
+   "formacao": "Sociologia (UERJ)",
+   "uf": "RJ"
+  },
+  "gustavo costa feliciano": {
+   "formacao": "Direito",
+   "uf": "PB"
+  },
+  "bruno moretti": {
+   "partido": "PT",
+   "formacao": "Economia (UFF)"
+  },
+  "janine mello dos santos": {
+   "partido": "Sem partido",
+   "formacao": "Sociologia (UnB)",
+   "uf": "GO",
+   "origem": "Servidora pública federal"
+  }
+ },
+ "proximoMandato": [
+  {
+   "pasta": "fazenda",
+   "nome": "Luiz Carlos Trabuco Cappi",
+   "partido": "Sem partido",
+   "uf": "SP",
+   "origem": "Bradesco (presidente do Conselho de Administração)",
+   "anunciadoEm": "2026-11-26",
+   "fonte": "CNN Brasil",
+   "url": "https://www.cnnbrasil.com.br/politica/lula-blinda-ministerios-chave-enquanto-define-tamanho-do-centrao-no-governo/",
+   "situacao": "confirmado"
+  },
+  {
+   "pasta": "seguranca-publica",
+   "nome": "Geraldo Alckmin",
+   "partido": "PSB",
+   "formacao": "Medicina (Universidade de Taubaté)",
+   "uf": "SP",
+   "origem": "Vice-presidente da República; ex-governador de São Paulo",
+   "mandato": "Vice-presidente da República (2027–2030)",
+   "anunciadoEm": "2026-11-30",
+   "fonte": "SP Diário",
+   "url": "https://spdiario.com.br/noticias/politica/alckmin-na-seguranca-publica.html",
+   "situacao": "confirmado"
+  }
+ ],
+ "pastasNovas": [
+  {
+   "slug": "seguranca-publica",
+   "nome": "Ministério da Segurança Pública",
+   "curto": "Segurança Pública",
+   "grupo": "Estado e soberania",
+   "nota": "Pasta prevista para 2027, separada do Ministério da Justiça."
+  }
+ ]
+}

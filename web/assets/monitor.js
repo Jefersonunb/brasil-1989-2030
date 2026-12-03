@@ -122,12 +122,22 @@
       <div class="seg" id="pre">${Object.entries(PRESETS).map(([k, p]) => `<button data-v="${k}">${p.n}</button>`).join('')}<button data-v="none">Limpar</button></div></div>
       <div class="plen-grid"><div class="card plen-card"><div id="plen"></div><div id="leg" class="legend"></div></div>
       <div class="card"><div id="tot"></div><h3>Marcos de votação</h3><div id="thr"></div><h3>Partidos e federações</h3><div id="plist" class="ptylist"></div></div></div>
+      <h2>Lista nominal</h2><div class="filters"><input type="search" id="fNom" placeholder="Buscar por nome, partido ou UF" aria-label="Buscar parlamentar"><select id="fUF" aria-label="UF"><option value="">Todas as UFs</option></select></div><div class="card" id="nominal"></div>
       <h2>Arquitetura da coalizão proposta</h2><div class="card" id="arq"></div><p class="src" id="srcC"></p>`;
     const C = D.tabelas.coalizao;
     $('#arq').innerHTML = `<div class="scroll"><table class="stack tbl"><thead><tr>${C.header.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${C.rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(C.header[i])}">${esc(c).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    let comp = null, on = null;
+    let comp = null, on = null, eleitos = null;
     async function partidos() {
-      if (fonte === '2027') { const src = casa === 'camara' ? D.camara2027 : D.senado2027; return { P: src.partidos.map(p => ({ p: p.p, c: p.c, bloco: p.bloco || blocoDe(p.p) })), membros: null, fonteTxt: casa === 'camara' ? 'Bancadas eleitas em 2026 para a legislatura de 2027 (Agência Câmara e CNN Brasil, 5/10/2026; Seções 3.2 e 9.3)' : 'Senado a partir de 2027 (Agência Senado, 25/10/2026; Seção 3.2)' }; }
+      if (fonte === '2027') {
+        const src = casa === 'camara' ? D.camara2027 : D.senado2027;
+        eleitos = eleitos || await fetch('data/congresso2027.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        const lista = eleitos?.[casa];
+        if (!lista) return { P: src.partidos.map(p => ({ p: p.p, c: p.c, bloco: p.bloco || blocoDe(p.p) })), membros: null, fonteTxt: casa === 'camara' ? 'Bancadas eleitas em 2026 para a legislatura de 2027 (Agência Câmara e CNN Brasil, 5/10/2026; Seções 3.2 e 9.3)' : 'Senado a partir de 2027 (Agência Senado, 25/10/2026; Seção 3.2)' };
+        const blocoManual = Object.fromEntries(src.partidos.map(p => [chave(p.p), p.bloco]));
+        const membros = lista.map(m => ({ nome: m.nome, uf: m.uf, partido: casa === 'camara' ? m.grupo : m.partido, sigla: m.partido, condicao: casa === 'camara' ? m.situacao : (m.eleito === 2026 ? 'Eleito em 2026 (mandato 2027–2035)' : 'Eleito em 2022 (mandato até 2031)') }));
+        const cont = {}; membros.forEach(m => { cont[m.partido] = (cont[m.partido] || 0) + 1; });
+        return { P: Object.entries(cont).map(([p, n]) => ({ p, c: n, bloco: blocoManual[chave(p)] || blocoDe(p) })), membros, fonteTxt: casa === 'camara' ? 'Deputados eleitos em 2026 para a legislatura de 2027 (TSE, dados abertos; Amapá pelo resultado divulgado). Bancadas por partido ou federação, como na Seção 3.2.' : 'Senado a partir de 2027: 54 eleitos em 2026 (TSE) e 27 eleitos em 2022 (Senado, partido atual).' };
+      }
       comp = comp || await mon('composicao');
       const c = comp?.[casa]; if (!c) return null;
       const cont = {}; c.membros.forEach(m => { cont[m.partido] = (cont[m.partido] || 0) + 1; });
@@ -140,7 +150,7 @@
       if (!on) on = new Set(P.filter(PRESETS.anel.f).map(p => p.p));
       const soma = P.filter(p => on.has(p.p)).reduce((s, p) => s + p.c, 0);
       let cad = [];
-      if (d.membros) { const porP = {}; d.membros.forEach(m => (porP[m.partido] ||= []).push(m)); P.forEach(p => (porP[p.p] || []).sort((a, b) => a.nome.localeCompare(b.nome)).forEach(m => cad.push({ cor: corPartido(p.p), on: on.has(p.p), tip: `<b>${esc(m.nome)}</b><br>${esc(m.partido)}-${esc(m.uf)}${m.condicao && m.condicao !== 'Titular' ? ' · ' + esc(m.condicao) : ''}` }))); }
+      if (d.membros) { const porP = {}; d.membros.forEach(m => (porP[m.partido] ||= []).push(m)); P.forEach(p => (porP[p.p] || []).sort((a, b) => a.nome.localeCompare(b.nome)).forEach(m => cad.push({ cor: corPartido(p.p), on: on.has(p.p), tip: `<b>${esc(m.nome)}</b><br>${esc(m.sigla || m.partido)}-${esc(m.uf)}${m.condicao && m.condicao !== 'Titular' ? '<br>' + esc(m.condicao) : ''}` }))); }
       else P.forEach(p => { for (let k = 0; k < p.c; k++) cad.push({ cor: corPartido(p.p), on: on.has(p.p), tip: `<b>${esc(p.p)}</b>: ${p.c} cadeiras` }); });
       $('#plen').innerHTML = plenario(cad, { largura: 640, centro: nf(soma), sub: `cadeiras na coalizão, de ${total}` });
       $('#leg').innerHTML = P.map(p => `<span class="${on.has(p.p) ? '' : 'off'}"><i style="background:${corPartido(p.p)}"></i>${esc(p.p)} <b>${p.c}</b></span>`).join('');
@@ -150,6 +160,16 @@
       $('#plist').querySelectorAll('input').forEach(i => i.addEventListener('change', () => { i.checked ? on.add(i.dataset.p) : on.delete(i.dataset.p); desenhar(); }));
       $('#srcC').textContent = 'Fonte: ' + d.fonteTxt;
       dicas($('#plen'));
+      // lista nominal, agrupada por partido na ordem do plenário
+      const ufs = [...new Set((d.membros || []).map(m => m.uf))].sort();
+      const selUF = $('#fUF'), atualUF = selUF.value; selUF.innerHTML = '<option value="">Todas as UFs</option>' + ufs.map(u => `<option ${u === atualUF ? 'selected' : ''}>${u}</option>`).join('');
+      const nominal = () => {
+        if (!d.membros) { $('#nominal').innerHTML = '<p class="muted">Lista nominal indisponível.</p>'; return; }
+        const q = norm($('#fNom').value), uf = $('#fUF').value;
+        const grupos = P.map(p => ({ p, ms: d.membros.filter(m => m.partido === p.p && (!uf || m.uf === uf) && (!q || norm(`${m.nome} ${m.partido} ${m.sigla || ''} ${m.uf}`).includes(q))).sort((a, b) => a.nome.localeCompare(b.nome)) })).filter(g => g.ms.length);
+        $('#nominal').innerHTML = grupos.length ? grupos.map(g => `<div class="nom-g"><h4><i style="background:${corPartido(g.p.p)}"></i>${esc(g.p.p)} <small>${g.ms.length}</small></h4><ul>${g.ms.map(m => `<li title="${esc(m.condicao || '')}"><b>${esc(m.nome)}</b> <span>${esc(m.sigla && m.sigla !== m.partido ? m.sigla + '-' : '')}${esc(m.uf)}</span></li>`).join('')}</ul></div>`).join('') : '<p class="muted">Ninguém com esses filtros.</p>';
+      };
+      $('#fNom').oninput = nominal; $('#fUF').onchange = nominal; nominal();
       desenhar.P = P;
     }
     app.querySelectorAll('#fonte button').forEach(b => b.addEventListener('click', () => { fonte = b.dataset.v; on = null; app.querySelectorAll('#fonte button').forEach(x => x.classList.toggle('on', x === b)); history.replaceState(null, '', `#congresso/${casa}${fonte === 'atual' ? '-atual' : ''}`); desenhar(); }));
@@ -376,6 +396,55 @@
       ${X ? `<a class="rc" href="#atos"><span class="rc-i c-anil">${icon('scroll')}</span><span><b>${hoje.length} atos normativos desde ontem</b><small>${hoje[0] ? esc(corta(hoje[0].titulo, 60)) : 'Decretos, MPs, portarias e INs'}</small></span></a>` : ''}</div>`;
   }
 
+
+  /* ================= Executivo · ministérios ================= */
+  const GRUPOS_MIN = ['Presidência', 'Status de ministério', 'Economia e produção', 'Infraestrutura', 'Social', 'Estado e soberania'];
+  async function viewMinisterios() {
+    const app = $('#app');
+    app.innerHTML = `<span class="tag">Poder Executivo · atualização diária</span><h1>Ministérios</h1>
+      <p class="lead">Todos os ministérios e órgãos com status de ministério, com o titular e o segundo em comando (secretário-executivo), partido, formação, estado de origem, instituição de origem e mandato. Quando Lula anuncia o ministro de uma pasta para o mandato que começa em 1º de janeiro de 2027, o nome aparece aqui como próximo ministro.</p>
+      <div id="lb"></div><div id="mx"><p class="muted">Carregando…</p></div>`;
+    const render = async () => {
+      const M = await mon('ministerios'); barraStatus($('#lb'), ['ministerios'], M);
+      if (!M) { $('#mx').innerHTML = semDados(); return; }
+      const P = M.pastas, prox = P.filter(p => p.proximo);
+      const part = {}; P.filter(p => p.titular).forEach(p => { const k = p.titular.partido || 'Não informado'; part[k] = (part[k] || 0) + 1; });
+      const partL = Object.entries(part).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...partL.map(x => x[1]));
+      const ppl = (x, rot) => { if (!x) return `<div class="mn-p vazio"><span class="mn-r">${rot}</span><span class="muted">Não informado nas fontes oficiais.</span></div>`;
+          const campos = [['Partido', x.partido], ['Formação', x.formacao], ['Origem (UF)', x.uf], ['Instituição de origem', x.origem], ['Mandato eletivo', x.mandato]];
+          const tem = campos.filter(([, v]) => v);
+          return `<div class="mn-p"><span class="mn-r">${rot}</span><b>${esc(x.nome)}</b><span class="mn-c">${esc(x.cargo || '')}${x.desde ? ` · desde ${dt(x.desde, false)}` : ''}</span>
+          ${tem.length ? `<dl>${(rot === 'Titular' ? campos : tem).map(([k, v]) => `<dt>${k}</dt><dd class="${v ? '' : 'nd'}">${v ? esc(v) : 'não informado'}</dd>`).join('')}</dl>` : '<p class="muted sm" style="margin:0">Perfil ainda não levantado pelas fontes automáticas.</p>'}
+          ${x.wikipedia ? `<a class="mn-w" href="${esc(x.wikipedia)}" target="_blank" rel="noopener">Wikipédia</a>` : ''}</div>`; };
+      const proxHTML = p => p.proximo ? `<div class="mn-prox ${p.proximo.origemDado === 'deteccao' ? 'det' : ''}">${icon('arrow')}<div><span class="mn-r">Próximo mandato (a partir de 1º/1/2027)</span><b>${esc(p.proximo.nome)}</b>${p.proximo.partido ? ` <span class="pill">${esc(p.proximo.partido)}</span>` : ''} será o próximo titular da pasta.<small>${p.proximo.origemDado === 'deteccao' ? 'Detectado no noticiário, a confirmar' : 'Anúncio confirmado'} em ${dt(p.proximo.anunciadoEm, false)} · ${linkExt(p.proximo.url, esc(p.proximo.fonte || 'fonte'))}</small></div></div>` : '';
+      $('#mx').innerHTML = `<div class="stats">
+          <div class="st">${icon('landmark', 'si')}<b>${P.filter(p => !p.nova).length}</b><span>pastas hoje</span><small>${P.filter(p => p.nova).length ? `+ ${P.filter(p => p.nova).length} prevista para 2027` : 'ministérios e órgãos com status de ministério'}</small></div>
+          <div class="st">${icon('users', 'si')}<b>${P.filter(p => p.titular?.partido && !/^sem partido|não informado/i.test(p.titular.partido)).length}</b><span>titulares filiados a partido</span><small>${P.filter(p => /^sem partido/i.test(p.titular?.partido || '')).length} sem partido</small></div>
+          <div class="st">${icon('arrow', 'si')}<b>${prox.length}</b><span>anunciados para 2027</span><small>${prox.filter(p => p.proximo.origemDado === 'curadoria').length} confirmados</small></div>
+          <div class="st">${icon('clock', 'si')}<b>${M.eagendasEm ? dt(M.eagendasEm, false).slice(0, 5) : '—'}</b><span>última varredura do e-Agendas</span><small>página do Planalto atualizada em ${esc(M.planaltoAtualizado || '—')}</small></div></div>
+        ${prox.length ? `<h2>Próximo mandato · ministros anunciados</h2><div class="mn-anun">${prox.map(p => `<div class="card"><span class="mn-r">${esc(p.curto)}</span><b>${esc(p.proximo.nome)}</b><span class="muted sm">${[p.proximo.partido, p.proximo.origem].filter(Boolean).map(esc).join(' · ')}</span><span class="badge ${p.proximo.origemDado === 'deteccao' ? 'live' : 'ok'}">${p.proximo.origemDado === 'deteccao' ? 'detectado, a confirmar' : 'confirmado'} · ${dt(p.proximo.anunciadoEm, false)}</span></div>`).join('')}</div>` : ''}
+        <div class="grid g2"><div class="card"><h3 style="margin-top:0">Titulares por partido</h3><div class="hbars one">${partL.map(([k, n]) => `<div class="hb"><span>${esc(k)}</span><div class="hb-t"><i class="pos" style="left:0;width:${n / mx * 100}%"></i></div><b>${n}</b></div>`).join('')}</div></div>
+          <div class="card"><h3 style="margin-top:0">Como esta página se atualiza</h3><ul class="anl-l"><li>Titulares e secretários-executivos: e-Agendas da CGU (preenchido pelas próprias pastas), uma vez por dia, conferido com a página oficial de ministros do Planalto.</li><li>Perfis: Wikipédia (só quando o nome casa por inteiro), dados da Câmara e do Senado para mandatos, e curadoria do Sismógrafo.</li><li>Próximo mandato: anúncios confirmados pela curadoria e anúncios detectados no noticiário a cada coleta.</li></ul></div></div>
+        <h2>Pastas</h2>
+        <div class="filters"><div class="seg" id="fG"><button data-v="" class="on">Todas</button>${GRUPOS_MIN.map(g => `<button data-v="${g}">${g}</button>`).join('')}</div><input type="search" id="fQ" placeholder="Buscar pasta, nome, partido ou UF" aria-label="Buscar"></div>
+        <div id="mlist" class="mn-grid"></div>
+        <p class="src">Fontes: ${linkExt('https://www.gov.br/planalto/pt-br/conheca-a-presidencia/ministros-e-ministras', 'Planalto, Ministros e Ministras')}; ${linkExt('https://eagendas.cgu.gov.br/', 'CGU, e-Agendas')}; Wikipédia; Câmara e Senado (dados abertos); curadoria do Sismógrafo (arquivo <code>data/ministerios-curadoria.json</code>).</p>`;
+      let g = '';
+      const lista = () => {
+        const q = norm($('#fQ').value);
+        const xs = P.filter(p => (!g || p.grupo === g) && (!q || norm(JSON.stringify([p.nome, p.curto, p.titular, p.segundo, p.proximo?.nome])).includes(q)));
+        $('#mlist').innerHTML = xs.map(p => `<article class="card mn ${p.nova ? 'nova' : ''}"><header><a href="${esc(p.site || '#')}" target="_blank" rel="noopener"><b>${esc(p.curto)}</b></a><span class="pill">${esc(p.grupo)}</span></header>
+          ${p.nova ? `<p class="muted sm">${esc(p.nota || '')}</p>` : ''}
+          ${proxHTML(p)}
+          ${p.nova ? '' : ppl(p.titular, 'Titular') + ppl(p.segundo, 'Segundo em comando')}
+          ${p.divergencia ? `<p class="mn-div">${icon('alert')}${esc(p.divergencia)}</p>` : ''}</article>`).join('') || '<p class="muted">Nada com esses filtros.</p>';
+      };
+      app.querySelectorAll('#fG button').forEach(b => b.addEventListener('click', () => { g = b.dataset.v; app.querySelectorAll('#fG button').forEach(x => x.classList.toggle('on', x === b)); lista(); }));
+      $('#fQ').addEventListener('input', lista); lista();
+    };
+    await render(); vigiar('ministerios', render, 10 * 60e3);
+  }
+
   /* ================= página inicial: sismograma e leituras ================= */
   function sismograma(dias) {
     const W = 520, H = 170, mid = 92, n = dias.length, passo = W / n, mx = Math.max(1, ...dias.map(d => d.docs)), ms = Math.max(1, ...dias.map(d => d.sensiveis));
@@ -414,5 +483,5 @@
       + card('#atos', 'scroll', atos7 ? nf(atos7.length) : '—', 'Atos normativos', atos7 ? `últimos 7 dias · ${nf(atos7.filter(a => a.tipo === 'Medida Provisória').length)} MPs` : 'últimos 7 dias');
   }
 
-  window.SISMO = { heroVivo, views: { congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
+  window.SISMO = { heroVivo, views: { ministerios: viewMinisterios, congresso: viewCongresso, composicao: viewComposicao, legislativo: viewLegislativo, falas: viewFalas, atos: viewAtos }, aoVivo, saiu() {}, plenario };
 })();

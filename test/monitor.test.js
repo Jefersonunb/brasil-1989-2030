@@ -103,3 +103,14 @@ test('integração com o GitHub exposta na API', async () => {
   assert.equal(r.ativa, true); assert.equal(r.versao.emDia, true);
   srv.close();
 });
+
+test('ministérios: anúncios para 2027 e dados do Congresso eleito', async () => {
+  const { detectarAnuncios } = await import('../server/monitor/ministerios.js');
+  const a = detectarAnuncios([{ titulo: 'Geraldo Alckmin vai comandar o Ministério da Segurança Pública em 2027', data: '2026-12-01' }, { titulo: 'Lula anuncia Luiz Trabuco para a Fazenda', data: '2026-11-28' }, { titulo: 'Lula anuncia Plano Safra para a Agricultura', data: '2026-12-01' }, { titulo: 'Ministra da Cultura visita aquicultura', data: '2026-12-01' }]);
+  assert.deepEqual(a.map(x => [x.nome, x.pasta]), [['Geraldo Alckmin', 'seguranca-publica'], ['Luiz Trabuco', 'fazenda']]);
+  const { readFile } = await import('node:fs/promises');
+  const c = JSON.parse(await readFile(new URL('../web/data/congresso2027.json', import.meta.url), 'utf8'));
+  assert.equal(c.camara.length, 513); assert.equal(c.senado.length, 81);
+  const cur = JSON.parse(await readFile(new URL('../web/data/ministerios-curadoria.json', import.meta.url), 'utf8'));
+  assert.ok(cur.proximoMandato.some(p => p.pasta === 'fazenda'));
+});
