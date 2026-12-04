@@ -108,8 +108,10 @@ async function textoDiscurso(url) {
 
 export async function coletarFalas(anteriores = [], ministros = {}, noticiasAnt = []) {
   const status = [], novos = [];
-  const acervo = new Map(noticiasAnt.map(x => [x.id, x]));
-  const conhecidos = new Map(anteriores.map(x => [x.id, x]));
+  // itens gravados com acentos corrompidos (decodificação antiga) são descartados para serem relidos da fonte
+  const ok = x => !/\uFFFD/.test(`${x.titulo || ''}${x.resumo || ''}`);
+  const acervo = new Map(noticiasAnt.filter(ok).map(x => [x.id, x]));
+  const conhecidos = new Map(anteriores.filter(ok).map(x => [x.id, x]));
   await pool(FONTES_FALAS, 6, async f => {
     const t0 = Date.now();
     try {

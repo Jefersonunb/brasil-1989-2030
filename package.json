@@ -1,7 +1,7 @@
 {
   "name": "brasil-1989-2030",
   "version": "1.0.0",
-  "description": "SIEC · Sistema de Inteligência Estratégica da Conjuntura (aplicação do manual Diagnóstico e estratégia para o campo democrático, 1989–2030)",
+  "description": "SIEC · Sistema de Inteligência Estratégica da Conjuntura: análise da conjuntura política do Brasil, dos estados e dos municípios",
   "private": true,
   "type": "module",
   "main": "server/index.js",

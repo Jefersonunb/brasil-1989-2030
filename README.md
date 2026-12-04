@@ -2,7 +2,7 @@
 
 **Aplicação:** https://jefersonunb.github.io/brasil-1989-2030/ · o manual completo, em PDF e em Word, está na seção [Documentos](https://jefersonunb.github.io/brasil-1989-2030/#documentos)
 
-O **SIEC** é a aplicação de análise de conjuntura política federal para 2027–2030. Acompanha o manual *Manual teórico-analítico e guia para a ação: Diagnóstico e estratégia para o campo democrático, 1989–2030* (edição ampliada após o 2º turno, outubro de 2026), de Jeferson Martins de Castro, Fernanda Machiner e Maria Eduarda Silva. Todos os números e textos provêm do manual.
+O **SIEC** (Sistema de Inteligência Estratégica da Conjuntura) é uma aplicação de análise da conjuntura política em três escalas: o Brasil, os 27 estados e os 5.571 municípios. Monitora o governo federal, o Congresso Nacional e o noticiário de forma contínua, traz painéis de cada estado e município (governo, eleições, bancadas, prefeituras e Câmaras Municipais, com dados do TSE e do IBGE) e transforma esses sinais em tendências, alertas, cenários e estratégia. A biblioteca inclui o diagnóstico nacional de 2026 como documento de referência.
 
 ## O que há na aplicação
 

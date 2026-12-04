@@ -278,7 +278,7 @@
   const TEND = { alta: ['up', 'Em alta', 'ok'], queda: ['down', 'Em queda', 'no'], 'estável': ['arrow', 'Estável', 'mute'], 'em evidência': ['up', 'Em evidência', 'live'], 'sem histórico': ['clock', 'Sem histórico', 'mute'] };
   async function viewFalas() {
     const app = $('#app');
-    app.innerHTML = `<span class="tag">Poder Executivo · ao vivo</span><h1>Discursos e eventos</h1>
+    app.innerHTML = `<span class="tag">Governo federal · ao vivo</span><h1>Discursos e eventos</h1>
       <p class="lead">Entrevistas, discursos e declarações do presidente, do vice e dos ministros, reunidos da página de discursos da Presidência, dos canais oficiais e da imprensa. Um modelo de regras explícitas lê esse material e aponta tendências, janelas de oportunidade, questões sensíveis e possibilidades de parceria.</p>
       <div id="lb"></div><div id="fx"><p class="muted">Carregando…</p></div>`;
     const render = async () => {
@@ -347,7 +347,7 @@
   const TIPOS_ATO = ['Decreto', 'Medida Provisória', 'Portaria', 'Instrução Normativa'];
   async function viewAtos() {
     const app = $('#app');
-    app.innerHTML = `<span class="tag">Poder Executivo · ao vivo</span><h1>Atos normativos</h1>
+    app.innerHTML = `<span class="tag">Governo federal · ao vivo</span><h1>Atos normativos</h1>
       <p class="lead">Decretos, medidas provisórias, portarias e instruções normativas da Presidência da República e de todos os ministérios, publicados no Diário Oficial da União, com o tema de política pública de cada ato.</p>
       <div id="lb"></div><div id="ax"><p class="muted">Carregando…</p></div>`;
     let tipo = '';

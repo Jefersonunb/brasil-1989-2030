@@ -73,14 +73,15 @@
 
   /* ---------- módulos (usados na página inicial e no histórico) ---------- */
   const MODS = [
-    ['Poder Executivo · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['ministerios', 'landmark', 'Ministérios', 'Titulares, secretários-executivos e os ministros anunciados para 2027'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
-    ['Congresso', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['votacoes', 'vote', 'Votações nominais', 'Como cada deputado e senador votou, com governismo, fidelidade e presença'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
+    ['Territórios', 'roxo', [['estados', 'map', 'Estados', 'Governo estadual, eleição, bancada no Congresso e como ela vota, prefeituras'], ['municipios', 'pin', 'Municípios', 'Prefeitura e Câmara Municipal eleitas, população e contexto do estado']]],
+    ['Governo federal · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['ministerios', 'landmark', 'Ministérios', 'Titulares, secretários-executivos e os ministros anunciados para 2027'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
+    ['Congresso Nacional', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['votacoes', 'vote', 'Votações nominais', 'Como cada deputado e senador votou, com governismo, fidelidade e presença'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
     ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
     ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
-    ['Resultado de 2026', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
+    ['Eleições', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
   ];
   const MODINFO = {}; MODS.forEach(([g, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c, g }; }));
-  Object.assign(MODINFO, { documentos: { i: 'file', t: 'Documentos', s: 'O manual completo em PDF e Word', c: 'anil', g: 'Resultado de 2026' }, busca: { i: 'search', t: 'Buscar no manual', s: 'Procure em todas as seções do manual', c: 'anil', g: 'Consulta' } });
+  Object.assign(MODINFO, { documentos: { i: 'file', t: 'Biblioteca', s: 'Documentos de referência em PDF e Word', c: 'anil', g: 'Eleições' }, busca: { i: 'search', t: 'Buscar', s: 'Estados, municípios e textos de referência', c: 'anil', g: 'Consulta' } });
   const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   function remember(v) {
@@ -96,11 +97,11 @@
     app.innerHTML = `
       <section class="welcome" aria-label="Apresentação">
         <div class="w-in">
-          <span class="w-k">Conjuntura política federal · mandato 2027–2030</span>
+          <span class="w-k">Brasil · estados · municípios</span>
           <h1 class="w-t">SIEC<span>Sistema de Inteligência Estratégica da Conjuntura</span></h1>
-          <p class="w-sub">Acompanha, de forma contínua, as falas do presidente e dos ministros, os atos do Executivo, o Congresso e o noticiário, e transforma esses sinais em tendências, alertas, cenários e estratégia. A base é o manual <i>Diagnóstico e estratégia para o campo democrático, 1989–2030</i>.</p>
-          <div class="w-cta"><a class="hbtn fill" href="#foresight">${icon('radar')}Análise do mês</a><a class="hbtn line" href="#falas">${icon('mic')}Discursos e eventos</a><a class="hbtn line" href="#legislativo">${icon('calendar')}Congresso hoje</a></div>
-          <p class="w-links"><a href="#res0" id="goRes">Resumo executivo do manual</a><span aria-hidden="true">·</span><a href="#busca">Buscar no manual</a><span aria-hidden="true">·</span><a href="#mapa">Resultado de 2026</a></p>
+          <p class="w-sub">Inteligência sobre a conjuntura política em três escalas: o país, os 27 estados e os 5.571 municípios. Acompanha governos, parlamentos, eleições e o noticiário de forma contínua e transforma esses sinais em tendências, alertas, cenários e estratégia.</p>
+          <div class="w-cta"><a class="hbtn fill" href="#foresight">${icon('radar')}Análise do mês</a><a class="hbtn line" href="#estados">${icon('map')}Estados</a><a class="hbtn line" href="#municipios">${icon('pin')}Municípios</a><a class="hbtn line" href="#legislativo">${icon('calendar')}Congresso hoje</a></div>
+          <p class="w-links"><a href="#res0" id="goRes">Diagnóstico nacional de 2026</a><span aria-hidden="true">·</span><a href="#busca">Buscar</a><span aria-hidden="true">·</span><a href="#mapa">Resultado de 2026</a></p>
         </div>
         <figure class="w-sismo" id="wSismo" aria-label="Sismograma da conjuntura">
           <figcaption><b>Sismograma da conjuntura</b><span>atividade política nos últimos 30 dias</span></figcaption>
@@ -117,7 +118,7 @@
       </div>
       <div id="aoVivo"></div>
       ${MODS.map(([g, c, it]) => `<h2 class="h-sec">${g}</h2><div class="tiles">${it.map(([h, i, t, s]) => `<a class="tile c-${c}" href="#${h}">${icon(i, 'ti')}<b>${t}</b><span>${s}</span></a>`).join('')}</div>`).join('')}
-      <h2 id="resH">Resumo executivo</h2>
+      <h2 id="resH">Diagnóstico nacional de 2026 (resumo)</h2>
       <div class="doc" id="res0">${resumo.html}</div>`;
     labelTables(app);
     if (window.SISMO) { window.SISMO.aoVivo(document.getElementById('aoVivo')); window.SISMO.heroVivo?.(document.getElementById('wSismo'), document.getElementById('leituras')); }
@@ -131,8 +132,8 @@
   views.busca = (arg) => {
     if (!IDX) IDX = M.parts.flatMap(p => p.sections.map(s => { const t = strip(s.html); return { p, s, t, n: norm(s.num + ' ' + s.title + ' ' + t) }; }));
     const q0 = arg ? decodeURIComponent(arg) : '';
-    app.innerHTML = `<span class="tag">Consultar</span><h1>Buscar no manual</h1>
-      <p class="lead">Procure palavras, nomes ou temas em todas as seções do manual. A busca funciona também sem conexão.</p>
+    app.innerHTML = `<span class="tag">Consultar</span><h1>Buscar</h1>
+      <p class="lead">Procure estados, municípios, nomes ou temas. Os territórios aparecem primeiro; em seguida, as seções dos textos de referência. A busca nos textos funciona também sem conexão.</p>
       <form class="search" role="search" id="sf"><label class="sr" for="sq">Termo</label>${icon('search')}<input type="search" id="sq" placeholder="Ex.: Centrão, segurança pública, Doutrina Monroe" value="${esc(q0)}" autocomplete="off"><button class="hbtn fill" type="submit">Buscar</button></form>
       <div class="chips">${['Centrão', 'segurança pública', 'governo paralelo', 'emendas', 'evangélicos', 'reforma tributária', 'PICAPS'].map(t => `<button type="button" class="chip" data-q="${t}">${t}</button>`).join('')}</div>
       <div id="sr" aria-live="polite"></div>`;
@@ -146,6 +147,7 @@
       out.innerHTML = `<p class="src">${hits.length ? `${hits.length} ${hits.length === 1 ? 'seção encontrada' : 'seções encontradas'} para <b>${esc(q)}</b>` : `Nada encontrado para <b>${esc(q)}</b>.`}</p>` +
         hits.slice(0, 40).map(({ x }) => `<details class="hit"><summary><span class="hn">${esc(x.s.num || '')}</span><span><b>${esc(x.s.title)}</b><small>${esc((/^[0-9]+$/.test(String(x.p.n)) ? 'Parte ' + x.p.n + ' · ' : (x.p.n ? 'Anexo ' + x.p.n + ' · ' : '')) + (x.p.title || ''))}</small><span class="hs">${snip(x.t)}</span></span></summary><div class="doc">${x.s.html}</div></details>`).join('');
       out.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) labelTables(d); }, { once: true }));
+      window.SIEC_TERR?.resultadosBusca(q, out);
     }
     document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); run(inp.value); });
     document.querySelectorAll('.chips .chip').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.q; run(b.dataset.q); }));
@@ -577,8 +579,8 @@
 
   views.documentos = () => {
     const DOC = D.documentos;
-    app.innerHTML = `<span class="tag">Consultar</span><h1>Documento de referência</h1>
-      <p class="lead">Versão integral do manual, com todas as partes, figuras, quadros e o anexo sobre o CTIS e a PICAPS, disponível em PDF, para leitura, e em Word, para edição.</p>
+    app.innerHTML = `<span class="tag">Biblioteca</span><h1>Biblioteca</h1>
+      <p class="lead">Documentos de referência do SIEC. O primeiro é o diagnóstico nacional de 2026, com todas as partes, figuras, quadros e o anexo sobre o CTIS e a PICAPS, disponível em PDF, para leitura, e em Word, para edição.</p>
       <div class="docs">${DOC.map(d => `<article class="dcard"><header><span>${esc(d.eyebrow)}</span><h3>${esc(d.titulo)}</h3></header>
         <div class="dbody"><p>${esc(d.descricao)}</p><p class="src">${esc(d.autores)} · ${esc(d.edicao)} · ${d.paginas} páginas</p>
         <div class="dbtn"><a class="btn fill" href="${d.pdf}" download>PDF · ${d.pdfMB}</a><a class="btn line" href="${d.docx}" download>Word · ${d.docxMB}</a></div></div></article>`).join('')}</div>`;

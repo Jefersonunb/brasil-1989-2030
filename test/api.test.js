@@ -25,7 +25,7 @@ test('sumário, seção e busca', async () => {
   assert.equal((await get('/api/busca?q=a')).status, 400);
 });
 test('front-end e documentos', async () => {
-  const i = await get('/'); assert.equal(i.status, 200); assert.match(i.body, /campo democrático/);
+  const i = await get('/'); assert.equal(i.status, 200); assert.match(i.body, /estados e dos municípios/);
   const pdf = await fetch(base + '/docs/Brasil_1989-2030_manual.pdf', { method: 'HEAD' }); assert.equal(pdf.status, 200);
   assert.equal((await get('/api/nada')).status, 404);
 });

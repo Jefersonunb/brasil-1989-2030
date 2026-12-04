@@ -8,7 +8,12 @@ export async function getText(url, { timeout = 25000, headers = {}, tentativas =
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9', ...headers }, signal: ctl.signal, redirect: 'follow' });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.text();
+      // respeita o charset declarado no cabeçalho ou no próprio XML/HTML (ex.: feeds da Folha em ISO-8859-1)
+      const buf = Buffer.from(await r.arrayBuffer());
+      const cab = (r.headers.get('content-type') || '').match(/charset=([\w-]+)/i)?.[1];
+      const dentro = buf.subarray(0, 400).toString('latin1').match(/encoding=["']([\w-]+)["']|charset=["']?([\w-]+)/i);
+      const cs = (cab || dentro?.[1] || dentro?.[2] || 'utf-8').toLowerCase();
+      try { return new TextDecoder(/8859-1|latin-?1|windows-1252/.test(cs) ? 'windows-1252' : cs).decode(buf); } catch { return buf.toString('utf8'); }
     } catch (e) { erro = e.name === 'AbortError' ? new Error('tempo esgotado') : e; }
     finally { clearTimeout(t); }
     await new Promise(r => setTimeout(r, 800 * (i + 1)));

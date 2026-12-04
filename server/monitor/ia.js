@@ -39,7 +39,7 @@ export function montarMaterial({ falas = [], atos = [], agenda = {}, composicao 
   return { texto, evidencias: ev, contagem: { falas: linhasF.length, pauta: linhasP.length, atos: linhasA.length, congresso: linhasC.length } };
 }
 
-const INSTRUCOES = `Você é analista de conjuntura política federal do SIEC (Sistema de Inteligência Estratégica da Conjuntura), que acompanha o governo Lula (mandato 2027–2030) a partir do manual "Diagnóstico e estratégia para o campo democrático, 1989–2030". Leia o material coletado e escreva um briefing para a equipe de análise.
+const INSTRUCOES = `Você é analista do SIEC (Sistema de Inteligência Estratégica da Conjuntura), que acompanha a conjuntura política do Brasil, dos estados e dos municípios e usa como referência os quadros analíticos do diagnóstico nacional de 2026. Leia o material coletado e escreva um briefing para a equipe de análise.
 
 Regras:
 - Use só o que está no material. Não invente fatos, números, nomes ou datas. Se a evidência for fraca, diga.
