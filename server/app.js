@@ -101,7 +101,7 @@ export function createApp({ monitor = null, integracao = null } = {}) {
     if (Date.now() - ultimoPedido < 60e3) return res.status(429).json({ error: 'Aguarde um minuto entre atualizações manuais' });
     ultimoPedido = Date.now();
     if (req.query.quais === 'ia') { monitor.briefing(true).catch(() => {}); return res.status(202).json({ ok: true, mensagem: 'Briefing iniciado' }); }
-    const quais = String(req.query.quais || '').split(',').filter(x => ['falas', 'atos', 'agenda', 'composicao', 'ministerios', 'votacoes'].includes(x));
+    const quais = String(req.query.quais || '').split(',').filter(x => ['falas', 'atos', 'agenda', 'composicao', 'ministerios', 'votacoes', 'locais'].includes(x));
     monitor.executar(quais.length ? quais : ['falas', 'agenda', 'atos']).catch(() => {});
     res.status(202).json({ ok: true, mensagem: 'Coleta iniciada' });
   });
@@ -129,7 +129,7 @@ export function createApp({ monitor = null, integracao = null } = {}) {
   }
   app.get('/monitor/:nome.json', async (req, res, next) => {
     if (!monitor) return next();
-    if (!/^[a-z]+$/.test(req.params.nome)) return next();
+    if (!/^[a-z][a-z0-9-]*$/.test(req.params.nome)) return next();
     let txt = await monitor.arquivo(req.params.nome), origem = 'conteiner';
     const vazio = t => { try { const d = JSON.parse(t); return req.params.nome === 'ministerios' && !(d.pastas || []).some(p => p.titular); } catch { return true; } };
     if ((!txt || vazio(txt)) && process.env.ESPELHO_GITHUB !== 'off') { const g = await doGitHub(req.params.nome); if (g) { txt = g; origem = 'github-pages'; } }

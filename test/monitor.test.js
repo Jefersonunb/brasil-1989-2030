@@ -134,3 +134,15 @@ test('votações nominais: índices de governismo, fidelidade, presença e coes�
   assert.equal(emSessao(new Date('2026-12-02T20:00:00Z')), true); // quarta, 17h em Brasília
   assert.equal(emSessao(new Date('2026-12-06T20:00:00Z')), false); // domingo
 });
+
+test('monitoramento local: 53 recortes, classificação e secretariado', async () => {
+  const L = await import('../server/monitor/locais.js');
+  const R = await L.recortes();
+  assert.equal(R.length, 53); assert.equal(R.filter(r => r.tipo === 'estado').length, 27);
+  const ba = R.find(r => r.id === 'cap-ba'); assert.equal(ba.nome, 'Salvador'); assert.ok(ba.chefe);
+  const r = R.find(r => r.id === 'uf-ba');
+  assert.equal(L.classificar({ titulo: 'Governador Jerônimo diz que obras seguem em 2027' }, r), 'fala');
+  assert.equal(L.classificar({ titulo: 'Jerônimo inaugura hospital em Feira de Santana' }, r), 'agenda');
+  const s = L.secretarios([{ titulo: 'Assista: entrevista com o secretário de Saúde José Bestene', data: '2026-12-01', url: 'x' }, { titulo: 'Maria Souza, secretária de Educação, anuncia concurso', data: '2026-12-02', url: 'y' }]);
+  assert.deepEqual(s.map(x => [x.pasta, x.nome]).sort(), [['Educação', 'Maria Souza'], ['Saúde', 'José Bestene']]);
+});

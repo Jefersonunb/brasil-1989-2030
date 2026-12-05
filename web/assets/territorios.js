@@ -25,22 +25,89 @@
   const cabec = (tag, titulo, lead) => `<span class="tag">${tag}</span><h1>${titulo}</h1><p class="lead">${lead}</p>`;
   const proximas = itens => `<div class="card tr-prox"><h3>${icon('layers')} Próximas camadas deste painel</h3><ul>${itens.map(i => `<li>${i}</li>`).join('')}</ul><p class="muted sm">Em implantação: entram no painel à medida que os coletores de cada fonte forem ativados.</p></div>`;
 
+
+  /* ======================= MONITORAMENTO LOCAL (estados e capitais) ======================= */
+  let LEG = null; const legislativos = async () => LEG ||= await fetch('data/legislativos.json').then(r => r.json()).catch(() => null);
+  const COB = { ok: ['ok', 'coletado'], extraido: ['ok', 'extraído do noticiário'], noticiado: ['ok', 'decretos noticiados'], diario: ['ok', 'diário oficial (Querido Diário)'], 'sem-publicacoes': ['mute', 'diário sem publicações recentes'], 'sem-registro': ['mute', 'sem registro no período'], indisponivel: ['no', 'fonte indisponível'] };
+  const NOMES_COB = { noticias: 'Falas e notícias do Executivo', atos: 'Atos', secretariado: 'Secretariado', legislativo: 'Notícias do Legislativo' };
+  const TIPO = { fala: ['Fala', 'mic'], agenda: ['Agenda', 'calendar'], secretariado: ['Secretariado', 'users'], noticia: ['Notícia', 'scroll'] };
+  const quando = d => { if (!d) return ''; const t = new Date(d); return t.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); };
+  const itemLi = x => `<li class="ml-i"><span class="ml-t">${icon((TIPO[x.tipo] || TIPO.noticia)[1])}</span><div><a href="${U().esc(x.url)}" target="_blank" rel="noopener"><b>${U().esc(x.titulo)}</b></a><small class="muted">${quando(x.data)} · ${U().esc(x.fonteNome || '')}${x.sensivel ? ' · <span class="badge no">sensível</span>' : ''}${(x.temas || []).length ? ' · ' + x.temas.map(t => `<span class="pill">${U().esc(t)}</span>`).join(' ') : ''}</small></div></li>`;
+  const atividadeSVG = a => { if (!a?.length) return ''; const W = 300, H = 60, max = Math.max(1, ...a.map(d => d.docs)), bw = W / a.length;
+    return `<svg class="ml-at" viewBox="0 0 ${W} ${H}" role="img" aria-label="Notícias por dia nos últimos 30 dias">${a.map((d, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - d.docs / max * (H - 6)).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(d.docs / max * (H - 6)).toFixed(1)}" rx="1.5" fill="${d.sensiveis ? '#D9632B' : '#5B3FA0'}" data-tip="<b>${d.d.slice(8, 10)}/${d.d.slice(5, 7)}</b><br>${d.docs} notícia(s)${d.sensiveis ? `, ${d.sensiveis} com sinal sensível` : ''}"/>`).join('')}</svg>`; };
+  async function monitorLocal(el, id) {
+    el.innerHTML = '<p class="muted">Carregando o monitoramento…</p>';
+    const [L, X] = await Promise.all([legislativos(), U().mon(`local-${id}`)]);
+    if (!X) { el.innerHTML = `<div class="card">${icon('clock')} <b>O monitoramento deste recorte ainda não foi coletado.</b><p class="muted sm">A primeira coleta dos 27 estados e das 26 capitais roda a cada hora. Volte em alguns minutos.</p></div>`; return; }
+    const est = X.tipo === 'estado', D7 = Date.now() - 7 * 864e5, r7 = xs => xs.filter(x => new Date(x.data).getTime() >= D7);
+    const it7 = r7(X.itens), M = X.modelo || {};
+    const gov = est ? `<p><b>Governador(a) eleito(a) em 2026</b> (posse em 1º/1/2027): ${U().esc(X.chefe || '—')} ${X.partidoChefe ? `<small class="muted">${U().esc(X.partidoChefe)}</small>` : ''}${X.chefe2022 && X.chefe2022 !== X.chefe ? `<br><b>Eleito(a) em 2022:</b> ${U().esc(X.chefe2022)} <small class="muted">${U().esc(X.partido2022 || '')}</small> <small class="muted">(pode ter havido substituição durante o mandato)</small>` : ''}</p>`
+      : `<p><b>Prefeito(a)</b> (eleito em 2024): ${U().esc(X.chefe || '—')} ${X.partidoChefe ? `<small class="muted">${U().esc(X.partidoChefe)}</small>` : ''}</p>`;
+    const cob = Object.entries(NOMES_COB).map(([k, n]) => { const [c, t] = COB[X.cobertura?.[k]] || ['mute', 'sem registro']; return `<span class="badge ${c}" title="${U().esc(t)}">${n}: ${U().esc(t)}</span>`; }).join(' ');
+    // composição
+    let comp = '';
+    if (est) { const A = L?.assembleias?.[X.uf] || {}; const bloco = (xs, tit) => xs?.length ? `<div><h4 class="xh4">${tit} · ${xs.length}</h4>${barrasPartido(contar(xs, x => x[1]), xs.length, 10)}<details><summary class="sm">Ver nomes</summary><p class="sm">${xs.map(x => `${U().esc(x[0])} <small class="muted">${U().esc(x[1])}</small>`).join(' · ')}</p></details></div>` : `<div><h4 class="xh4">${tit}</h4><p class="muted sm">Resultado ainda não publicado pelo TSE.</p></div>`;
+      comp = `<div class="grid g2">${bloco(A.atual, 'Eleitos em 2022 (legislatura atual)')}${bloco(A.eleita2026, 'Eleitos em 2026 (a partir de fevereiro de 2027)')}</div>`; }
+    else { const V = L?.camaras?.[String(X.ibge)] || []; comp = V.length ? `${barrasPartido(contar(V, x => x[1]), V.length, 10)}<details><summary class="sm">Ver nomes</summary><p class="sm">${V.map(x => `${U().esc(x[0])} <small class="muted">${U().esc(x[1])}</small>`).join(' · ')}</p></details>` : '<p class="muted">—</p>'; }
+    const lista = (xs, vazioTxt, n = 10) => xs.length ? `<ul class="ml-l">${xs.map((x, i) => itemLi(x).replace('<li class="ml-i"', `<li class="ml-i"${i >= n ? ' hidden' : ''}`)).join('')}</ul>${xs.length > n ? `<button type="button" class="hbtn line sm ml-mais">Mostrar mais (${xs.length - n})</button>` : ''}` : `<p class="muted">${vazioTxt}</p>`;
+    const rm = X.resumoMes || {};
+    el.innerHTML = `<div class="card ml-h"><div>${gov}<p class="sm muted">Atualizado ${quando(X.atualizadoEm)} · histórico desde ${new Date(X.historicoDesde || X.atualizadoEm).toLocaleDateString('pt-BR')}</p></div><div class="ml-cob"><b class="sm">Cobertura</b><div>${cob}</div></div></div>
+      <div class="stats ml-st"><div class="st">${icon('scroll', 'si')}<b>${it7.length}</b><span>notícias do Executivo</span><small>últimos 7 dias</small></div><div class="st">${icon('mic', 'si')}<b>${it7.filter(x => x.tipo === 'fala').length}</b><span>falas</span><small>últimos 7 dias</small></div>
+        <div class="st">${icon('calendar', 'si')}<b>${it7.filter(x => x.tipo === 'agenda').length}</b><span>eventos e agenda</span><small>últimos 7 dias</small></div><div class="st">${icon('alert', 'si')}<b>${it7.filter(x => x.sensivel).length}</b><span>com sinais sensíveis</span><small>últimos 7 dias</small></div>
+        <div class="st">${icon('landmark', 'si')}<b>${r7(X.legislativo).length}</b><span>notícias do Legislativo</span><small>últimos 7 dias</small></div></div>
+      ${X.alertas?.length ? `<div class="card ml-al"><h3>${icon('alert')} Alertas</h3><ul>${X.alertas.map(a => `<li>${U().esc(a.texto)}${(a.exemplos || []).length ? `<small>${a.exemplos.map(e => `<a href="${U().esc(e.url)}" target="_blank" rel="noopener">${U().esc(e.titulo)}</a>`).join(' · ')}</small>` : ''}</li>`).join('')}</ul></div>` : ''}
+      <div class="grid g2">
+        <div class="card"><h3>Atividade nos últimos 30 dias</h3>${atividadeSVG(M.atividade)}<div class="xlegenda"><span><i style="background:#5B3FA0"></i>notícias por dia</span><span><i style="background:#D9632B"></i>dia com sinal sensível</span></div>
+          <h4 class="xh4">Termos em alta</h4><div class="chips">${(M.emAlta || []).slice(0, 12).map(t => `<span class="pill">${U().esc(t.termo)} <small>${t.n}</small></span>`).join(' ') || '<span class="muted sm">—</span>'}</div></div>
+        <div class="card"><h3>Resumo de ${rm.mes ? new Date(rm.mes + '-15').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : 'mês'}</h3><p>${rm.noticias || 0} notícias sobre o Executivo, ${rm.falas || 0} falas, ${rm.agenda || 0} eventos, ${rm.sensiveis || 0} com sinais sensíveis e ${rm.legislativo || 0} notícias do Legislativo.</p>
+          <h4 class="xh4">Temas do mês</h4>${(rm.temas || []).length ? barrasPartido(rm.temas.map(t => [t.nome, t.n]), 0, 5).replace(/<i class="pdot"[^>]*><\/i>/g, '').replace(/background:[^;"]+/g, 'background:#5B3FA0') : '<p class="muted sm">Sem temas identificados ainda.</p>'}</div>
+      </div>
+      <div class="card"><h3>Leitura do modelo</h3><p class="muted sm">O mesmo modelo de regras usado no plano federal: temas ligados às políticas públicas e sinais de oportunidade, sensibilidade e parceria nos textos coletados.</p>
+        <div class="grid g3 ml-mod">${[['janelas', 'Janelas de oportunidade'], ['sensiveis', 'Questões sensíveis'], ['parcerias', 'Parcerias']].map(([k, t]) => `<div><h4 class="xh4">${t}</h4>${(M[k] || []).length ? `<ul class="ml-s">${M[k].slice(0, 5).map(s => `<li><a href="${U().esc(s.url)}" target="_blank" rel="noopener">${U().esc(s.titulo)}</a><small class="muted"> ${(s.termos || []).slice(0, 3).join(', ')}</small></li>`).join('')}</ul>` : '<p class="muted sm">Nada no período.</p>'}</div>`).join('')}</div>
+        ${(M.temas || []).length ? `<h4 class="xh4">Temas: 7 dias e tendência</h4><div class="ml-tm">${M.temas.slice(0, 8).map(t => `<span class="pill">${U().esc(t.nome)} <b>${t.n7}</b> <small class="muted">${U().esc(t.tendencia)}</small></span>`).join(' ')}</div>` : ''}</div>
+      <h2>Falas, agenda e notícias do ${est ? 'governo do estado' : 'governo municipal'}</h2>
+      <div class="seg" id="mlF"><button class="on" data-v="">Tudo</button><button data-v="fala">Falas</button><button data-v="agenda">Agenda</button><button data-v="secretariado">Secretariado</button><button data-v="noticia">Outras notícias</button></div>
+      <div class="card" id="mlL"></div>
+      <div class="grid g2">
+        <div class="card"><h3>${est ? 'Decretos e atos noticiados' : 'Diário oficial do município'}</h3>${X.atos?.length ? `<ul class="ml-l">${X.atos.slice(0, 12).map(a => `<li class="ml-i"><span class="ml-t">${icon('scroll')}</span><div><a href="${U().esc(a.url)}" target="_blank" rel="noopener"><b>${U().esc(a.titulo)}</b></a><small class="muted">${U().esc(String(a.data).slice(0, 10).split('-').reverse().join('/'))} · ${U().esc(a.fonte || a.fonteNome || '')}</small>${(a.trechos || []).map(t => `<small class="ml-tr">${U().esc(t)}</small>`).join('')}</div></li>`).join('')}</ul>` : `<p class="muted">${X.cobertura?.atos === 'indisponivel' ? 'O diário oficial deste município ainda não está disponível em formato aberto (Querido Diário).' : 'Nenhum ato registrado no período.'}</p>`}
+          <p class="muted sm">${est ? 'Os diários oficiais estaduais não têm acesso estruturado comum; aqui entram os decretos noticiados.' : 'Fonte: Querido Diário (Open Knowledge Brasil), com busca por decretos, nomeações e exonerações dos últimos 30 dias.'}</p></div>
+        <div class="card"><h3>Secretariado citado no noticiário</h3>${X.secretariado?.length ? `<table class="tbl stack"><thead><tr><th>Pasta</th><th>Nome</th><th>Menções</th></tr></thead><tbody>${X.secretariado.slice(0, 15).map(s => `<tr><td>${U().esc(s.pasta)}</td><td><a href="${U().esc(s.ultima?.url || '#')}" target="_blank" rel="noopener">${U().esc(s.nome)}</a></td><td>${s.mencoes}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nenhum secretário identificado com segurança no noticiário recente.</p>'}
+          <p class="muted sm">Extração automática de nomes e pastas nos títulos das notícias; confira na fonte antes de citar.</p></div>
+      </div>
+      <h2>${U().esc(X.casa)}</h2>
+      <div class="card"><h3>Composição eleita</h3>${comp}<p class="muted sm">Fonte: TSE. Trocas de partido e posses de suplentes depois da eleição não aparecem aqui.</p></div>
+      <div class="card"><h3>Notícias do Legislativo</h3>${lista(X.legislativo.slice(0, 40), 'Sem notícias recentes.', 8)}</div>
+      <p class="src">Fontes: Google Notícias (agências oficiais e imprensa, busca por recorte), ${est ? 'decretos noticiados' : 'Querido Diário'} e TSE. Sessões e votações das casas legislativas locais não são monitoradas.</p>`;
+    const mais = raiz => raiz.querySelectorAll('.ml-mais').forEach(b => b.addEventListener('click', () => { b.previousElementSibling.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); }));
+    const pinta = f => { const c = el.querySelector('#mlL'); c.innerHTML = lista(X.itens.filter(x => !f || x.tipo === f).slice(0, 80), 'Nada desse tipo no período.'); mais(c); };
+    el.querySelectorAll('#mlF button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('#mlF button').forEach(x => x.classList.toggle('on', x === b)); pinta(b.dataset.v); }));
+    pinta(''); mais(el); U().dicas(el);
+  }
+  const abasLocal = (uf, ativa, capNome, capIbge) => `<div class="seg ml-abas" role="tablist"><a role="tab" class="${ativa === 'ficha' ? 'on' : ''}" href="#estados/${uf}">${icon('map')} Ficha do estado</a><a role="tab" class="${ativa === 'gov' ? 'on' : ''}" href="#estados/${uf}~gov">${icon('landmark')} Governo e ${uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'}</a>${capNome ? `<a role="tab" class="${ativa === 'cap' ? 'on' : ''}" href="#estados/${uf}~cap">${icon('pin')} Prefeitura e Câmara de ${U().esc(capNome)}</a>` : ''}</div>`;
+
   /* ======================= ESTADOS ======================= */
   async function viewEstados(arg) {
-    const uf = String(arg || '').toUpperCase();
+    const [uf0, aba = 'ficha'] = String(arg || '').split('~'); const uf = uf0.toUpperCase();
     app().innerHTML = cabec('Territórios · estados', 'Estados', 'Painel de cada unidade da Federação: governo estadual, resultado eleitoral, bancada no Congresso e como ela vota, presença na Esplanada, prefeituras e o que se fala sobre o estado. Escolha um estado no mosaico.') + `<div id="tr"><p class="muted">Carregando…</p></div>`;
     const [M, comp, vot, min, fal, c27] = await Promise.all([municipios(), U().mon('composicao'), U().mon('votacoes'), U().mon('ministerios'), U().mon('falas'), congresso2027()]);
     const el = document.getElementById('tr'); if (!el) return;
     const porUF = {}; M.lista.forEach(m => { const x = (porUF[m.uf] ||= { pop: 0, n: 0, pt: {} }); x.pop += m.pop || 0; x.n++; if (m.prefeito) x.pt[m.prefeito.partido] = (x.pt[m.prefeito.partido] || 0) + 1; });
     const mosaico = `<svg class="tr-mos" viewBox="0 0 ${6 * 58} ${8 * 58}" role="img" aria-label="Escolha um estado">${Object.entries(MOSAICO).map(([u, [c, l]]) => { const e = ESTADOS[u], x = c * 58, y = l * 58, on = u === uf;
-      return `<a href="#estados/${u}" aria-label="${U().esc(e?.nome || u)}"><g class="tr-t${on ? ' on' : ''}" data-tip="<b>${U().esc(e?.nome || u)}</b><br>Governador: ${U().esc(e?.governador || '—')} (${U().esc(e?.partidoGov || '')})<br>${e?.govAliado ? 'Governo estadual aliado ao federal' : 'Governo estadual não aliado'}"><rect x="${x}" y="${y}" width="54" height="54" rx="10" class="${e?.govAliado ? 'al' : 'op'}"/><text x="${x + 27}" y="${y + 24}" text-anchor="middle">${u}</text><text x="${x + 27}" y="${y + 41}" text-anchor="middle" class="tr-s">${U().esc(e?.partidoGov || '')}</text></g></a>`; }).join('')}</svg>`;
+      return `<a href="#estados/${u}${aba !== 'ficha' ? '~' + aba : ''}" aria-label="${U().esc(e?.nome || u)}"><g class="tr-t${on ? ' on' : ''}" data-tip="<b>${U().esc(e?.nome || u)}</b><br>Governador: ${U().esc(e?.governador || '—')} (${U().esc(e?.partidoGov || '')})<br>${e?.govAliado ? 'Governo estadual aliado ao federal' : 'Governo estadual não aliado'}"><rect x="${x}" y="${y}" width="54" height="54" rx="10" class="${e?.govAliado ? 'al' : 'op'}"/><text x="${x + 27}" y="${y + 24}" text-anchor="middle">${u}</text><text x="${x + 27}" y="${y + 41}" text-anchor="middle" class="tr-s">${U().esc(e?.partidoGov || '')}</text></g></a>`; }).join('')}</svg>`;
     const lado = `<div class="card tr-sel">${mosaico}<div class="xlegenda"><span><i class="tr-al"></i>governador aliado ao governo federal</span><span><i class="tr-op"></i>não aliado</span></div></div>`;
     if (!ESTADOS[uf]) {
       const aliados = D.estados.filter(e => e.govAliado).length;
       const tab = D.estados.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(e => [`<a href="#estados/${e.uf}"><b>${U().esc(e.nome)}</b></a>`, REG[e.regiao] || e.regiao, `${U().esc(e.governador)} <small class="muted">${U().esc(e.partidoGov)}</small>`, e.govAliado ? '<span class="badge ok">aliado</span>' : '<span class="badge mute">não aliado</span>', `Lula ${pct(e.lula2t)}`, nf(porUF[e.uf]?.n)]);
-      el.innerHTML = `<div class="tr-g">${lado}<div><div class="stats"><div class="st">${icon('map', 'si')}<b>27</b><span>unidades da Federação</span></div><div class="st">${icon('landmark', 'si')}<b>${aliados}</b><span>governadores aliados ao governo federal</span></div><div class="st">${icon('users', 'si')}<b>${nf(M.lista.length)}</b><span>municípios</span><small>população estimada ${nf(M.lista.reduce((a, m) => a + (m.pop || 0), 0))} (IBGE ${M.populacaoAno})</small></div></div>
+      const LI = await U().mon('locais'); const rs = (LI?.recortes || []).filter(r => r.n7 != null).sort((a, b) => (b.alertas || 0) - (a.alertas || 0) || b.n7 - a.n7);
+      const movimento = rs.length ? `<div class="card"><h3>${icon('radar')} Monitoramento local: movimento nos últimos 7 dias</h3><p class="muted sm">Governos e casas legislativas dos 27 estados e das 26 capitais. Clique para abrir o monitoramento.</p><div class="scroll"><table class="stack tbl"><thead><tr><th>Recorte</th><th>Governante</th><th>Notícias</th><th>Falas</th><th>Sensíveis</th><th>Legislativo</th><th>Alertas</th></tr></thead><tbody>${rs.slice(0, 20).map(r => `<tr><td><a href="#estados/${r.uf}~${r.tipo === 'estado' ? 'gov' : 'cap'}"><b>${U().esc(r.tipo === 'estado' ? r.nome : r.nome + ' (capital)')}</b></a> <small class="muted">${r.uf}</small></td><td>${U().esc(r.chefe || '—')}</td><td>${r.n7}</td><td>${r.falas7}</td><td>${r.sensiveis7}</td><td>${r.leg7}</td><td>${r.alertas ? `<span class="badge no">${r.alertas}</span>` : '—'}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+      el.innerHTML = `<div class="tr-g">${lado}<div>${movimento}<div class="stats"><div class="st">${icon('map', 'si')}<b>27</b><span>unidades da Federação</span></div><div class="st">${icon('landmark', 'si')}<b>${aliados}</b><span>governadores aliados ao governo federal</span></div><div class="st">${icon('users', 'si')}<b>${nf(M.lista.length)}</b><span>municípios</span><small>população estimada ${nf(M.lista.reduce((a, m) => a + (m.pop || 0), 0))} (IBGE ${M.populacaoAno})</small></div></div>
         <div class="card"><div class="scroll"><table class="stack tbl"><thead><tr><th>Estado</th><th>Região</th><th>Governador</th><th>Relação</th><th>2º turno 2026</th><th>Municípios</th></tr></thead><tbody>${tab.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div></div>`;
       U().dicas(el); return;
+    }
+    const L = await legislativos(); const cap = L?.capitais?.[uf];
+    if (aba === 'gov' || (aba === 'cap' && cap)) {
+      el.innerHTML = `<div class="tr-g">${lado}<div>${abasLocal(uf, aba, cap?.nome)}<div id="ml"></div></div></div>`; U().dicas(el);
+      await monitorLocal(document.getElementById('ml'), `${aba === 'gov' ? 'uf' : 'cap'}-${uf.toLowerCase()}`); return;
     }
     const e = ESTADOS[uf], P = porUF[uf] || { pop: 0, n: 0, pt: {} };
     const dep = (comp?.camara?.membros || []).filter(m => m.uf === uf), sen = (comp?.senado?.membros || []).filter(m => m.uf === uf);
@@ -55,7 +122,7 @@
     const falas = (fal?.itens || []).filter(x => re.test(`${x.titulo} ${x.resumo || ''}`)).slice(0, 8);
     const capital = M.lista.filter(m => m.uf === uf).sort((a, b) => (b.pop || 0) - (a.pop || 0));
     const prefPT = contar(M.lista.filter(m => m.uf === uf && m.prefeito), m => m.prefeito.partido);
-    el.innerHTML = `<div class="tr-g">${lado}<div>
+    el.innerHTML = `<div class="tr-g">${lado}<div>${abasLocal(uf, 'ficha', cap?.nome)}
       <div class="card tr-h"><div><small class="muted">${REG[e.regiao] || e.regiao} · ${nf(P.n)} municípios · população estimada ${nf(P.pop)} (IBGE ${M.populacaoAno})</small><h2 class="mt0">${U().esc(e.nome)}</h2>
         <p><b>Governador:</b> ${U().esc(e.governador)} (${U().esc(e.partidoGov)}) ${e.govAliado ? '<span class="badge ok">aliado ao governo federal</span>' : '<span class="badge mute">não aliado ao governo federal</span>'}</p></div>
         <div class="tr-vt"><span>2º turno de 2026</span><div class="tr-vb"><i style="width:${e.lula2t}%"></i></div><small><b>Lula ${pct(e.lula2t)}</b> · Flávio ${pct(e.flavio2t)}</small><small class="muted">1º turno: ${U().esc(e.vencedor1t)} venceu com ${pct(e.pctVencedor1t)}</small></div></div>
@@ -101,7 +168,8 @@
     }
     const e = ESTADOS[m.uf], vtot = m.vereadores.reduce((a, [, n]) => a + n, 0);
     const p = m.prefeito;
-    el.innerHTML = `<p><a href="#municipios">← Todos os municípios</a> · <a href="#estados/${m.uf}">Painel de ${U().esc(e?.nome || m.uf)}</a></p>
+    const LG = await legislativos(); const ehCap = LG?.capitais?.[m.uf]?.ibge === m.ibge;
+    el.innerHTML = `<p><a href="#municipios">← Todos os municípios</a> · <a href="#estados/${m.uf}">Painel de ${U().esc(e?.nome || m.uf)}</a>${ehCap ? ` · <a class="hbtn line sm" href="#estados/${m.uf}~cap">${icon('radar')} Monitoramento da prefeitura e da Câmara</a>` : ''}</p>
       <div class="card tr-h"><div><small class="muted">${U().esc(e?.nome || m.uf)} · região imediata de ${U().esc(m.imediata)} · região intermediária de ${U().esc(m.intermediaria)}</small><h2 class="mt0">${U().esc(m.nome)} <span class="muted">${m.uf}</span></h2>
         <p>População estimada: <b>${nf(m.pop)}</b> habitantes (IBGE ${M.populacaoAno}) · código IBGE ${m.ibge}</p></div>
         ${e ? `<div class="tr-vt"><span>${U().esc(e.nome)} no 2º turno de 2026</span><div class="tr-vb"><i style="width:${e.lula2t}%"></i></div><small><b>Lula ${pct(e.lula2t)}</b> · Flávio ${pct(e.flavio2t)}</small><small class="muted">Governador: ${U().esc(e.governador)} (${U().esc(e.partidoGov)})</small></div>` : ''}</div>

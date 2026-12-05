@@ -6,6 +6,7 @@ import { coletarAtos } from './atos.js';
 import { coletarComposicao, coletarAgenda, coletarVotosGoverno } from './congresso.js';
 import { coletarMinisterios } from './ministerios.js';
 import { coletarVotacoes, emSessao } from './votacoes.js';
+import { coletarLocais } from './locais.js';
 import { readFile as lerArquivo } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const CURADORIA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'data', 'ministerios-curadoria.json');
@@ -15,7 +16,7 @@ import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
 export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'votacoes', 'analise', 'ia', 'status'];
 // a ordem define a prioridade na primeira coleta depois que o contêiner inicia
-export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, votacoes: 20, atos: 30, composicao: 60, analises: 360 }; // minutos
+export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, votacoes: 20, atos: 30, composicao: 60, locais: 60, analises: 360 }; // minutos
 // votações nominais: a cada 20 min em horário provável de sessão deliberativa (ou quando há sessão do plenário na agenda de hoje), senão a cada 3 h
 export function intervalo(nome, estado = {}) {
   if (nome !== 'votacoes') return INTERVALOS[nome];
@@ -28,7 +29,7 @@ export class Monitor {
   constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }
   async iniciar() {
     await mkdir(path.join(this.dir, 'estado'), { recursive: true });
-    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios', 'votacoes']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
+    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios', 'votacoes', 'locais']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
     this.status = (await this.ler('status.json')) || this.status;
     this.status.fontes ||= {}; this.status.tarefas ||= {};
   }
@@ -48,6 +49,12 @@ export class Monitor {
       this.estado.ministerios = r.estado;
       await this.gravar('estado/ministerios.json', r.estado);
       await this.gravar('ministerios.json', { atualizadoEm: new Date().toISOString(), planaltoAtualizado: r.planaltoAtualizado, eagendasEm: r.eagendasEm, pastas: r.pastas, anuncios: r.anuncios });
+    } else if (nome === 'locais') {
+      // 53 recortes (27 estados e 26 capitais); cada um é relido quando passa de 55 minutos
+      r = await coletarLocais(this.estado.locais || {}, { gravar: (f, d) => this.gravar(f, d) });
+      this.estado.locais = r.estado;
+      await this.gravar('estado/locais.json', r.estado);
+      await this.gravar('locais.json', r.indice);
     } else if (nome === 'votacoes') {
       r = await coletarVotacoes(this.estado.votacoes || {}, this.estado.composicao || {});
       this.estado.votacoes = r.estado;
