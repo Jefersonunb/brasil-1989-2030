@@ -79,8 +79,11 @@ async function buscar(q) {
 }
 
 async function atosQD(r, desde) {
-  const u = `https://api.queridodiario.ok.org.br/gazettes?territory_ids=${r.ibge}&published_since=${desde}&querystring=${encodeURIComponent('decreto OR nomear OR exonerar')}&excerpt_size=260&number_of_excerpts=2&size=15&sort_by=descending_date`;
-  const j = await getJSON(u, { timeout: 25000, tentativas: 1 });
+  const qs = `gazettes?territory_ids=${r.ibge}&published_since=${desde}&querystring=${encodeURIComponent('decreto OR nomear OR exonerar')}&excerpt_size=260&number_of_excerpts=2&size=15&sort_by=descending_date`;
+  // endereço principal da API pública e, se não responder, o mesmo serviço pelo site do projeto
+  let j, erro;
+  for (const base of ['https://api.queridodiario.ok.org.br/', 'https://queridodiario.ok.org.br/api/']) { try { j = await getJSON(base + qs, { timeout: 25000, tentativas: 1 }); break; } catch (e) { erro = e; } }
+  if (!j) throw erro;
   return (j.gazettes || []).map(g => ({ id: idDe(`${g.url}`), data: g.date, titulo: `Diário Oficial de ${r.nome}${g.edition ? `, edição ${g.edition}` : ''}${g.is_extra_edition ? ' (extra)' : ''}`, url: g.url, trechos: (g.excerpts || []).map(e => corta(String(e).replace(/\s+/g, ' '), 260)), fonte: 'Querido Diário' }));
 }
 
