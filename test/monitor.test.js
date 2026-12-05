@@ -146,3 +146,29 @@ test('monitoramento local: 53 recortes, classificação e secretariado', async (
   const s = L.secretarios([{ titulo: 'Assista: entrevista com o secretário de Saúde José Bestene', data: '2026-12-01', url: 'x' }, { titulo: 'Maria Souza, secretária de Educação, anuncia concurso', data: '2026-12-02', url: 'y' }]);
   assert.deepEqual(s.map(x => [x.pasta, x.nome]).sort(), [['Educação', 'Maria Souza'], ['Saúde', 'José Bestene']]);
 });
+
+test('secretariado: extrai pastas e titulares de páginas oficiais', async () => {
+  const { extrairPagina, extrairTitular, ehNome, fontes } = await import('../server/monitor/secretariados.js');
+  const html = `<nav><a>Secretarias</a></nav><h2>Equipe de Governo</h2><p>Vice-Governador</p><p>Geraldo Júnior</p>
+    <h3>Secretário da Fazenda</h3><p>Manoel Vitório</p><h3>Secretária da Saúde</h3><p>Roberta Santana</p>
+    <p>Secretaria de Cultura: Bruno Monteiro</p><p>Secretaria da Educação (em exercício)</p><p>Marcius Gomes</p><p>Secretarias</p><p>Mapa do Site</p>`;
+  const r = extrairPagina(html);
+  assert.ok(r.find(x => /Fazenda/.test(x[0]) && x[1] === 'Manoel Vitório'));
+  assert.ok(r.find(x => /Cultura/.test(x[0]) && x[1] === 'Bruno Monteiro'));
+  assert.ok(r.find(x => /Educa/.test(x[0]) && x[1] === 'Marcius Gomes'));
+  assert.ok(!r.find(x => x[1] === 'Mapa do Site'));
+  assert.equal(ehNome('Secretaria de Saúde'), null);
+  assert.equal(ehNome('JOÃO CARLOS DA SILVA'), 'João Carlos da Silva');
+  assert.equal(extrairTitular('<h1>Secretaria Municipal de Educação</h1><p>Secretário: João Gilberto Folha</p>').titular, 'João Gilberto Folha');
+  const F = await fontes(); assert.ok(Object.keys(F).length >= 5 && Object.values(F).every(f => /^https:\/\//.test(f.url)));
+});
+
+test('eleições por estado: arquivos de resultados e malhas para as 27 UFs', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const uf of ['AC', 'BA', 'DF', 'SP', 'RS']) {
+    const E = JSON.parse(await readFile(`web/data/eleicoes/${uf}.json`, 'utf8')), G = JSON.parse(await readFile(`web/data/malhas/${uf}.json`, 'utf8'));
+    assert.ok(E.presidente.t2.length === 2 && E.governador.t1.length && E.senado.t1.length);
+    const ids = Object.keys(E.municipios); assert.ok(ids.length >= 1);
+    assert.ok(ids.every(id => G.paths[id]), `malha cobre ${uf}`);
+  }
+});

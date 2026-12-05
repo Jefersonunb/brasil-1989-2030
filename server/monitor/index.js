@@ -7,6 +7,7 @@ import { coletarComposicao, coletarAgenda, coletarVotosGoverno } from './congres
 import { coletarMinisterios } from './ministerios.js';
 import { coletarVotacoes, emSessao } from './votacoes.js';
 import { coletarLocais } from './locais.js';
+import { coletarSecretariados } from './secretariados.js';
 import { readFile as lerArquivo } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const CURADORIA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'data', 'ministerios-curadoria.json');
@@ -16,7 +17,7 @@ import { iaLigada, gerarBriefing, IA_INTERVALO_MIN, IA_MODELO } from './ia.js';
 
 export const ARQUIVOS = ['falas', 'atos', 'composicao', 'agenda', 'votacoes', 'analise', 'ia', 'status'];
 // a ordem define a prioridade na primeira coleta depois que o contêiner inicia
-export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, votacoes: 20, atos: 30, composicao: 60, locais: 60, analises: 360 }; // minutos
+export const INTERVALOS = { falas: 10, ministerios: 180, agenda: 20, votacoes: 20, atos: 30, composicao: 60, locais: 60, secretariados: 720, analises: 360 }; // minutos
 // votações nominais: a cada 20 min em horário provável de sessão deliberativa (ou quando há sessão do plenário na agenda de hoje), senão a cada 3 h
 export function intervalo(nome, estado = {}) {
   if (nome !== 'votacoes') return INTERVALOS[nome];
@@ -29,7 +30,7 @@ export class Monitor {
   constructor(dir) { this.dir = dir; this.estado = {}; this.status = { fontes: {}, tarefas: {} }; this.ocupado = false; this.fila = new Set(); }
   async iniciar() {
     await mkdir(path.join(this.dir, 'estado'), { recursive: true });
-    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios', 'votacoes', 'locais']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
+    for (const k of ['falas', 'atos', 'composicao', 'agenda', 'noticias', 'votosgov', 'ministerios', 'votacoes', 'locais', 'secretariados']) this.estado[k] = await this.ler(path.join('estado', k + '.json'));
     this.status = (await this.ler('status.json')) || this.status;
     this.status.fontes ||= {}; this.status.tarefas ||= {};
   }
@@ -55,6 +56,14 @@ export class Monitor {
       this.estado.locais = r.estado;
       await this.gravar('estado/locais.json', r.estado);
       await this.gravar('locais.json', r.indice);
+    } else if (nome === 'secretariados') {
+      // pastas e titulares lidos das páginas oficiais; a leitura anterior (local ou a publicada) serve para detectar trocas
+      let ant = this.estado.secretariados;
+      if (!ant?.recortes) { try { const g = await fetch((process.env.PAGES_URL || 'https://jefersonunb.github.io/brasil-1989-2030') + '/monitor/secretariados.json', { signal: AbortSignal.timeout(15000) }); if (g.ok) ant = await g.json(); } catch {} }
+      r = await coletarSecretariados(ant || {});
+      this.estado.secretariados = r;
+      await this.gravar('estado/secretariados.json', r);
+      await this.gravar('secretariados.json', r);
     } else if (nome === 'votacoes') {
       r = await coletarVotacoes(this.estado.votacoes || {}, this.estado.composicao || {});
       this.estado.votacoes = r.estado;

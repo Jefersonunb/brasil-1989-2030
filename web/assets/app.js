@@ -588,6 +588,8 @@
 
   /* monitores e Congresso (assets/monitor.js) substituem ou acrescentam módulos */
   Object.assign(views, (window.SISMO && window.SISMO.views) || {});
+  // Eleições por estado: #mapa/UF e #perfil/UF; nas telas nacionais, um seletor para escolher o estado
+  ['mapa', 'perfil'].forEach(k => { const orig = views[k]; views[k] = arg => { const uf = String(arg || '').toUpperCase(); if (window.SIEC_ELEUF?.NOMES[uf]) return window.SIEC_ELEUF[k](uf); orig(arg); setTimeout(() => window.SIEC_ELEUF?.seletorNacional(k), 0); }; });
 
   /* ---------------- cabeçalho de tela no estilo de aplicativo ----------------
      Cada módulo continua escrevendo tag + h1 + parágrafos de introdução; aqui eles viram um cabeçalho

@@ -385,6 +385,7 @@
   async function montar(v, arg) {
     const app = document.getElementById('app'); if (!V[v] || !app) return;
     if (v === 'votacoes' && String(arg || '').includes(':')) return;
+    if (['mapa', 'perfil'].includes(v) && arg) return;
     const chave = `${v}/${arg || ''}`; ultimo = chave;
     const sec = document.createElement('section'); sec.className = 'extras'; sec.dataset.v = chave; sec.setAttribute('aria-label', 'Mais visualizações');
     sec.innerHTML = `<h2 class="x-tit">${icon('chart')}Mais visualizações</h2><div class="x-corpo"><p class="muted sm">Carregando…</p></div>`;
@@ -393,7 +394,7 @@
   }
   // se a tela for redesenhada por inteiro (atualização automática), o bloco volta ao fim
   let pend = null;
-  const obs = new MutationObserver(() => { clearTimeout(pend); pend = setTimeout(() => { const app = document.getElementById('app'); const [v, arg] = (location.hash.slice(1) || 'inicio').split('/'); if (!V[v]) return; const s = app.querySelector(':scope > section.extras');
+  const obs = new MutationObserver(() => { clearTimeout(pend); pend = setTimeout(() => { const app = document.getElementById('app'); const [v, arg] = (location.hash.slice(1) || 'inicio').split('/'); if (!V[v] || (['mapa', 'perfil'].includes(v) && arg)) return; const s = app.querySelector(':scope > section.extras');
     if (!s) montar(v, arg); else if (s !== app.lastElementChild) app.append(s); }, 400); });
   window.SIEC_EXTRAS = (v, arg) => { const app = document.getElementById('app'); obs.observe(app, { childList: true }); setTimeout(() => { if (!app.querySelector(':scope > section.extras')) montar(v, arg); }, 0); };
 })();

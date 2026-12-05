@@ -35,6 +35,63 @@
   const itemLi = x => `<li class="ml-i"><span class="ml-t">${icon((TIPO[x.tipo] || TIPO.noticia)[1])}</span><div><a href="${U().esc(x.url)}" target="_blank" rel="noopener"><b>${U().esc(x.titulo)}</b></a><small class="muted">${quando(x.data)} · ${U().esc(x.fonteNome || '')}${x.sensivel ? ' · <span class="badge no">sensível</span>' : ''}${(x.temas || []).length ? ' · ' + x.temas.map(t => `<span class="pill">${U().esc(t)}</span>`).join(' ') : ''}</small></div></li>`;
   const atividadeSVG = a => { if (!a?.length) return ''; const W = 300, H = 60, max = Math.max(1, ...a.map(d => d.docs)), bw = W / a.length;
     return `<svg class="ml-at" viewBox="0 0 ${W} ${H}" role="img" aria-label="Notícias por dia nos últimos 30 dias">${a.map((d, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - d.docs / max * (H - 6)).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${(d.docs / max * (H - 6)).toFixed(1)}" rx="1.5" fill="${d.sensiveis ? '#D9632B' : '#5B3FA0'}" data-tip="<b>${d.d.slice(8, 10)}/${d.d.slice(5, 7)}</b><br>${d.docs} notícia(s)${d.sensiveis ? `, ${d.sensiveis} com sinal sensível` : ''}"/>`).join('')}</svg>`; };
+
+  /* legislativo local no formato do federal: plenário cadeira a cadeira por partido, tabela de bancadas e lista nominal com filtro */
+  function legLocal(box, xs, rotulo) {
+    const E = U().esc;
+    if (!xs?.length) { box.innerHTML = `<p class="muted">${rotulo ? E(rotulo) + ': r' : 'R'}esultado ainda não publicado pelo TSE.</p>`; return; }
+    const P = U().ordenarPartidos(contar(xs, x => x[1]).map(([p, c]) => ({ p, c })));
+    const cad = []; P.forEach(p => xs.filter(x => x[1] === p.p).sort((a, b) => a[0].localeCompare(b[0])).forEach(x => cad.push({ x, p: p.p })));
+    let foco = '';
+    const desenha = () => {
+      const q = norm(box.querySelector('.ll-q')?.value || '');
+      box.querySelector('.ll-plen').innerHTML = window.SISMO.plenario(cad.map(c => ({ k: c.p, cor: U().corPartido(c.p), on: !foco || c.p === foco, tip: `<b>${E(c.x[0])}</b><br>${E(c.p)}` })), { largura: 620, centro: nf(foco ? P.find(p => p.p === foco).c : xs.length), sub: foco ? `cadeiras do ${E(foco)}` : 'cadeiras' });
+      box.querySelectorAll('.ll-tab tr[data-p]').forEach(tr => tr.classList.toggle('on', tr.dataset.p === foco));
+      const lst = cad.filter(c => (!foco || c.p === foco) && (!q || norm(c.x[0] + ' ' + c.p).includes(q)));
+      box.querySelector('.ll-nomes').innerHTML = lst.length ? `<ul class="ll-ul">${lst.map(c => `<li><i class="pdot" style="background:${U().corPartido(c.p)}"></i>${E(c.x[0])} <small class="muted">${E(c.p)}</small></li>`).join('')}</ul>` : '<p class="muted sm">Ninguém encontrado.</p>';
+      box.querySelector('.ll-n').textContent = `${lst.length} de ${xs.length}`;
+      U().dicas(box);
+      box.querySelectorAll('.ll-plen circle.k').forEach(c => c.addEventListener('click', () => { foco = foco === c.dataset.k ? '' : c.dataset.k; desenha(); }));
+    };
+    box.innerHTML = `<div class="plen-grid"><div class="card plen-card ll-pc"><div class="ll-plen"></div><div class="legend">${P.map(p => `<span><i style="background:${U().corPartido(p.p)}"></i>${E(p.p)} <b>${p.c}</b></span>`).join('')}</div><p class="muted sm">Cada ponto é uma cadeira, agrupada por partido da esquerda para a direita. Passe o mouse para ver o nome; clique num partido para destacá-lo.</p></div>
+      <div class="card"><h4 class="xh4" style="margin-top:0">Bancadas</h4><table class="tbl ll-tab"><thead><tr><th>Partido</th><th>Cadeiras</th><th>%</th></tr></thead><tbody>${P.slice().sort((a, b) => b.c - a.c).map(p => `<tr data-p="${E(p.p)}" tabindex="0"><td><i class="pdot" style="background:${U().corPartido(p.p)}"></i>${E(p.p)}</td><td><b>${p.c}</b></td><td>${Math.round(p.c / xs.length * 100)}%</td></tr>`).join('')}</tbody></table>
+        <p class="sm">Maioria simples: <b>${Math.floor(xs.length / 2) + 1}</b> · dois terços: <b>${Math.ceil(xs.length * 2 / 3)}</b> · três quintos: <b>${Math.ceil(xs.length * 3 / 5)}</b></p></div></div>
+      <div class="card"><div class="filters ll-f"><h4 class="xh4" style="margin:0">Parlamentares <small class="muted ll-n"></small></h4><input type="search" class="ll-q" placeholder="Filtrar por nome ou partido" aria-label="Filtrar parlamentares"><button type="button" class="hbtn line sm ll-x">Limpar destaque</button></div><div class="ll-nomes"></div></div>`;
+    box.querySelectorAll('.ll-tab tr[data-p]').forEach(tr => { const f = () => { foco = foco === tr.dataset.p ? '' : tr.dataset.p; desenha(); }; tr.addEventListener('click', f); tr.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+    box.querySelector('.ll-q').addEventListener('input', desenha);
+    box.querySelector('.ll-x').addEventListener('click', () => { foco = ''; box.querySelector('.ll-q').value = ''; desenha(); });
+    desenha();
+  }
+
+  /* secretariado: pastas e titulares lidos das páginas oficiais (monitor), semente verificada ou, na falta, o noticiário */
+  let SEC_SEM = null, SEC_PAG = null;
+  const secSemente = async () => SEC_SEM ||= await fetch('data/secretariados-semente.json').then(r => r.json()).catch(() => ({}));
+  const secPaginas = async () => SEC_PAG ||= await fetch('data/secretariados-paginas.json').then(r => r.json()).catch(() => ({}));
+  async function secretariadoLocal(box, X) {
+    const E = U().esc, id = X.id;
+    const [M, S, P] = await Promise.all([U().mon('secretariados').catch(() => null), secSemente(), secPaginas()]);
+    let R = M?.recortes?.[id], origem = 'monitor';
+    if (!R?.pastas?.length) { if (S?.recortes?.[id]) { R = { ...S.recortes[id], trocas: R?.trocas || [] }; origem = 'semente'; } }
+    const est = X.tipo === 'estado', chefe = `<p class="sm"><b>${est ? 'Governador(a) em exercício' : 'Prefeito(a)'}:</b> ${E(est ? (X.chefe2022 || X.chefe || '—') : (X.chefe || '—'))}${est && X.chefe2022 && X.chefe2022 !== X.chefe ? ` <small class="muted">(eleito em 2022; pode ter havido substituição)</small> · <b>eleito(a) para 2027:</b> ${E(X.chefe || '—')}` : ''}</p>`;
+    const noticiado = (X.secretariado || []).slice(0, 15);
+    const tabNot = noticiado.length ? `<table class="tbl stack"><thead><tr><th>Pasta</th><th>Nome</th><th>Menções</th></tr></thead><tbody>${noticiado.map(s => `<tr><td>${E(s.pasta)}</td><td><a href="${E(s.ultima?.url || '#')}" target="_blank" rel="noopener">${E(s.nome)}</a> <span class="badge mute">a confirmar</span></td><td>${s.mencoes}</td></tr>`).join('')}</tbody></table>` : '<p class="muted sm">Nenhum nome identificado com segurança no noticiário recente.</p>';
+    if (!R?.pastas?.length) {
+      const pag = R?.fonte || P?.[id];
+      box.innerHTML = `${chefe}<div class="sc-vazio"><p><b>A lista oficial de pastas e titulares deste ${est ? 'governo' : 'município'} ainda não tem leitura automática.</b> ${pag ? `Consulte a <a href="${E(pag)}" target="_blank" rel="noopener">página oficial</a>.` : 'O site oficial não publica a equipe num formato que o SIEC consiga ler.'}${R?.erro ? ` <small class="muted">Última tentativa: ${E(R.erro)}.</small>` : ''}</p></div>
+        <h4 class="xh4">Secretários citados no noticiário</h4>${tabNot}<p class="muted sm">Extração automática de nomes e pastas nos títulos das notícias; confira na fonte antes de citar.</p>`;
+      return;
+    }
+    const ps = R.pastas.slice().sort((a, b) => (/^vice/i.test(b.pasta) - /^vice/i.test(a.pasta)) || a.pasta.localeCompare(b.pasta));
+    const quando = R.lidoEm ? new Date(R.lidoEm).toLocaleDateString('pt-BR') : '';
+    box.innerHTML = `${chefe}
+      <div class="stats sc-st"><div class="st">${icon('users', 'si')}<b>${ps.length}</b><span>pastas com titular identificado</span><small>${origem === 'semente' ? 'conferido manualmente' : 'leitura automática'}</small></div><div class="st">${icon('clock', 'si')}<b>${ps.filter(p => p.interino).length}</b><span>interinos ou em exercício</span><small>segundo a página oficial</small></div><div class="st">${icon('swap', 'si')}<b>${(R.trocas || []).length}</b><span>trocas detectadas</span><small>entre leituras do SIEC</small></div></div>
+      <div class="filters"><input type="search" class="sc-q" placeholder="Filtrar por pasta ou nome" aria-label="Filtrar secretariado"></div>
+      <div class="sc-grid">${ps.map(p => `<div class="sc-c" data-q="${E(norm(p.pasta + ' ' + p.titular))}"><span class="sc-p">${E(p.pasta)}</span><b class="sc-n">${E(p.titular)}</b>${p.interino ? '<span class="badge mute">em exercício</span>' : ''}${p.url && p.url !== R.fonte ? `<a class="sc-l sm" href="${E(p.url)}" target="_blank" rel="noopener">página da pasta</a>` : ''}</div>`).join('')}</div>
+      ${(R.trocas || []).length ? `<h4 class="xh4">Trocas detectadas</h4><ul class="sc-tr">${R.trocas.slice(0, 12).map(t => `<li><small class="muted">${new Date(t.data).toLocaleDateString('pt-BR')}</small> ${E(t.pasta)}: sai <b>${E(t.saiu)}</b>, entra <b>${E(t.entrou)}</b></li>`).join('')}</ul>` : ''}
+      <p class="muted sm">Fonte: <a href="${E(R.fonte)}" target="_blank" rel="noopener">${E(R.nomeFonte || 'página oficial')}</a>, lida em ${quando}${R.falhaEm ? ` · a leitura mais recente falhou (${E(R.erro || '')}); mantida a anterior` : ''}. ${est ? 'Os governos eleitos em 2026 tomam posse em 1º/1/2027; até lá, nomes anunciados pelo governador eleito aparecem no noticiário abaixo.' : ''}</p>
+      <details><summary class="sm"><b>Secretários citados no noticiário</b> <small class="muted">${noticiado.length}</small></summary>${tabNot}</details>`;
+    const q = box.querySelector('.sc-q'); q.addEventListener('input', () => { const v = norm(q.value); box.querySelectorAll('.sc-c').forEach(c => { c.hidden = v && !c.dataset.q.includes(v); }); });
+  }
   async function monitorLocal(el, id) {
     el.innerHTML = '<p class="muted">Carregando o monitoramento…</p>';
     const [L, X] = await Promise.all([legislativos(), U().mon(`local-${id}`)]);
@@ -74,16 +131,24 @@
         <div class="card"><h3>Secretariado citado no noticiário</h3>${X.secretariado?.length ? `<table class="tbl stack"><thead><tr><th>Pasta</th><th>Nome</th><th>Menções</th></tr></thead><tbody>${X.secretariado.slice(0, 15).map(s => `<tr><td>${U().esc(s.pasta)}</td><td><a href="${U().esc(s.ultima?.url || '#')}" target="_blank" rel="noopener">${U().esc(s.nome)}</a></td><td>${s.mencoes}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Nenhum secretário identificado com segurança no noticiário recente.</p>'}
           <p class="muted sm">Extração automática de nomes e pastas nos títulos das notícias; confira na fonte antes de citar.</p></div>
       </div>
+      <h2>Secretariado: pastas e titulares</h2>
+      <div class="card" id="scBox"><p class="muted">Carregando o secretariado…</p></div>
       <h2>${U().esc(X.casa)}</h2>
-      <div class="card"><h3>Composição eleita</h3>${comp}<p class="muted sm">Fonte: TSE. Trocas de partido e posses de suplentes depois da eleição não aparecem aqui.</p></div>
+      ${est ? `<div class="seg" id="llS" role="tablist"><button class="on" data-v="atual">Legislatura atual (eleita em 2022)</button><button data-v="eleita2026">Eleita em 2026 (posse em fevereiro de 2027)</button></div>` : ''}
+      <div id="llBox"></div>
+      <details class="card"><summary><b>Composição eleita em barras</b> <small class="muted">visão resumida</small></summary>${comp}</details>
+      <p class="muted sm">Fonte: TSE (candidatos eleitos${est ? ' em 2022 e 2026' : ' em 2024'}). Trocas de partido, licenças e posses de suplentes depois da eleição não aparecem aqui.</p>
       <div class="card"><h3>Notícias do Legislativo</h3>${lista(X.legislativo.slice(0, 40), 'Sem notícias recentes.', 8)}</div>
       <p class="src">Fontes: Google Notícias (agências oficiais e imprensa, busca por recorte), ${est ? 'decretos noticiados' : 'Querido Diário'} e TSE. Sessões e votações das casas legislativas locais não são monitoradas.</p>`;
     const mais = raiz => raiz.querySelectorAll('.ml-mais').forEach(b => b.addEventListener('click', () => { b.previousElementSibling.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); }));
     const pinta = f => { const c = el.querySelector('#mlL'); c.innerHTML = lista(X.itens.filter(x => !f || x.tipo === f).slice(0, 80), 'Nada desse tipo no período.'); mais(c); };
+    secretariadoLocal(el.querySelector('#scBox'), { ...X, id });
+    { const LA = est ? (L?.assembleias?.[X.uf] || {}) : null, box = el.querySelector('#llBox'); const mostra = k => legLocal(box, est ? LA[k] : (L?.camaras?.[String(X.ibge)] || []), est && k === 'eleita2026' ? 'Eleitos em 2026' : ''); mostra('atual');
+      el.querySelectorAll('#llS button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('#llS button').forEach(x => x.classList.toggle('on', x === b)); mostra(b.dataset.v); })); }
     el.querySelectorAll('#mlF button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('#mlF button').forEach(x => x.classList.toggle('on', x === b)); pinta(b.dataset.v); }));
     pinta(''); mais(el); U().dicas(el);
   }
-  const abasLocal = (uf, ativa, capNome, capIbge) => `<div class="seg ml-abas" role="tablist"><a role="tab" class="${ativa === 'ficha' ? 'on' : ''}" href="#estados/${uf}">${icon('map')} Ficha do estado</a><a role="tab" class="${ativa === 'gov' ? 'on' : ''}" href="#estados/${uf}~gov">${icon('landmark')} Governo e ${uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'}</a>${capNome ? `<a role="tab" class="${ativa === 'cap' ? 'on' : ''}" href="#estados/${uf}~cap">${icon('pin')} Prefeitura e Câmara de ${U().esc(capNome)}</a>` : ''}</div>`;
+  const abasLocal = (uf, ativa, capNome, capIbge) => `<div class="seg ml-abas" role="tablist"><a role="tab" class="${ativa === 'ficha' ? 'on' : ''}" href="#estados/${uf}">${icon('map')} Ficha do estado</a><a role="tab" class="${ativa === 'gov' ? 'on' : ''}" href="#estados/${uf}~gov">${icon('landmark')} Governo e ${uf === 'DF' ? 'Câmara Legislativa' : 'Assembleia'}</a>${capNome ? `<a role="tab" class="${ativa === 'cap' ? 'on' : ''}" href="#estados/${uf}~cap">${icon('pin')} Prefeitura e Câmara de ${U().esc(capNome)}</a>` : ''}<a role="tab" href="#mapa/${uf}">${icon('vote')} Eleição de 2026</a></div>`;
 
   /* ======================= ESTADOS ======================= */
   async function viewEstados(arg) {

@@ -101,7 +101,7 @@ export function createApp({ monitor = null, integracao = null } = {}) {
     if (Date.now() - ultimoPedido < 60e3) return res.status(429).json({ error: 'Aguarde um minuto entre atualizações manuais' });
     ultimoPedido = Date.now();
     if (req.query.quais === 'ia') { monitor.briefing(true).catch(() => {}); return res.status(202).json({ ok: true, mensagem: 'Briefing iniciado' }); }
-    const quais = String(req.query.quais || '').split(',').filter(x => ['falas', 'atos', 'agenda', 'composicao', 'ministerios', 'votacoes', 'locais'].includes(x));
+    const quais = String(req.query.quais || '').split(',').filter(x => ['falas', 'atos', 'agenda', 'composicao', 'ministerios', 'votacoes', 'locais', 'secretariados'].includes(x));
     monitor.executar(quais.length ? quais : ['falas', 'agenda', 'atos']).catch(() => {});
     res.status(202).json({ ok: true, mensagem: 'Coleta iniciada' });
   });
