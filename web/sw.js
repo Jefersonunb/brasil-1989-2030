@@ -6,12 +6,10 @@ const SHELL = 'shell-' + BUILD;
 const RUNTIME = 'runtime-' + BUILD;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'assets/style.css?v=17', 'assets/app.js?v=15', 'assets/monitor.js?v=9', 'assets/analises.js?v=2', 'assets/extras.js?v=3', 'assets/territorios.js?v=3', 'assets/eleicoes-uf.js?v=1', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=2',
+  'assets/style.css?v=18', 'assets/app.js?v=16', 'assets/monitor.js?v=9', 'assets/analises.js?v=2', 'assets/extras.js?v=3', 'assets/territorios.js?v=4', 'assets/eleicoes-uf.js?v=1', 'assets/ui.js?v=1', 'assets/runtime.js?v=1', 'assets/pwa.js?v=2',
   'data/data.js', 'data/manual.js',
-  'assets/icons/siec-icon-192.png', 'assets/icons/siec-icon-512.png', 'assets/icons/siec-favicon-32.png',
-  'assets/fonts/archivo-latin-700-normal.woff2', 'assets/fonts/archivo-latin-800-normal.woff2',
-  'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2',
-  'assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-700-italic.woff2',
+  'assets/fonts/ibm-plex-sans-latin-400-normal.woff2', 'assets/fonts/ibm-plex-sans-latin-500-normal.woff2', 'assets/fonts/ibm-plex-sans-latin-600-normal.woff2', 'assets/fonts/ibm-plex-sans-latin-700-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-400-normal.woff2', 'assets/fonts/ibm-plex-mono-latin-500-normal.woff2',
+  'assets/icons/siec-icon-192.png', 'assets/icons/siec-mark.png', 'assets/icons/siec-icon-512.png', 'assets/icons/siec-favicon-32.png',
 ];
 
 self.addEventListener('install', (e) => {

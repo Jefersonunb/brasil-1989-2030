@@ -237,7 +237,7 @@
       const sc = (W - lab - 84) / (maxNeg + maxPos), mid = lab + 40 + maxNeg * sc;
       let y = 0, out = '';
       rows.forEach(r => {
-        if (r.h) { out += `<text x="10" y="${y + 18}" font-family="Barlow" font-weight="700" font-size="14" fill="${GREEN}">${r.h.toUpperCase()}</text>`; y += rh; return; }
+        if (r.h) { out += `<text x="10" y="${y + 18}" font-family="IBM Plex Sans" font-weight="700" font-size="14" fill="${GREEN}">${r.h.toUpperCase()}</text>`; y += rh; return; }
         const m = r.a - r.b, tipH = `<b>${r.n}</b><br>Lula ${nf(r.a, 1)}% · Flávio ${nf(r.b, 1)}%<br>Vantagem: ${m > 0 ? '+' : ''}${nf(m, 1)}`;
         if (vis === 'margem') {
           const w = Math.abs(m) * sc, x = m >= 0 ? mid : mid - w;
@@ -350,7 +350,7 @@
       const a1 = a0 + R[k] / tot * 2 * Math.PI, r = 90, cx = 120, cy = 110, large = a1 - a0 > Math.PI ? 1 : 0;
       arcs += `<path d="M${cx + r * Math.cos(a0)},${cy + r * Math.sin(a0)} A${r},${r} 0 ${large} 1 ${cx + r * Math.cos(a1)},${cy + r * Math.sin(a1)}" fill="none" stroke="${c}" stroke-width="34" data-tip="${k}: ${nf(R[k], 1)}%" tabindex="0"/>`; a0 = a1;
     });
-    document.getElementById('pie').innerHTML = `<svg viewBox="0 0 240 220" style="max-width:280px" role="img" aria-label="Poder por rede">${arcs}<text x="120" y="116" text-anchor="middle" font-family="Barlow" font-weight="800" font-size="22" fill="${css('--navy')}">16 atores</text></svg>`;
+    document.getElementById('pie').innerHTML = `<svg viewBox="0 0 240 220" style="max-width:280px" role="img" aria-label="Poder por rede">${arcs}<text x="120" y="116" text-anchor="middle" font-family="IBM Plex Sans" font-weight="800" font-size="22" fill="${css('--navy')}">16 atores</text></svg>`;
     bindTips(document.getElementById('pie'));
     document.querySelectorAll('#rede button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#rede button').forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.v); }));
     draw(''); sortable(app);
@@ -403,7 +403,7 @@
     // label placement: avoid other labels and the dots
     const placed = pts.map(p => ({ x0: p.x - 8, x1: p.x + 8, y: Y(p.i) - 8, h: 16, dot: p }));
     pts.slice().sort((a, b) => a.y - b.y).forEach(p => {
-      const mctx = (placeLabels.c = placeLabels.c || document.createElement('canvas').getContext('2d')); mctx.font = `${p.c ? 700 : 400} ${fs}px Barlow, sans-serif`;
+      const mctx = (placeLabels.c = placeLabels.c || document.createElement('canvas').getContext('2d')); mctx.font = `${p.c ? 700 : 400} ${fs}px "IBM Plex Sans", sans-serif`;
       let lines = [p.n], w = mctx.measureText(p.n).width;
       if (!p.left && p.x + 10 + w > W - 4) p.left = true; if (p.left && p.x - 10 - w < 2) { p.left = p.x > W / 2;
         const ws = p.n.split(' '), h = Math.ceil(ws.length / 2); lines = [ws.slice(0, h).join(' '), ws.slice(h).join(' ')]; w = Math.max(...lines.map(l => mctx.measureText(l).width)); }
@@ -460,10 +460,10 @@
     document.querySelectorAll('#tf button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#tf button').forEach(x => x.classList.toggle('on', x === b)); drawT(b.dataset.v); }));
     drawT('');
     quad(document.getElementById('gp'), G.cenarios, 'Apoio dos EUA: do retórico ao institucional', 'Adesão da direita doméstica: de baixa a alta',
-      c => `<b style="font-family:Barlow;font-size:19px;color:var(--navy)">${c.id} · ${esc(c.nome)}</b> <span class="pill">${esc(c.prob)}</span><p style="margin:6px 0 0">${esc(c.descricao)}</p><p style="margin:6px 0 0"><b>Sinais:</b> ${esc(c.sinais)}</p><p style="margin:6px 0 0"><b>Resposta:</b> ${esc(c.resposta)}</p>`,
+      c => `<b style="font-family:'IBM Plex Sans';font-size:19px;color:var(--navy)">${c.id} · ${esc(c.nome)}</b> <span class="pill">${esc(c.prob)}</span><p style="margin:6px 0 0">${esc(c.descricao)}</p><p style="margin:6px 0 0"><b>Sinais:</b> ${esc(c.sinais)}</p><p style="margin:6px 0 0"><b>Resposta:</b> ${esc(c.resposta)}</p>`,
       { '00': ['var(--lgreen)', GREEN], '10': ['var(--lblue)', NAVY], '01': ['var(--pale)', GOLD], '11': ['#F9E4E4', '#B4232A'] });
     quad(document.getElementById('og'), G.ordem, 'Distribuição de poder: de multipolar a concentrada', 'Cooperação entre grandes potências: de baixa a alta',
-      o => `<b style="font-family:Barlow;font-size:19px;color:var(--navy)">${esc(o.nome)}</b><p style="margin:6px 0 0">${esc(o.descricao)}</p><p style="margin:6px 0 0"><b>Para o Brasil:</b> ${esc(o.brasil)}.</p>`,
+      o => `<b style="font-family:'IBM Plex Sans';font-size:19px;color:var(--navy)">${esc(o.nome)}</b><p style="margin:6px 0 0">${esc(o.descricao)}</p><p style="margin:6px 0 0"><b>Para o Brasil:</b> ${esc(o.brasil)}.</p>`,
       { '00': ['#F9E4E4', '#B4232A'], '10': ['var(--pale)', GOLD], '01': ['var(--lgreen)', GREEN], '11': ['var(--lblue)', NAVY] });
     sectionTabs(document.getElementById('gs'), G.secoesGeo, 'geopolitica', arg);
   };
@@ -550,7 +550,7 @@
     function pick(i) {
       mx.querySelectorAll('tbody tr').forEach(r => r.classList.toggle('sel', +r.dataset.i === i));
       const row = C.eixosTabela.rows[i], hd = C.eixosTabela.header;
-      mxd.innerHTML = `<b style="font-family:Barlow;font-size:18px;color:var(--navy)">${esc(row[0])}</b> <span class="pill">Seção ${esc(row[1])}</span>${[2, 3, 4].map(k => `<p style="margin:6px 0 0"><b>${esc(hd[k])}:</b> ${md(row[k])}</p>`).join('')}`;
+      mxd.innerHTML = `<b style="font-family:'IBM Plex Sans';font-size:18px;color:var(--navy)">${esc(row[0])}</b> <span class="pill">Seção ${esc(row[1])}</span>${[2, 3, 4].map(k => `<p style="margin:6px 0 0"><b>${esc(hd[k])}:</b> ${md(row[k])}</p>`).join('')}`;
     }
     mx.querySelectorAll('tbody tr').forEach(r => { r.addEventListener('click', () => pick(+r.dataset.i)); r.addEventListener('keydown', e => { if (e.key === 'Enter') pick(+r.dataset.i); }); });
     pick(3);
@@ -564,10 +564,10 @@
       bindTips(app); sortable(app); return;
     }
     const CW = cw(cy, 300), CH = 430, R = CH / 2 - 42, cx0 = CW / 2, cy0 = CH / 2;
-    let cg = `<circle cx="${cx0}" cy="${cy0}" r="${R}" fill="none" stroke="${GREEN}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${cx0}" cy="${cy0}" r="${small() ? 40 : 48}" fill="${css('--navy')}"/><text x="${cx0}" y="${cy0 - 4}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">Inteligência</text><text x="${cx0}" y="${cy0 + 14}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">territorial</text>`;
+    let cg = `<circle cx="${cx0}" cy="${cy0}" r="${R}" fill="none" stroke="${GREEN}" stroke-width="3" stroke-dasharray="6 5"/><circle cx="${cx0}" cy="${cy0}" r="${small() ? 40 : 48}" fill="${css('--navy')}"/><text x="${cx0}" y="${cy0 - 4}" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">Inteligência</text><text x="${cx0}" y="${cy0 + 14}" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="${small() ? 13 : 15}" fill="#fff">territorial</text>`;
     steps.forEach((s, k) => {
       const a = (-90 + k * 72) * Math.PI / 180, x = cx0 + R * Math.cos(a), y = cy0 + R * Math.sin(a), bw = 180, bh = 42;
-      cg += `<g class="cstep" data-k="${k}" tabindex="0" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${k === 4 ? '#FFF6C7' : k === 0 ? '#E5F4E9' : '#E7EEF8'}" stroke="${k === 4 ? GOLD : k === 0 ? GREEN : NAVY}" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="${small() ? 12 : 14}" fill="#002776">${k + 1} · ${s[0]}</text></g>`;
+      cg += `<g class="cstep" data-k="${k}" tabindex="0" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="8" fill="${k === 4 ? '#FFF6C7' : k === 0 ? '#E5F4E9' : '#E7EEF8'}" stroke="${k === 4 ? GOLD : k === 0 ? GREEN : NAVY}" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="IBM Plex Sans" font-weight="700" font-size="${small() ? 12 : 14}" fill="#002776">${k + 1} · ${s[0]}</text></g>`;
     });
     cy.innerHTML = `<svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Ciclo da inteligência cooperativa">${cg}</svg>`;
     const cyd = document.getElementById('cyd');
