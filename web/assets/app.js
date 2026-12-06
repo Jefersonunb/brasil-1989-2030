@@ -76,7 +76,7 @@
     ['Territórios', 'roxo', [['estados', 'map', 'Estados', 'Governo estadual, eleição, bancada no Congresso e como ela vota, prefeituras'], ['municipios', 'pin', 'Municípios', 'Prefeitura e Câmara Municipal eleitas, população e contexto do estado']]],
     ['Governo federal · ao vivo', 'verde', [['falas', 'mic', 'Discursos e eventos', 'Falas do presidente e dos ministros, com tendências, janelas, questões sensíveis e parcerias'], ['ministerios', 'landmark', 'Ministérios', 'Titulares, secretários-executivos e os ministros anunciados para 2027'], ['atos', 'scroll', 'Atos normativos', 'Decretos, medidas provisórias, portarias e instruções normativas']]],
     ['Congresso Nacional', 'laranja', [['congresso', 'seats', 'Composição de forças', 'Plenários da Câmara e do Senado, cadeira a cadeira, e a calculadora de coalizão'], ['composicao', 'swap', 'Composição e mudanças', 'Trocas de partido e revezamento entre titulares e suplentes'], ['votacoes', 'vote', 'Votações nominais', 'Como cada deputado e senador votou, com governismo, fidelidade e presença'], ['legislativo', 'calendar', 'Sessões e tramitação', 'Plenários, comissões, pautas, votações e projetos em tramitação']]],
-    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise']]],
+    ['Análise de conjuntura', 'agua', [['historia', 'chart', 'Série histórica', 'O PT nas urnas de 1989 a 2026'], ['atores', 'network', 'Atores e poder', 'Índice de Poder Estratégico e redes'], ['foresight', 'radar', 'Conjuntura e foresight', 'Forças motrizes, sinais e monitor de cenários'], ['geopolitica', 'globe', 'Geopolítica e soberania', 'Doutrina Monroe, pressão dos EUA e o "governo paralelo"'], ['teoria', 'layers', 'Estado, plataformas e método', 'Patrimonialismo, clientelismo, plataformas e ferramentas de análise'], ['nota', 'file', 'Nota técnica', 'Critérios, fórmulas e fontes das subseções de Análise']]],
     ['Estratégia', 'ocre', [['politicas', 'clipboard', 'Políticas públicas', 'As sete políticas prioritárias em detalhe'], ['metas', 'target', 'Metas e riscos', 'Indicadores 2028–2030 e matriz de riscos'], ['ctis', 'hex', 'CTIS e PICAPS', 'Inteligência cooperativa territorial no plano']]],
     ['Eleições', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
   ];
@@ -474,6 +474,8 @@
       <div id="ts"></div>`;
     sectionTabs(document.getElementById('ts'), D.geo.secoesTeoria, 'teoria', arg);
   };
+
+  views.nota = () => window.SIEC_NOTA?.render(app);
 
   views.politicas = (arg) => {
     const P = D.politicas; let cur = P.find(p => p.id === arg) || P[0];

@@ -1229,3 +1229,20 @@ h2{margin:28px 0 10px}
 :root[data-theme="dark"] .xlegenda .tr-al{background:#2F6699} :root[data-theme="dark"] .xlegenda .tr-op{background:#283548}
 .top{background-position:right center,0 0}
 .subnav a{font-weight:500}.subnav a.on{color:var(--navy);border-bottom-color:var(--marca);font-weight:600}:root[data-theme="dark"] .subnav a.on{border-bottom-color:var(--aco)}
+/* caixa de informação (cursor ou foco) */
+.ibox{position:fixed;z-index:1000;max-width:320px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--petroleo);border-radius:0 0 var(--raio-c) var(--raio-c);box-shadow:var(--sombra-forte);padding:10px 12px;font:400 13px/1.45 var(--sans);pointer-events:none;animation:ibox .12s ease-out}
+.ibox b{display:block;font-weight:600;font-size:13px;color:var(--navy);margin-bottom:3px}
+.ibox span{display:block;color:var(--ink-2)}
+.ibox.dir{border-top:1px solid var(--line);border-left:3px solid var(--petroleo);border-radius:0 var(--raio-c) var(--raio-c) 0}
+@keyframes ibox{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ibox{animation:none}}
+/* nota técnica */
+.nt-sum ol{columns:2 260px;margin:6px 0 0;padding-left:20px}.nt-sum li{margin:4px 0}
+.nt-sec{scroll-margin-top:80px}
+.nt-sec h2{display:flex;align-items:center;gap:10px}
+.nt-n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:var(--raio-c);background:var(--marca);color:#fff;font:500 14px var(--mono)}
+.nt-ir{margin:-4px 0 10px;font-size:14px}
+.nt-c h3{margin:0 0 8px;font-size:16px}
+.nt-c ul{margin:6px 0;padding-left:20px}.nt-c li{margin:6px 0;line-height:1.5}
+.nt-tab td:first-child{font-weight:500;min-width:180px}
+.nt-tab td{vertical-align:top}
