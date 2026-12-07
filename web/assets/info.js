@@ -63,6 +63,9 @@
     // territórios
     'ficha do estado': 'Mostra a ficha do estado: eleição de 2026, bancada no Congresso, como ela vota e prefeituras.',
     'governo e assembleia': 'Mostra o monitoramento do governo estadual (falas, agenda, atos, alertas), o secretariado e a Assembleia Legislativa por partido.',
+    'governo': 'Mostra o monitoramento do governo estadual: falas, agenda, notícias, atos, secretariado e, ao final, os alertas.',
+    'assembleia': 'Mostra a Assembleia Legislativa: plenário cadeira a cadeira por partido, bancadas, lista de deputados e notícias do Legislativo.',
+    'camara legislativa': 'Mostra a Câmara Legislativa do DF: plenário cadeira a cadeira por partido, bancadas, lista de distritais e notícias do Legislativo.',
     'eleicao de 2026': 'Abre o mapa e os resultados da eleição de 2026 neste estado, município por município.',
     'painel do estado': 'Volta ao painel do estado em Territórios.',
     'mapa e resultados': 'Mostra o mapa municipal e os resultados de presidente, governador e Senado, a força dos partidos e a mudança desde 2022.',

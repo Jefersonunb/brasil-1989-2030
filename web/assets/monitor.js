@@ -85,15 +85,18 @@
     const pos = p => { const k = chave(p.p), b = p.bloco || blocoDe(p.p); if (b === 'Esquerda') return [0, ORDEM_ESQ.indexOf(k) < 0 ? 50 : ORDEM_ESQ.indexOf(k)]; if (b === 'Direita ideológica') return [2, ORDEM_DIR.indexOf(k) < 0 ? 0 : ORDEM_DIR.indexOf(k)]; if (b === 'Sem partido') return [3, 0]; return [1, -p.c]; };
     return [...P].sort((a, b) => { const x = pos(a), y = pos(b); return x[0] - y[0] || x[1] - y[1]; });
   }
-  function plenario(cadeiras, { largura = 620, centro = '', sub = '' } = {}) {
+  function plenario(cadeiras, { largura = 620, centro = '', sub = '', raioMax = 0 } = {}) {
     const N = cadeiras.length; if (!N) return '';
     const R = Math.max(3, Math.round(Math.sqrt(N / 4.3))), r0 = 0.44;
     const raios = Array.from({ length: R }, (_, i) => r0 + (1 - r0) * i / (R - 1)), soma = raios.reduce((a, b) => a + b, 0);
     const n = raios.map(r => Math.floor(N * r / soma)); let falta = N - n.reduce((a, b) => a + b, 0); for (let i = R - 1; falta > 0; i = (i - 1 + R) % R, falta--) n[i]++;
     const pos = []; raios.forEach((r, i) => { for (let j = 0; j < n[i]; j++) pos.push({ r, a: n[i] > 1 ? Math.PI * (1 - j / (n[i] - 1)) : Math.PI / 2 }); });
     pos.sort((p, q) => q.a - p.a || p.r - q.r);
-    const pad = 14, Rpx = largura / 2 - pad, cx = largura / 2, cy = Rpx + pad, alt = cy + pad + 6;
-    const dot = Math.min(Rpx * (1 - r0) / (R - 1) * 0.42, Math.PI * r0 * Rpx / n[0] * 0.42);
+    const tam = Rp => Math.min(Rp * (1 - r0) / (R - 1) * 0.42, Math.PI * r0 * Rp / n[0] * 0.42);
+    // raioMax (opcional): limita o tamanho das cadeiras e abre margem para que nenhuma fique cortada
+    let pad = 14, dot = tam(largura / 2 - pad);
+    if (raioMax) { dot = Math.min(dot, raioMax); pad = Math.max(pad, Math.ceil(dot + 4)); dot = Math.min(tam(largura / 2 - pad), raioMax); }
+    const Rpx = largura / 2 - pad, cx = largura / 2, cy = Rpx + pad, alt = cy + pad + 6;
     const g = cadeiras.map((c, k) => { const p = pos[k], x = cx + p.r * Rpx * Math.cos(p.a), y = cy - p.r * Rpx * Math.sin(p.a); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dot.toFixed(2)}" fill="${c.cor}" class="${c.on === false ? 'off' : ''}${c.k !== undefined ? ' k' : ''}"${c.k !== undefined ? ` data-k="${esc(c.k)}"` : ''} data-tip="${esc(c.tip)}"/>`; }).join('');
     return `<svg class="plen" viewBox="0 0 ${largura} ${alt.toFixed(0)}" role="img" aria-label="Plenário com ${N} cadeiras">${g}
       <text x="${cx}" y="${cy - Rpx * r0 * 0.3}" text-anchor="middle" class="pl-n">${centro}</text><text x="${cx}" y="${cy - 4}" text-anchor="middle" class="pl-s">${sub}</text></svg>`;
