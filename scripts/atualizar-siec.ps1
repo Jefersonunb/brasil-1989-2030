@@ -23,6 +23,19 @@ if (-not (Test-Path $EnvFile)) {
   }
 }
 
+# tarefa agendada: "SIEC - atualizar" roda este script escondido (sem janela), por meio de um lançador VBScript
+$vbs = Join-Path $PSScriptRoot 'atualizar-siec-oculto.vbs'
+$conteudoVbs = 'CreateObject("WScript.Shell").Run "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""' + $PSCommandPath + '""", 0, False'
+if (-not (Test-Path $vbs) -or (Get-Content $vbs -Raw).Trim() -ne $conteudoVbs) { Set-Content -Path $vbs -Value $conteudoVbs -Encoding ASCII }
+$tarefa = "$(schtasks /Query /TN 'SIEC - atualizar' /XML 2> $null)"
+if (-not $tarefa -or $tarefa -notmatch 'wscript') {
+  # sem aspas internas: o PowerShell 5 as remove ao chamar programas externos (use uma pasta sem espaços, como C:\SIEC)
+  $cmd = "wscript.exe //B //Nologo $vbs"
+  schtasks /Create /TN 'SIEC - atualizar' /SC MINUTE /MO 15 /TR $cmd /F *> $null
+  if ($LASTEXITCODE -eq 0) { Registrar 'Tarefa agendada "SIEC - atualizar" configurada para rodar escondida (a cada 15 minutos).' }
+  else { Registrar 'Aviso: não foi possível reconfigurar a tarefa agendada.' }
+}
+
 docker info *> $null
 if ($LASTEXITCODE -ne 0) { Registrar 'Docker Desktop não está em execução; nada a fazer.'; exit 0 }
 
@@ -62,13 +75,5 @@ else {
   Registrar "SIEC atualizado para a versão $versao em http://localhost:$Porta"
 }
 
-# tarefa agendada: "SIEC - atualizar" aponta para este script; a antiga é removida
-schtasks /Query /TN 'SIEC - atualizar' *> $null
-if ($LASTEXITCODE -ne 0) {
-  # sem aspas internas: o PowerShell 5 as remove ao chamar programas externos (use uma pasta sem espaços, como C:\SIEC)
-  $cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath"
-  schtasks /Create /TN 'SIEC - atualizar' /SC MINUTE /MO 15 /TR $cmd /F *> $null
-  if ($LASTEXITCODE -eq 0) { Registrar 'Tarefa agendada "SIEC - atualizar" criada (a cada 15 minutos).' }
-}
 schtasks /Query /TN 'Sismografo - atualizar' *> $null
 if ($LASTEXITCODE -eq 0) { schtasks /Delete /TN 'Sismografo - atualizar' /F *> $null; Registrar 'Tarefa antiga "Sismografo - atualizar" removida.' }
