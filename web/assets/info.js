@@ -40,6 +40,7 @@
     mapa: 'Mapa do 2º turno de 2026 por estado, região e capital, com governadores eleitos; escolha um estado para ver o mapa por município.',
     perfil: 'Desempenho de Lula por sexo, renda, escolaridade, religião, raça e região; escolha um estado para a leitura territorial por município.',
     documentos: 'Biblioteca de documentos de referência para baixar em PDF ou Word.',
+    guia: 'Explica cada seção, subseção e função da aplicação e oferece um tour interativo que destaca as partes da tela.',
     busca: 'Busca única em estados, municípios, parlamentares e textos de referência.',
   };
 
@@ -51,11 +52,15 @@
     'escuro': 'Troca para o tema escuro, mais confortável em ambientes com pouca luz. A escolha fica salva.',
     'claro': 'Volta para o tema claro. A escolha fica salva.',
     'instalar': 'Instala o SIEC como aplicativo no computador ou no celular, com acesso direto e funcionamento sem internet para o que já foi carregado.',
+    'guia': 'Abre o guia de navegação: cada seção, subseção e função explicadas, com tour interativo.',
     'biblioteca': 'Abre a biblioteca de documentos de referência para baixar em PDF ou Word.',
     'recolher o menu': 'Recolhe o menu lateral para ganhar espaço; os ícones continuam visíveis. Clique de novo para expandir.',
     'expandir o menu': 'Expande o menu lateral com os nomes das subseções.',
     'abrir menu': 'Abre o menu com todas as seções e subseções.',
     'mais': 'Abre o menu completo com todas as seções.',
+    'fazer o tour': 'Inicia o tour interativo: cada parte da tela é destacada com uma explicação. Setas do teclado avançam e voltam; Esc sai.',
+    'abrir o guia': 'Abre o guia de navegação completo.',
+    'agora nao': 'Fecha este convite; o tour continua disponível no Guia de navegação.',
     'sobre esta tela': 'Mostra ou esconde a explicação desta tela: o que ela apresenta, de onde vêm os dados e como ler. A preferência fica salva.',
     // atalhos da página inicial
     'analise do mes': 'Abre a edição mensal mais recente das análises de conjuntura.',
@@ -201,7 +206,7 @@
     return null;
   }
 
-  const SEL = ['.sidebar .nav-g', '.sidebar a[href^="#"]', '.side-min', '.menu-btn', '.brand', '.tools .tool', '.top-docs', '.top-install', '.tabbar a', '.tb-menu',
+  const SEL = ['.sidebar .nav-g', '.sidebar a[href^="#"]', '.side-min', '.menu-btn', '.brand', '.tools .tool', '.top-docs', '.tour-convite .hbtn', '.top-install', '.tabbar a', '.tb-menu',
     '#app .ph-info', '#app .seg button', '#app .seg a', '#app .subnav a', '#app [role=tab]', '#app .pol-tabs button', '#app .ml-abas a', '#app .hbtn', '#app .btn', '#app .chip', '#app select', '#app input[type=search]', '#app input[type=text]', '#app input[type=range]', '#app input[type=checkbox]', '#app summary', '#app th.sortable', '#app .qc', '#app button.st', '#app .xg-mais', '#app .lnk'].join(',');
 
   function anotar(root = document) {
@@ -232,13 +237,24 @@
   }
   function esconde() { clearTimeout(timer); timer = null; if (alvo) alvo.removeAttribute('aria-describedby'); alvo = null; box.hidden = true; }
   const achar = e => e.target.closest?.('[data-info-ok]');
+  // a caixa abre ao parar o cursor sobre o item e fica aberta enquanto o cursor estiver sobre o item ou sobre a própria caixa
+  let fechar = null;
+  const agendaFechar = () => { clearTimeout(fechar); fechar = setTimeout(esconde, 220); };
+  const cancelaFechar = () => { clearTimeout(fechar); fechar = null; };
   if (podeHover) {
-    document.addEventListener('mouseover', e => { const el = achar(e); if (el === alvo) return; esconde(); if (!el) return; alvo = el; timer = setTimeout(() => mostra(el), 450); });
-    document.addEventListener('mouseleave', esconde);
+    document.addEventListener('mouseover', e => {
+      if (box.contains(e.target)) { cancelaFechar(); return; }
+      const el = achar(e);
+      if (el && el === alvo) { cancelaFechar(); return; }
+      if (!el) { if (alvo) agendaFechar(); return; }
+      cancelaFechar(); esconde(); alvo = el; timer = setTimeout(() => mostra(el), 280);
+    });
+    box.addEventListener('mouseleave', agendaFechar);
+    document.documentElement.addEventListener('mouseleave', esconde);
   }
   document.addEventListener('focusin', e => { const el = achar(e); if (!el || !el.matches(':focus-visible')) return; esconde(); alvo = el; mostra(el); });
   document.addEventListener('focusout', esconde);
-  ['scroll', 'click', 'keydown'].forEach(ev => addEventListener(ev, e => { if (ev === 'keydown' && e.key !== 'Escape' && alvo?.matches(':focus-visible')) return; esconde(); }, true));
+  ['scroll', 'click', 'keydown'].forEach(ev => addEventListener(ev, e => { if (box.contains(e.target)) return; if (ev === 'keydown' && e.key !== 'Escape' && alvo?.matches(':focus-visible')) return; esconde(); }, true));
 
   const iniciar = () => { anotar(document); const app = document.getElementById('app'); if (app) new MutationObserver(() => anotar(app)).observe(app, { childList: true, subtree: true }); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', iniciar) : iniciar();

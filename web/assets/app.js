@@ -81,7 +81,7 @@
     ['Eleições', 'anil', [['mapa', 'map', 'Mapa do 2º turno', 'Estados, regiões, capitais e governadores eleitos'], ['perfil', 'users', 'Perfil do voto', 'Desempenho de Lula por sexo, renda, religião, raça e região'], ['documentos', 'file', 'Documentos', 'O manual completo em PDF e em Word']]],
   ];
   const MODINFO = {}; MODS.forEach(([g, c, it]) => it.forEach(([h, i, t, s]) => { MODINFO[h] = { i, t, s, c, g }; }));
-  Object.assign(MODINFO, { documentos: { i: 'file', t: 'Biblioteca', s: 'Documentos de referência em PDF e Word', c: 'anil', g: 'Eleições' }, busca: { i: 'search', t: 'Buscar', s: 'Estados, municípios e textos de referência', c: 'anil', g: 'Consulta' } });
+  Object.assign(MODINFO, { documentos: { i: 'file', t: 'Biblioteca', s: 'Documentos de referência em PDF e Word', c: 'anil', g: 'Eleições' }, busca: { i: 'search', t: 'Buscar', s: 'Estados, municípios e textos de referência', c: 'anil', g: 'Consulta' }, guia: { i: 'compass', t: 'Guia de navegação', s: 'Seções, subseções e funções explicadas, com tour interativo', c: 'anil', g: 'Apresentação' } });
   const icon = (n, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   function remember(v) {
@@ -476,6 +476,7 @@
   };
 
   views.nota = () => window.SIEC_NOTA?.render(app);
+  views.guia = () => window.SIEC_GUIA?.render(app);
 
   views.politicas = (arg) => {
     const P = D.politicas; let cur = P.find(p => p.id === arg) || P[0];

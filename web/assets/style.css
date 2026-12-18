@@ -1246,3 +1246,27 @@ h2{margin:28px 0 10px}
 .nt-c ul{margin:6px 0;padding-left:20px}.nt-c li{margin:6px 0;line-height:1.5}
 .nt-tab td:first-child{font-weight:500;min-width:180px}
 .nt-tab td{vertical-align:top}
+.ibox{pointer-events:auto;cursor:default}
+/* guia de navegação */
+.gu-tour{display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:3px solid var(--petroleo)!important;border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+.gu-tour h3{margin:0 0 4px}.gu-tour p{margin:0}
+.gu-sum ol{columns:2 240px;margin:6px 0 0;padding-left:20px}.gu-sum li{margin:4px 0}
+.gu-sec{scroll-margin-top:80px}
+.gu-sec h2{display:flex;align-items:center;gap:10px}
+.gu-ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:var(--raio-c);background:var(--marca);color:#fff}
+.gu-ic .i{width:18px;height:18px}
+.gu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gu-f{display:flex;gap:12px;align-items:flex-start;margin:0!important}.gu-f h3{margin:0 0 4px;font-size:15px}.gu-f p{margin:0;font-size:14px;color:var(--ink-2)}
+.gu-s .gu-sh{display:flex;justify-content:space-between;align-items:center;gap:12px}.gu-s h3{margin:0;font-size:16px}
+.gu-s p{margin:6px 0}.gu-h4{margin:10px 0 4px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gu-s ul{margin:0;padding-left:20px}.gu-s li{margin:4px 0;font-size:14.5px}
+/* tour */
+.tour{position:fixed;inset:0;z-index:1100}
+.tour-hl{position:fixed;border-radius:8px;box-shadow:0 0 0 9999px rgba(8,18,32,.62);outline:2px solid var(--petroleo);transition:all .2s ease;pointer-events:none}
+.tour-card{position:fixed;width:320px;max-width:calc(100vw - 24px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--petroleo);border-radius:0 0 var(--raio) var(--raio);box-shadow:var(--sombra-forte);padding:14px 16px}
+.tour-n{font:500 11px var(--mono);color:var(--muted)}.tour-card h3{margin:4px 0 6px;font-size:16px}.tour-card p{margin:0 0 12px;font-size:14px;color:var(--ink-2)}
+.tour-b{display:flex;gap:6px;align-items:center}.tour-b span{flex:1}
+.tour-convite{position:fixed;right:20px;bottom:20px;z-index:900;max-width:360px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--petroleo);border-radius:0 var(--raio) var(--raio) 0;box-shadow:var(--sombra-forte);padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tour-convite div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+@media (max-width:760px){.tour-convite{left:12px;right:12px;bottom:84px}.gu-tour{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.tour-hl{transition:none}}

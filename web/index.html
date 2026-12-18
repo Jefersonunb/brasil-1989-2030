@@ -16,7 +16,7 @@
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* tema e tamanho do texto antes da pintura, para não piscar */try{var t=localStorage.getItem('tema'),f=localStorage.getItem('fonte');if(t)document.documentElement.dataset.theme=t;if(f)document.documentElement.dataset.fs=f;if(localStorage.getItem('menu')==='recolhido')document.documentElement.classList.add('nav-min')}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
@@ -51,7 +51,7 @@
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
 <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
-<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </defs></svg>
 <header class="top">
@@ -65,6 +65,7 @@
     <button type="button" class="tool" id="fsBtn" title="Aumentar o tamanho do texto" aria-label="Tamanho do texto"><b>A+</b></button>
     <button type="button" class="tool" id="themeBtn" title="Alternar tema claro e escuro"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span>Escuro</span></button>
     <button type="button" class="tool top-install" id="installBtn" hidden title="Instalar como aplicativo neste computador ou celular"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span>Instalar</span></button>
+    <a href="#guia" class="tool tool-guia" title="Guia de navegação"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span>Guia</span></a>
     <a href="#documentos" class="top-docs"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span>Biblioteca</span></a>
   </nav>
 </header>
@@ -74,6 +75,7 @@
     <div class="side-head"><span>Menu</span><button type="button" class="side-min" id="navMin" title="Recolher o menu" aria-label="Recolher o menu"><svg class="i" aria-hidden="true"><use href="#i-collapse"/></svg></button></div>
     <div class="nav-g">Apresentação</div>
     <a href="#inicio" title="Início"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
+    <a href="#guia" title="Guia de navegação"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span>Guia de navegação</span></a>
     <div class="nav-g">Territórios</div>
     <a href="#estados" title="Estados"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span>Estados</span></a>
     <a href="#municipios" title="Municípios"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Municípios</span></a>
@@ -126,9 +128,10 @@
 <script src="assets/extras.js?v=3"></script>
 <script src="assets/analises.js?v=2"></script>
 <script src="assets/nota.js?v=1"></script>
-<script src="assets/app.js?v=17"></script>
+<script src="assets/guia.js?v=1"></script>
+<script src="assets/app.js?v=18"></script>
 <script src="assets/ui.js?v=1" defer></script>
-<script src="assets/info.js?v=2" defer></script>
+<script src="assets/info.js?v=3" defer></script>
 <script src="assets/runtime.js?v=1" defer></script>
 <script src="assets/pwa.js?v=2" defer></script>
 </body>
