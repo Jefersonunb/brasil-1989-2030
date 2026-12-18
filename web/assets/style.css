@@ -1270,3 +1270,21 @@ h2{margin:28px 0 10px}
 .tour-convite div{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 @media (max-width:760px){.tour-convite{left:12px;right:12px;bottom:84px}.gu-tour{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.tour-hl{transition:none}}
+/* guia detalhado */
+.gu-arv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:8px}
+.gu-col{background:var(--card);border:1px solid var(--line);border-radius:var(--raio);padding:10px;display:flex;flex-direction:column;gap:5px}
+.gu-col-h{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);text-decoration:none;margin-bottom:4px}
+.gu-col-h .gu-ic{width:26px;height:26px}.gu-col-h .gu-ic .i{width:15px;height:15px}
+.gu-no{display:block;padding:5px 8px;border:1px solid var(--line);border-radius:var(--raio-c);font-size:13px;color:var(--ink-2);text-decoration:none;background:var(--bg)}
+.gu-no:hover{border-color:var(--aco);color:var(--aco);background:var(--lblue)}
+.gu-lista a{margin:0 2px}
+.gu-s{scroll-margin-top:80px}
+.gu-serve{margin:8px 0 12px;font-size:15px}
+.gu-corpo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.gu-imgs{display:grid;gap:10px}.gu-imgs[data-n="5"],.gu-imgs[data-n="4"]{grid-template-columns:1fr 1fr}
+.gu-imgs[data-n="5"] figure:first-child{grid-column:1/-1}
+.gu-imgs figure{margin:0}.gu-imgs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--raio-c);background:var(--bg)}
+.gu-imgs a:hover img{border-color:var(--aco)}
+.gu-imgs figcaption{font-size:12px;color:var(--muted);margin-top:3px}
+.gu-txt .gu-h4:first-child{margin-top:0}
+@media (max-width:900px){.gu-corpo{grid-template-columns:1fr}}
