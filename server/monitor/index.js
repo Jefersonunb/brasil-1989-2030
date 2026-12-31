@@ -48,6 +48,8 @@ export class Monitor {
       if (log.atos) { await this.gravar('estado/atos.json', this.estado.atos); await this.gravar('atos.json', { atualizadoEm: new Date().toISOString(), itens: this.estado.atos.itens }); }
       if (log.votacoes) { await this.gravar('estado/votacoes.json', this.estado.votacoes); this.fila.add('votacoes'); }
       this.status.fontes.reserva = { id: 'reserva', nome: 'Cópia online (GitHub Pages) · itens perdidos com o contêiner desligado', ok: true, itens: (log.falas || 0) + (log.atos || 0) + (log.votacoes || 0), tarefa: 'reserva', em: new Date().toISOString(), detalhe: log };
+      // análises refeitas logo depois de completar (na partida do contêiner ou quando entraram itens)
+      if (!this.reservaEm || Object.values(log).some(Boolean)) this.fila.add('analises');
       this.reservaEm = Date.now();
       if (Object.values(log).some(Boolean)) console.log('[monitor] completado com a cópia online:', JSON.stringify(log));
     } catch (e) { this.status.fontes.reserva = { id: 'reserva', nome: 'Cópia online (GitHub Pages)', ok: false, erro: String(e.message || e), tarefa: 'reserva', em: new Date().toISOString() }; }
