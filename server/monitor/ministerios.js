@@ -102,7 +102,7 @@ const EA = 'https://eagendas.cgu.gov.br';
 const EAH = { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
 export async function orgaosEAgendas() {
   const html = await getText(EA + '/', { timeout: 40000 });
-  const m = html.match(/ng-init="orgaos=([^"]+)"/); if (!m) throw new Error('lista de órgãos do e-Agendas indisponível');
+  const m = html.match(/ng-init="orgaos=([^"]+)"/); if (!m) throw new Error('o e-Agendas da CGU mudou de formato e passou a limitar consultas automáticas; ministros e posses seguem vindo da lista oficial do Planalto e das páginas dos ministérios');
   const orgaos = JSON.parse(m[1].replace(/&quot;/g, '"'));
   const mapa = {};
   for (const [slug, nome] of PASTAS_GOV) {

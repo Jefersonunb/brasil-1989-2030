@@ -91,11 +91,11 @@ export function linksIndice(html, base, padrao) {
 async function lerFonte(f) {
   if ((f.modo || 'pagina') === 'pagina') {
     const urls = [f.url, ...(f.mais || [])], res = [], visto = new Set();
-    for (const u of urls) { let html; try { html = await getText(u, { timeout: 30000, headers: { 'user-agent': 'Mozilla/5.0 (SIEC monitor)' } }); } catch (e) { if (u === f.url) throw e; continue; }
+    for (const u of urls) { let html; try { html = await getText(u, { timeout: 60000, tentativas: 2, headers: { 'user-agent': 'Mozilla/5.0 (SIEC monitor)' } }); } catch (e) { if (u === f.url) throw e; continue; }
       for (const [pasta, titular] of extrairPagina(html)) { const k = pasta.toLowerCase(); if (!visto.has(k)) { visto.add(k); res.push({ pasta, titular, url: u }); } } }
     return res;
   }
-  const html = await getText(f.url, { timeout: 30000, headers: { 'user-agent': 'Mozilla/5.0 (SIEC monitor)' } });
+  const html = await getText(f.url, { timeout: 60000, tentativas: 2, headers: { 'user-agent': 'Mozilla/5.0 (SIEC monitor)' } });
   const links = linksIndice(html, f.url, f.padrao);
   const res = [];
   await pool(links, 4, async l => { try { const h = await getText(l.url, { timeout: 25000, headers: { 'user-agent': 'Mozilla/5.0 (SIEC monitor)' } }); const r = extrairTitular(h); if (r.titular) res.push({ pasta: limpaPasta(l.texto.length > 8 && !/^[A-Z]{2,8}$/.test(l.texto) ? l.texto : r.pasta), titular: r.titular, interino: r.interino || undefined, url: l.url }); } catch {} });

@@ -84,8 +84,10 @@ async function camara(cache, parl, reler) {
 }
 
 /* ---------------- Senado ---------------- */
-async function senado(cache, parl, reler) {
-  const de = Object.keys(cache).length ? hojeBR(-reler) : INICIO;
+async function senado(cache, parl, reler, desde) {
+  // relê a janela habitual ou, se o monitor ficou parado mais tempo, desde a última coleta bem-sucedida
+  let de = Object.keys(cache).length ? hojeBR(-reler) : INICIO;
+  if (desde && desde < de) de = desde < INICIO ? INICIO : desde;
   const L = await getJSON(`${SF}/votacao?dataInicio=${de}&dataFim=${hojeBR(1)}`);
   const dias = [...new Set(L.map(v => v.dataSessao))];
   const ori = {};
@@ -148,7 +150,9 @@ export async function coletarVotacoes(estado = {}, comp = {}) {
   let infoC = {}, infoS = {};
   try { infoC = await camara(cc, parl.c, reler); status.push({ id: 'vt-camara', nome: 'Câmara · votos nominais e orientações do plenário', ok: true, itens: Object.values(cc).filter(v => v.nominal).length }); }
   catch (e) { status.push({ id: 'vt-camara', nome: 'Câmara · votos nominais e orientações do plenário', ok: false, erro: String(e.message || e) }); }
-  try { infoS = await senado(sc, parl.s, reler); status.push({ id: 'vt-senado', nome: 'Senado · votos nominais e orientações do plenário', ok: true, itens: Object.values(sc).filter(v => v.nominal).length }); }
+  const desdeS = estado.senadoEm ? String(estado.senadoEm).slice(0, 10) : null;
+  let senadoOk = false;
+  try { infoS = await senado(sc, parl.s, reler, desdeS); senadoOk = true; status.push({ id: 'vt-senado', nome: 'Senado · votos nominais e orientações do plenário', ok: true, itens: Object.values(sc).filter(v => v.nominal).length }); }
   catch (e) { status.push({ id: 'vt-senado', nome: 'Senado · votos nominais e orientações do plenário', ok: false, erro: String(e.message || e) }); }
   const novo = { ...cc, ...sc };
   const nomC = Object.values(cc).filter(v => v.nominal), nomS = Object.values(sc).filter(v => v.nominal || v.secreta);
@@ -159,5 +163,5 @@ export async function coletarVotacoes(estado = {}, comp = {}) {
     votacoes: [...nomC, ...nomS].map(({ nominal, ...v }) => v).sort((a, b) => String(b.data).localeCompare(String(a.data))),
     indices: { c: indices(nomC, parl.c, (comp.camara?.membros || []).map(m => m.id)), s: indices(nomS.filter(v => v.nominal), parl.s, (comp.senado?.membros || []).map(m => m.id)) },
   };
-  return { estado: { cache: novo, parl, reconciliadoEm: diaria ? hoje : estado.reconciliadoEm }, publico, status };
+  return { estado: { cache: novo, parl, reconciliadoEm: diaria ? hoje : estado.reconciliadoEm, senadoEm: senadoOk ? hojeBR(-1) : estado.senadoEm }, publico, status };
 }

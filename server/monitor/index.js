@@ -8,6 +8,7 @@ import { coletarMinisterios } from './ministerios.js';
 import { coletarVotacoes, emSessao } from './votacoes.js';
 import { coletarLocais } from './locais.js';
 import { coletarSecretariados } from './secretariados.js';
+import { completarEstado, edicaoOnline, reservaLigada } from './reserva.js';
 import { readFile as lerArquivo } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const CURADORIA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'data', 'ministerios-curadoria.json');
@@ -38,8 +39,23 @@ export class Monitor {
   async gravar(rel, obj) { const f = path.join(this.dir, rel), tmp = f + '.tmp'; await writeFile(tmp, JSON.stringify(obj)); await rename(tmp, f); }
   async arquivo(nome) { try { return await readFile(path.join(this.dir, nome + '.json'), 'utf8'); } catch { return null; } }
 
+  // traz da cópia online o que o contêiner perdeu enquanto esteve desligado (no início e antes de cada análise)
+  async completar() {
+    if (!reservaLigada()) return;
+    try {
+      const log = await completarEstado(this.estado);
+      if (log.falas) { await this.gravar('estado/falas.json', this.estado.falas); await this.gravar('falas.json', { atualizadoEm: new Date().toISOString(), ministros: this.estado.falas.ministros, itens: this.estado.falas.itens.map(({ texto, ...x }) => x) }); }
+      if (log.atos) { await this.gravar('estado/atos.json', this.estado.atos); await this.gravar('atos.json', { atualizadoEm: new Date().toISOString(), itens: this.estado.atos.itens }); }
+      if (log.votacoes) { await this.gravar('estado/votacoes.json', this.estado.votacoes); this.fila.add('votacoes'); }
+      this.status.fontes.reserva = { id: 'reserva', nome: 'Cópia online (GitHub Pages) · itens perdidos com o contêiner desligado', ok: true, itens: (log.falas || 0) + (log.atos || 0) + (log.votacoes || 0), tarefa: 'reserva', em: new Date().toISOString(), detalhe: log };
+      this.reservaEm = Date.now();
+      if (Object.values(log).some(Boolean)) console.log('[monitor] completado com a cópia online:', JSON.stringify(log));
+    } catch (e) { this.status.fontes.reserva = { id: 'reserva', nome: 'Cópia online (GitHub Pages)', ok: false, erro: String(e.message || e), tarefa: 'reserva', em: new Date().toISOString() }; }
+  }
+
   async tarefa(nome) {
     const t0 = Date.now(); let r;
+    if (!this.reservaEm || nome === 'analises') await this.completar();
     if (nome === 'ministerios') {
       const cur = JSON.parse(await lerArquivo(CURADORIA, 'utf8').catch(() => '{}'));
       const docs = [...(this.estado.noticias?.itens || []), ...(this.estado.falas?.itens || [])];
@@ -70,7 +86,7 @@ export class Monitor {
       await this.gravar('estado/votacoes.json', r.estado);
       await this.gravar('votacoes.json', r.publico);
     } else if (nome === 'analises') {
-      const log = await gerarAnalises(this.estado, this.dir);
+      const log = await gerarAnalises(this.estado, this.dir, { reserva: reservaLigada() ? edicaoOnline : null });
       r = { status: [{ id: 'analises', nome: 'Análises mensais (5 subseções)', ok: true, itens: log.length }] };
     } else if (nome === 'falas') {
       const ant = this.estado.falas || {};

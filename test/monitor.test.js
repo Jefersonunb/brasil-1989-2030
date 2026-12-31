@@ -172,3 +172,11 @@ test('eleições por estado: arquivos de resultados e malhas para as 27 UFs', as
     assert.ok(ids.every(id => G.paths[id]), `malha cobre ${uf}`);
   }
 });
+
+test('reserva: completa itens perdidos sem duplicar e só fora do GitHub Actions', async () => {
+  const { juntar, reservaLigada } = await import('../server/monitor/reserva.js');
+  const r = juntar([{ id: 'a', url: 'u1', data: '2026-12-20' }], [{ id: 'a', url: 'u1', data: '2026-12-20' }, { id: 'b', url: 'u2', data: '2026-12-25' }, { id: 'c', url: 'u1', data: '2026-12-26' }]);
+  assert.equal(r.n, 1); assert.deepEqual(r.itens.map(x => x.id), ['b', 'a']);
+  const ant = process.env.GITHUB_ACTIONS; process.env.GITHUB_ACTIONS = 'true'; assert.equal(reservaLigada(), false);
+  if (ant === undefined) delete process.env.GITHUB_ACTIONS; else process.env.GITHUB_ACTIONS = ant;
+});

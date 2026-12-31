@@ -75,7 +75,7 @@ async function narrativaIA(sub, r, ed, base) {
 }
 
 /* ---------- geração ---------- */
-export async function gerarAnalises(estado, dir, { forcarIA = false } = {}) {
+export async function gerarAnalises(estado, dir, { forcarIA = false, reserva = null } = {}) {
   const base = await lerJSON(path.join(RAIZ, 'web', 'data', 'data.json'));
   const raiz = path.join(dir, 'analises');
   const hoje = hojeBR(), atual = hoje.slice(0, 7), anterior = mesAnterior(atual);
@@ -91,7 +91,14 @@ export async function gerarAnalises(estado, dir, { forcarIA = false } = {}) {
     const fechar = id !== atual;
     for (const sub of SUBS) {
       const existente = await edicao(raiz, sub, id);
-      if (fechar && (existente?.status === 'fechada' || (!existente && primeiroDado > `${id}-15`))) continue; // fecha o mês anterior uma vez, se houver dados suficientes
+      // reserva: edição publicada online, usada quando tem mais material que a local (contêiner desligado parte do mês)
+      const online = reserva ? await reserva(sub, id).catch(() => null) : null;
+      const docs = e => e?.base?.documentos || 0;
+      if (fechar && existente?.status === 'fechada') {
+        if (online?.status === 'fechada' && docs(online) > docs(existente)) { await gravarJSON(path.join(raiz, sub, id + '.json'), { ...online, origem: 'online' }); log.push(`${sub} ${id} fechada (versão online, ${docs(online)} docs)`); }
+        continue;
+      }
+      if (fechar && !existente && primeiroDado > `${id}-15` && !online) continue; // fecha o mês anterior uma vez, se houver dados suficientes
       const de = `${id}-01`, ate = fechar ? fimDoMes(id) : hoje;
       const corpus = prepararCorpus({ noticias, falas, atos }, de, ate);
       const dentro = x => { const d = String(x.data || '').slice(0, 10); return d >= de && d <= ate; };
@@ -108,6 +115,14 @@ export async function gerarAnalises(estado, dir, { forcarIA = false } = {}) {
         try { const n = await narrativaIA(sub, r, ed, corta(JSON.stringify(base.politicas.map(p => p.num + ' ' + p.titulo)), 600)); if (n) narr = n; } catch (e) { log.push(`ia ${sub}: ${e.message}`); }
       } else if (ultimaIA && existente?.narrativa) narr = existente.narrativa;
       ed.narrativa = { em: narr.em || new Date().toISOString(), ...narr };
+      if (online && docs(online) > docs(ed)) {
+        // a versão online viu mais dias do mês: ela vale, com o status desta execução (fechada no fechamento)
+        const o = { ...online, origem: 'online', geradoEmOnline: online.geradoEm };
+        if (fechar) { o.status = 'fechada'; o.periodo = { de, ate }; o.titulo = ed.titulo; }
+        await gravarJSON(path.join(raiz, sub, id + '.json'), o);
+        log.push(`${sub} ${id} ${o.status} (versão online: ${docs(online)} docs; local: ${docs(ed)})`);
+        continue;
+      }
       await gravarJSON(path.join(raiz, sub, id + '.json'), ed);
       log.push(`${sub} ${id} ${ed.status} (${corpus.length} docs)`);
     }
