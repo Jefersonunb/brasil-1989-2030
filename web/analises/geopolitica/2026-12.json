@@ -1,0 +1,333 @@
+{
+ "id": "2026-12",
+ "sub": "geopolitica",
+ "titulo": "Geopolítica e soberania · dezembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-12-01",
+  "ate": "2026-12-31"
+ },
+ "dias": 31,
+ "geradoEm": "2027-01-01T07:41:10.447Z",
+ "base": {
+  "documentos": 7250,
+  "noticias": 4226,
+  "falas": 561,
+  "atos": 2463,
+  "votacoes": 29
+ },
+ "anterior": "2026-11",
+ "indicadores": [
+  {
+   "rotulo": "Frente externa mais presente",
+   "valor": "Estados Unidos",
+   "anterior": "Mercosul e União Europeia",
+   "variacao": null,
+   "nota": "283 menções"
+  },
+  {
+   "rotulo": "Notícias de pressão dos EUA",
+   "valor": 43,
+   "anterior": 0,
+   "variacao": 43,
+   "nota": "tarifas, sanções, vistos, ingerência"
+  },
+  {
+   "rotulo": "Falas do governo sobre política externa",
+   "valor": 115,
+   "anterior": 5,
+   "variacao": 110
+  },
+  {
+   "rotulo": "Menções a soberania",
+   "valor": 22,
+   "anterior": 4,
+   "variacao": 18
+  }
+ ],
+ "blocos": [
+  {
+   "id": "frentes",
+   "titulo": "Frentes da política externa no mês",
+   "tipo": "barras",
+   "campo": "mencoes",
+   "rotulo": "nome",
+   "linhas": [
+    {
+     "nome": "Estados Unidos",
+     "mencoes": 283,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Lula divulga carta e condena ações militares dos Estados Unidos contra Cuba",
+       "url": "https://www.youtube.com/watch?v=QN11Fd9FHMw",
+       "data": "2026-12-29T16:56:56.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Brasil não assina declaração final após encontro do G20",
+       "url": "https://www.youtube.com/watch?v=bdLXP0R6C_Q",
+       "data": "2026-12-16T14:54:22.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ]
+    },
+    {
+     "nome": "Venezuela e vizinhos",
+     "mencoes": 89,
+     "anterior": 5,
+     "variacao": 1680,
+     "evidencias": [
+      {
+       "titulo": "Transcrição da entrevista coletiva do Presidente Lula na cúpula do G20 em Miami",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/transcricao-da-entrevista-coletiva-do-presidente-lula-na-cupula-do-g20-em-miami",
+       "data": "2026-12-16T01:37:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Lula critica G20 por pouco investimento em energia limpa e uso de petróleo como arma",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-critica-pouco-investimento-em-energia-limpa-e-uso-de-petroleo-como-arma",
+       "data": "2026-12-15T20:15:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    },
+    {
+     "nome": "BRICS e Sul Global",
+     "mencoes": 89,
+     "anterior": 5,
+     "variacao": 1680,
+     "evidencias": [
+      {
+       "titulo": "A SEMANA DO GOVERNO DO BRASIL | #escala5x2 #g20 #lula",
+       "url": "https://www.youtube.com/shorts/a17r1uvZ1ic",
+       "data": "2026-12-19T11:18:17.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Brasil não assina declaração final após encontro do G20",
+       "url": "https://www.youtube.com/watch?v=bdLXP0R6C_Q",
+       "data": "2026-12-16T14:54:22.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ]
+    },
+    {
+     "nome": "Mercosul e União Europeia",
+     "mencoes": 75,
+     "anterior": 5,
+     "variacao": 1400,
+     "evidencias": [
+      {
+       "titulo": "LULA REFORÇA UNIÃO ENTRE PAÍSES DA AMÉRICA LATINA #mercosul #américalatina",
+       "url": "https://www.youtube.com/shorts/P1Uv3oaYUsc",
+       "data": "2026-12-13T14:30:32.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Mercosul: cooperação no combate ao crime organizado",
+       "url": "https://www.youtube.com/shorts/Ci_VVBp-fdM",
+       "data": "2026-12-06T15:20:37.000Z",
+       "fonte": "Lula (YouTube)"
+      }
+     ]
+    },
+    {
+     "nome": "China",
+     "mencoes": 58,
+     "anterior": 1,
+     "variacao": 5700,
+     "evidencias": [
+      {
+       "titulo": "15.12.2026 (Miami - EUA) Presidente Lula participa de bilateral com o presidente da China Xi Jinping",
+       "url": "https://agenciagov.ebc.com.br/distribuicao/viagens-internacionais/261215182505_bilateral-br-china-distribuicao-limpo",
+       "data": "2026-12-15T21:25:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Lula viaja para o G20 e prevê reuniões com China, México e Canadá",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada",
+       "data": "2026-12-14T11:42:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    },
+    {
+     "nome": "Oriente Médio e energia",
+     "mencoes": 55,
+     "anterior": 1,
+     "variacao": 5400,
+     "evidencias": [
+      {
+       "titulo": "Lula critica G20 por pouco investimento em energia limpa e uso de petróleo como arma",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-critica-pouco-investimento-em-energia-limpa-e-uso-de-petroleo-como-arma",
+       "data": "2026-12-15T20:15:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Rússia e Ucrânia",
+     "mencoes": 26,
+     "anterior": 1,
+     "variacao": 2500,
+     "evidencias": [
+      {
+       "titulo": "Lula critica G20 por pouco investimento em energia limpa e uso de petróleo como arma",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-critica-pouco-investimento-em-energia-limpa-e-uso-de-petroleo-como-arma",
+       "data": "2026-12-15T20:15:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Ásia-Pacífico",
+     "mencoes": 10,
+     "anterior": 4,
+     "variacao": 150,
+     "evidencias": [
+      {
+       "titulo": "Transcrição da entrevista coletiva do Presidente Lula na cúpula do G20 em Miami",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/transcricao-da-entrevista-coletiva-do-presidente-lula-na-cupula-do-g20-em-miami",
+       "data": "2026-12-16T01:37:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Copa do Mundo Feminina 2027: Brasil estreia contra Nova Zelândia no Maracanã",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/copa-do-mundo-feminina-2027-brasil-estreia-contra-nova-zelandia-no-maracana",
+       "data": "2026-12-11T19:48:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pressao",
+   "titulo": "Pressão dos EUA: candidatos à linha do tempo",
+   "tipo": "lista",
+   "linhas": [
+    {
+     "titulo": "No G20, Lula lembra que guerra, tarifaço e ações unilaterais bloqueiam economia mundial",
+     "url": "https://agenciagov.ebc.com.br/noticias/202612/no-g-20-lula-lembra-que-guerra-tarifaco-e-acoes-unilaterais-bloqueiam-economia-mundial",
+     "data": "2026-12-14T17:29:00.000Z",
+     "fonte": "Agência Gov"
+    },
+    {
+     "titulo": "Discurso do presidente Lula na Sessão I: “Crescimento e Desregulamentação” da Cúpula do G20",
+     "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/12/discurso-do-presidente-lula-na-sessao-i-201ccrescimento-e-desregulamentacao201d-da-cupula-do-g20",
+     "data": "2026-12-14T17:17:00.000Z",
+     "fonte": "Planalto · Discursos e pronunciamentos"
+    },
+    {
+     "titulo": "Governo Lula condena ataque a Cuba, cobra o fim do embargo e diz que Trump viola o direito internacional",
+     "url": "https://www.cartacapital.com.br/politica/governo-lula-condena-ataque-a-cuba-cobra-o-fim-do-embargo-e-diz-que-trump-viola-o-direito-internacional/",
+     "data": "2026-12-28T11:44:16.000Z",
+     "fonte": "CartaCapital · Política"
+    },
+    {
+     "titulo": "Lula critica tarifaço e defende que países reduzam dependência de parceiros comerciais: 'Não estamos apenas chorando'",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/15/sem-citar-trump-lula-defende-que-brasil-mexico-e-canada-reduzam-dependencia-de-parceiros-comerciais.ghtml",
+     "data": "2026-12-15T15:00:02.000Z",
+     "fonte": "g1 · Política"
+    },
+    {
+     "titulo": "Leia na íntegra o 1º discurso de Lula no G20, em Miami",
+     "url": "https://www.cartacapital.com.br/mundo/leia-na-integra-o-1o-discurso-de-lula-no-g20-em-miami/",
+     "data": "2026-12-14T17:28:38.000Z",
+     "fonte": "CartaCapital · Política"
+    },
+    {
+     "titulo": "G20: leia o discurso do presidente Lula na íntegra",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/14/g20-veja-discurso-do-presidente-lula-na-integra.ghtml",
+     "data": "2026-12-14T17:04:05.000Z",
+     "fonte": "g1 · Política"
+    },
+    {
+     "titulo": "No G20, Lula diz que aceitar 'discriminação tarifária' entre países equivale a usar 'comércio como arma'",
+     "url": "https://g1.globo.com/politica/noticia/2026/12/14/lula-g20.ghtml",
+     "data": "2026-12-14T16:57:12.000Z",
+     "fonte": "g1 · Política"
+    },
+    {
+     "titulo": "Trump impõe tarifa de 15% sobre importações de cobre refinado",
+     "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado",
+     "data": "2026-12-31T15:46:00.000Z",
+     "fonte": "Agência Brasil · Internacional"
+    }
+   ],
+   "nota": "Notícias do mês que combinam EUA com tarifa, sanção, vistos, ingerência ou soberania. A equipe decide o que entra na linha do tempo do manual."
+  },
+  {
+   "id": "falasExt",
+   "titulo": "O governo falando de política externa",
+   "tipo": "lista",
+   "linhas": [
+    {
+     "titulo": "Lula divulga carta e condena ações militares dos Estados Unidos contra Cuba",
+     "url": "https://www.youtube.com/watch?v=QN11Fd9FHMw",
+     "data": "2026-12-29T16:56:56.000Z",
+     "fonte": "CanalGov (YouTube)"
+    },
+    {
+     "titulo": "A SEMANA DO GOVERNO DO BRASIL | #escala5x2 #g20 #lula",
+     "url": "https://www.youtube.com/shorts/a17r1uvZ1ic",
+     "data": "2026-12-19T11:18:17.000Z",
+     "fonte": "CanalGov (YouTube)"
+    },
+    {
+     "titulo": "Brasil não assina declaração final após encontro do G20",
+     "url": "https://www.youtube.com/watch?v=bdLXP0R6C_Q",
+     "data": "2026-12-16T14:54:22.000Z",
+     "fonte": "CanalGov (YouTube)"
+    },
+    {
+     "titulo": "Lula defende que instituições internacionais tenham força maior para mediar visões particulares",
+     "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-defende-que-instituicoes-internacionais-tenham-forca-maior-para-mediar-visoes-particulares",
+     "data": "2026-12-16T12:15:00.000Z",
+     "fonte": "Agência Gov"
+    },
+    {
+     "titulo": "Começa hoje a escala 5x2!",
+     "url": "https://www.youtube.com/shorts/dyDBcqJYhHc",
+     "data": "2026-12-16T10:02:19.000Z",
+     "fonte": "Lula (YouTube)"
+    },
+    {
+     "titulo": "O G20 ignorou a mudança do clima",
+     "url": "https://www.youtube.com/shorts/ON4AZXWNmSM",
+     "data": "2026-12-16T02:43:52.000Z",
+     "fonte": "Lula (YouTube)"
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2027-01-01T07:41:10.448Z",
+  "sintese": "Em dezembro de 2026, a frente externa mais presente foi Estados Unidos (283 menções), seguida de Venezuela e vizinhos (89). Houve 43 notícias de pressão dos EUA e 115 falas do governo sobre política externa.",
+  "leitura": [
+   "Estados Unidos: 283.",
+   "Venezuela e vizinhos: 89 (+1680%).",
+   "BRICS e Sul Global: 89 (+1680%).",
+   "Mercosul e União Europeia: 75 (+1400%).",
+   "China: 58 (+5700%)."
+  ],
+  "implicacoes": [
+   "Revisar as notícias de pressão listadas: atos formais dos EUA contra a eleição ou o governo são sinal de ruptura no manual (Seção 7.7)."
+  ],
+  "autor": "Modelo do SIEC (regras)"
+ }
+}

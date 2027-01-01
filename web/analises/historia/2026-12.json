@@ -1,0 +1,461 @@
+{
+ "id": "2026-12",
+ "sub": "historia",
+ "titulo": "Série histórica · dezembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-12-01",
+  "ate": "2026-12-31"
+ },
+ "dias": 31,
+ "geradoEm": "2027-01-01T07:41:09.025Z",
+ "base": {
+  "documentos": 7250,
+  "noticias": 4226,
+  "falas": 561,
+  "atos": 2463,
+  "votacoes": 29
+ },
+ "anterior": "2026-11",
+ "indicadores": [
+  {
+   "rotulo": "Taxa de vitória do governo (Câmara)",
+   "valor": 93,
+   "anterior": 100,
+   "variacao": -7,
+   "unidade": "%",
+   "nota": "meta do manual: acima de 75% · 29 votações"
+  },
+  {
+   "rotulo": "Esquerda na Câmara (em exercício)",
+   "valor": 123,
+   "anterior": 125,
+   "variacao": -2,
+   "unidade": "deputados",
+   "nota": "meta 2030: cerca de 170"
+  },
+  {
+   "rotulo": "Base ampliada na Câmara (esquerda + MDB + PSD)",
+   "valor": 210,
+   "anterior": 211,
+   "variacao": -1,
+   "unidade": "deputados",
+   "nota": "maioria absoluta: 257"
+  },
+  {
+   "rotulo": "Trocas de partido no mês",
+   "valor": 10,
+   "anterior": 1,
+   "variacao": 9
+  }
+ ],
+ "blocos": [
+  {
+   "id": "registro",
+   "titulo": "Registro mensal do mandato",
+   "tipo": "serie",
+   "linhas": [
+    {
+     "mes": "2026-11",
+     "ptCamara": 66,
+     "esqCamara": 125,
+     "baseCamara": 211,
+     "plCamara": 98,
+     "ptSenado": 9,
+     "esqSenado": 17,
+     "taxaVitoria": 100,
+     "votacoes": 11,
+     "trocas": 1,
+     "movimentos": 16,
+     "falasPresidente": 22,
+     "decretos": 47,
+     "mps": 5
+    },
+    {
+     "mes": "2026-12",
+     "ptCamara": 67,
+     "esqCamara": 123,
+     "baseCamara": 210,
+     "plCamara": 97,
+     "ptSenado": 9,
+     "esqSenado": 17,
+     "taxaVitoria": 93,
+     "votacoes": 29,
+     "trocas": 10,
+     "movimentos": 22,
+     "falasPresidente": 485,
+     "decretos": 47,
+     "mps": 9
+    }
+   ],
+   "colunas": [
+    [
+     "taxaVitoria",
+     "Vitória do governo (%)"
+    ],
+    [
+     "esqCamara",
+     "Esquerda na Câmara"
+    ],
+    [
+     "baseCamara",
+     "Base ampliada na Câmara"
+    ],
+    [
+     "plCamara",
+     "PL na Câmara"
+    ],
+    [
+     "esqSenado",
+     "Esquerda no Senado"
+    ],
+    [
+     "trocas",
+     "Trocas de partido"
+    ],
+    [
+     "movimentos",
+     "Entradas e saídas"
+    ],
+    [
+     "falasPresidente",
+     "Falas do presidente"
+    ],
+    [
+     "decretos",
+     "Decretos"
+    ],
+    [
+     "mps",
+     "Medidas provisórias"
+    ]
+   ]
+  },
+  {
+   "id": "votacoes",
+   "titulo": "Votações nominais com orientação do governo",
+   "tipo": "votacoes",
+   "linhas": [
+    {
+     "id": "2579088-31",
+     "data": "2026-12-21T14:04:37",
+     "descricao": "Mantido o texto. Sim: 400; Não: 13; Abstenção: 1; Total: 414.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "400 x 13"
+    },
+    {
+     "id": "749470-479",
+     "data": "2026-12-17T00:07:08",
+     "descricao": "Mantido o texto. Sim: 221; Não: 129; Abstenção: 3; Total: 353.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "221 x 129"
+    },
+    {
+     "id": "2639692-58",
+     "data": "2026-12-16T22:06:14",
+     "descricao": "Aprovada a Preferência. Sim: 245; Não: 206; Abstenção: 2; Total: 453.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "245 x 206"
+    },
+    {
+     "id": "2364109-60",
+     "data": "2026-12-16T18:38:11",
+     "descricao": "Aprovado o Substitutivo do Senado Federal ao Projeto de Lei nº 2.720, de 2023, exceto a parte em que suprime parcialmente o artigo primeiro do texto aprovado pela Câmara. Sim: 410; Não: 19; Abstenção: 7; Total: 436.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "410 x 19"
+    },
+    {
+     "id": "2234260-208",
+     "data": "2026-12-16T14:45:54",
+     "descricao": "Aprovada a Emenda do Senado Federal ao Projeto de Lei nº 6.461, de 2019. Sim: 243; Não: 155; Total: 398.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": true,
+     "vitoria": false,
+     "placar": "243 x 155"
+    },
+    {
+     "id": "2234260-206",
+     "data": "2026-12-16T14:32:34",
+     "descricao": "Rejeitado o Requerimento. Sim: 79; Não: 240; Total: 319.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "79 x 240"
+    },
+    {
+     "id": "2617268-38",
+     "data": "2026-12-15T21:29:43",
+     "descricao": "Aprovado o Requerimento. Sim: 252; Não: 167; Abstenção: 2; Total: 421.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": true,
+     "vitoria": false,
+     "placar": "252 x 167"
+    },
+    {
+     "id": "2647154-30",
+     "data": "2026-12-15T20:42:24",
+     "descricao": "Aprovada a Medida Provisória nº 1.393 de 2026, na forma do Projeto de Lei de Conversão, ressalvados os destaques. Sim: 365; Não: 105; Abstenção: 1; Total: 471.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "365 x 105"
+    },
+    {
+     "id": "2660024-29",
+     "data": "2026-12-15T20:12:57",
+     "descricao": "Rejeitadas as Emendas de Plenário ao Substitutivo. Sim: 102; Não: 326; Total: 428.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "102 x 326"
+    },
+    {
+     "id": "2660024-26",
+     "data": "2026-12-15T20:04:01",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei Complementar nº 321, de 2026, adotado pelo relator da Comissão de Finanças e Tributação. Sim: 361; Não: 105; Total: 466.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "361 x 105"
+    },
+    {
+     "id": "2119881-463",
+     "data": "2026-12-11T13:45:55",
+     "descricao": "Mantido o texto. Sim: 342; Não: 145; Abstenção: 3; Total: 490.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "342 x 145"
+    },
+    {
+     "id": "2119881-459",
+     "data": "2026-12-11T13:14:26",
+     "descricao": "Mantido o texto. Sim: 360; Não: 104; Total: 464.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "360 x 104"
+    },
+    {
+     "id": "2119881-457",
+     "data": "2026-12-11T13:04:09",
+     "descricao": "Suprimido o texto. Sim: 14; Não: 418; Abstenção: 1; Total: 433.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "14 x 418"
+    },
+    {
+     "id": "2119881-454",
+     "data": "2026-12-11T12:55:30",
+     "descricao": "Aprovada, em segundo turno, a Proposta de Emenda à Constituição nº 26, de 2026. Sim: 362; Não: 121; Abstenção: 2; Total: 485.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "362 x 121"
+    },
+    {
+     "id": "2119881-433",
+     "data": "2026-12-11T12:18:48",
+     "descricao": "Suprimido o texto. Sim: 10; Não: 446; Total: 456.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "10 x 446"
+    },
+    {
+     "id": "2119881-431",
+     "data": "2026-12-11T12:09:45",
+     "descricao": "Mantido o texto. Sim: 421; Não: 38; Total: 459.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "421 x 38"
+    },
+    {
+     "id": "2119881-428",
+     "data": "2026-12-11T11:58:39",
+     "descricao": "Mantido o texto. Sim: 367; Não: 120; Total: 487.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "367 x 120"
+    },
+    {
+     "id": "2119881-419",
+     "data": "2026-12-11T10:52:11",
+     "descricao": "Rejeitado o Requerimento. Sim: 107; Não: 285; Total: 392.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "107 x 285"
+    },
+    {
+     "id": "2119881-412",
+     "data": "2026-12-10T23:29:11",
+     "descricao": "Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques. Sim: 356; Não: 116; Abstenção: 3; Total: 475.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "356 x 116"
+    },
+    {
+     "id": "2119881-410",
+     "data": "2026-12-10T23:06:37",
+     "descricao": "Aprovada a Preferência. Sim: 339; Não: 102; Total: 441.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "339 x 102"
+    },
+    {
+     "id": "2662639-49",
+     "data": "2026-12-09T22:20:37",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei nº 6.155, de 2026, adotado pelo relator da Comissão de Comunicação, ressalvados os destaques. Sim: 361; Não: 122; Abstenção: 2; Total: 485.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "361 x 122"
+    },
+    {
+     "id": "2662802-8",
+     "data": "2026-12-08T19:42:28",
+     "descricao": "Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 318; Não: 153; Abstenção: 4; Total: 475.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "318 x 153"
+    },
+    {
+     "id": "2458742-137",
+     "data": "2026-12-04T12:43:43",
+     "descricao": "Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 34, de 2024. Sim: 465; Total: 465.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": null
+    },
+    {
+     "id": "2562481-46",
+     "data": "2026-12-03T16:59:51",
+     "descricao": "Aprovada a Subemenda Substitutiva ao Projeto de Lei nº 4.675, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvados os destaques. Sim: 311; Não: 160; Abstenção: 2; Total: 473.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "311 x 160"
+    },
+    {
+     "id": "2562481-42",
+     "data": "2026-12-03T16:20:13",
+     "descricao": "Rejeitado o Requerimento. Sim: 166; Não: 277; Abstenção: 2; Total: 445.",
+     "nominal": true,
+     "orient": "Não",
+     "resultado": false,
+     "vitoria": true,
+     "placar": "166 x 277"
+    },
+    {
+     "id": "2341099-79",
+     "data": "2026-12-02T20:33:53",
+     "descricao": "Mantido o texto. Sim: 289; Não: 128; Total: 417.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "289 x 128"
+    },
+    {
+     "id": "2341099-75",
+     "data": "2026-12-02T20:18:24",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentável, ressalvado o destaque. Sim: 396; Não: 41; Total: 437.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "396 x 41"
+    },
+    {
+     "id": "2661311-7",
+     "data": "2026-12-02T19:41:32",
+     "descricao": "Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 397; Não: 28; Abstenção: 1; Total: 426.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "397 x 28"
+    },
+    {
+     "id": "2636164-37",
+     "data": "2026-12-02T18:33:41",
+     "descricao": "Aprovado o Substitutivo ao Projeto de Lei nº 3.402, de 2026, adotado pelo relator da Comissão de Ciência, Tecnologia e Inovação. Sim: 295; Não: 114; Abstenção: 1; Total: 410.",
+     "nominal": true,
+     "orient": "Sim",
+     "resultado": true,
+     "vitoria": true,
+     "placar": "295 x 114"
+    }
+   ]
+  }
+ ],
+ "registro": {
+  "mes": "2026-12",
+  "ptCamara": 67,
+  "esqCamara": 123,
+  "baseCamara": 210,
+  "plCamara": 97,
+  "ptSenado": 9,
+  "esqSenado": 17,
+  "taxaVitoria": 93,
+  "votacoes": 29,
+  "trocas": 10,
+  "movimentos": 22,
+  "falasPresidente": 485,
+  "decretos": 47,
+  "mps": 9
+ },
+ "narrativa": {
+  "em": "2027-01-01T07:41:09.026Z",
+  "sintese": "Registro de dezembro de 2026: o governo venceu 93% das 29 votações nominais em que orientou; a esquerda tem 123 deputados e 17 senadores em exercício; houve 10 trocas de partido e 22 entradas ou saídas de titulares e suplentes.",
+  "leitura": [
+   "Base ampliada (esquerda, MDB e PSD) na Câmara: 210 deputados, 47 abaixo da maioria absoluta.",
+   "PL na Câmara: 97 deputados em exercício.",
+   "Presidente: 485 falas registradas. Executivo: 47 decretos e 9 medidas provisórias."
+  ],
+  "implicacoes": [
+   "Os registros mensais formam a série do mandato 2027–2030 e alimentam as metas do manual (Seção 11.5)."
+  ],
+  "autor": "Modelo do SIEC (regras)"
+ }
+}

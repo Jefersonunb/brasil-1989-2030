@@ -1,0 +1,605 @@
+{
+ "id": "2026-12",
+ "sub": "foresight",
+ "titulo": "Conjuntura e foresight · dezembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-12-01",
+  "ate": "2026-12-31"
+ },
+ "dias": 31,
+ "geradoEm": "2027-01-01T07:41:10.130Z",
+ "base": {
+  "documentos": 7250,
+  "noticias": 4226,
+  "falas": 561,
+  "atos": 2463,
+  "votacoes": 29
+ },
+ "anterior": "2026-11",
+ "indicadores": [
+  {
+   "rotulo": "Sinais de alerta em destaque",
+   "valor": 5,
+   "anterior": 1,
+   "variacao": 4,
+   "unidade": "de 7",
+   "nota": "atenção no noticiário e nas falas"
+  },
+  {
+   "rotulo": "Taxa de vitória do governo (Câmara)",
+   "valor": 93,
+   "anterior": 100,
+   "variacao": -7,
+   "unidade": "%",
+   "nota": "29 votações nominais com orientação"
+  },
+  {
+   "rotulo": "Força motriz mais citada",
+   "valor": "Coesão da coalizão",
+   "anterior": "Coesão da coalizão",
+   "variacao": null,
+   "nota": "1087 menções"
+  },
+  {
+   "rotulo": "Sinais fracos com evidência",
+   "valor": 8,
+   "anterior": 3,
+   "variacao": 5,
+   "unidade": "de 10"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "alertas",
+   "titulo": "Sinais de alerta do manual",
+   "tipo": "alertas",
+   "linhas": [
+    {
+     "sinal": "Choque de energia",
+     "indicador": "Brent e preço do diesel",
+     "limiar": "Brent acima de US$ 120 por mais de um trimestre",
+     "mencoes": 47,
+     "anterior": 5,
+     "variacao": 840,
+     "evidencias": [
+      {
+       "titulo": "Lula critica G20 por pouco investimento em energia limpa e uso de petróleo como arma",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-critica-pouco-investimento-em-energia-limpa-e-uso-de-petroleo-como-arma",
+       "data": "2026-12-15T20:15:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "'Parece que muita gente esqueceu do acordo de Paris', diz Lula em reunião do G20",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/15/parece-que-muita-gente-esqueceu-do-acordo-de-paris-diz-lula-em-reuniao-do-g20.ghtml",
+       "data": "2026-12-15T19:28:03.000Z",
+       "fonte": "g1 · Política"
+      }
+     ],
+     "intensidade": 52,
+     "estado": "destaque",
+     "aceso": true
+    },
+    {
+     "sinal": "Inflação de alimentos",
+     "indicador": "IPCA de alimentação no domicílio",
+     "limiar": "Acima de 8% em 12 meses",
+     "mencoes": 32,
+     "anterior": 3,
+     "variacao": 967,
+     "evidencias": [
+      {
+       "titulo": "Lula defende Brasil democrático, soberano, desenvolvido e mais justo",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/pronunciamento-presidente-lula-natal-2026",
+       "data": "2026-12-24T23:45:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão I: “Crescimento e Desregulamentação” da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/12/discurso-do-presidente-lula-na-sessao-i-201ccrescimento-e-desregulamentacao201d-da-cupula-do-g20",
+       "data": "2026-12-14T17:17:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Governo Lula tem avaliação negativa em 8 de 9 áreas, diz Ipsos-Ipec",
+       "url": "https://www.poder360.com.br/poder-pesquisas/governo-lula-tem-avaliacao-negativa-em-8-de-9-areas-diz-ipsos-ipec/",
+       "data": "2026-12-15T02:53:03.000Z",
+       "fonte": "Poder360"
+      }
+     ],
+     "intensidade": 36,
+     "estado": "destaque",
+     "aceso": true
+    },
+    {
+     "sinal": "Juros",
+     "indicador": "Selic e juro de 10 anos dos EUA",
+     "limiar": "Selic subindo em 2027",
+     "mencoes": 49,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na Sessão I: “Crescimento e Desregulamentação” da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/12/discurso-do-presidente-lula-na-sessao-i-201ccrescimento-e-desregulamentacao201d-da-cupula-do-g20",
+       "data": "2026-12-14T17:17:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "No Conselhão de Lula, Trabuco defendeu ‘transformar pobres em consumidores’ e criticou custo do crédito",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/06/no-conselhao-de-lula-trabuco-defendeu-transformar-pobres-em-consumidores-e-criticou-custo-do-credito.ghtml",
+       "data": "2026-12-06T03:00:00.000Z",
+       "fonte": "g1 · Política"
+      },
+      {
+       "titulo": "CMN reduz juros para parte de famílias do Minha Casa, Minha Vida",
+       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/cmn-reduz-juros-para-parte-de-familias-do-minha-casa-minha-vida",
+       "data": "2026-12-31T14:22:00.000Z",
+       "fonte": "Agência Brasil · Economia"
+      }
+     ],
+     "intensidade": 54,
+     "estado": "destaque",
+     "aceso": true
+    },
+    {
+     "sinal": "Coalizão",
+     "indicador": "Taxa de vitória do governo em votações nominais",
+     "limiar": "Abaixo de 70% por dois trimestres",
+     "mencoes": 49,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Lula 4 bate recorde de participação do centrão, com 25% dos ministérios para partidos que não o apoiaram",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/lula-4-bate-recorde-de-participacao-do-centrao-com-25-dos-ministerios-para-partidos-que-nao-o-apoiaram.shtml",
+       "data": "2026-12-30T23:11:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Ministro defende frente ampla com lealdade a Lula no Congresso",
+       "url": "https://www.cartacapital.com.br/politica/ministro-defende-frente-ampla-com-lealdade-a-lula-no-congresso/",
+       "data": "2026-12-22T16:20:08.000Z",
+       "fonte": "CartaCapital · Política"
+      },
+      {
+       "titulo": "'Quem for para o governo é para ser 100% governo', diz ministro após Lula tirar articulação política do PT",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/quem-for-para-o-governo-e-para-ser-100-governo-diz-ministro-apos-lula-tirar-articulacao-politica-do-pt.shtml",
+       "data": "2026-12-22T15:07:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ],
+     "intensidade": 54,
+     "estado": "dentro",
+     "aceso": false,
+     "medida": "93% de vitórias em 29 votações nominais"
+    },
+    {
+     "sinal": "Aprovação",
+     "indicador": "Avaliação ótimo e bom",
+     "limiar": "Abaixo de 30%",
+     "mencoes": 38,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Datafolha: Lula 3 tem a pior avaliação de fim de seus mandatos",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/datafolha-lula-3-tem-a-pior-avaliacao-de-fim-de-seus-mandatos.shtml",
+       "data": "2026-12-23T13:21:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Lula 3 encerra mandato com aprovação majoritária e forte otimismo",
+       "url": "https://www.cartacapital.com.br/politica/lula-3-encerra-mandato-com-aprovacao-majoritaria-e-forte-otimismo/",
+       "data": "2026-12-28T15:46:37.000Z",
+       "fonte": "CartaCapital · Política"
+      },
+      {
+       "titulo": "Avaliação negativa do STF cai para 40%, diz Datafolha",
+       "url": "https://www.poder360.com.br/poder-justica/avaliacao-negativa-do-stf-cai-para-40-diz-datafolha/",
+       "data": "2026-12-26T14:14:31.000Z",
+       "fonte": "Poder360"
+      }
+     ],
+     "intensidade": 42,
+     "estado": "destaque",
+     "aceso": true
+    },
+    {
+     "sinal": "Institucional",
+     "indicador": "Pedidos de impeachment de ministros do STF pautados no Senado",
+     "limiar": "Qualquer um pautado",
+     "mencoes": 6,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Flávio e aliados pressionam por impeachment de Moraes após pena de Bolsonaro não ser reduzida",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/flavio-e-aliados-pressionam-por-impeachment-de-moraes-apos-pena-de-bolsonaro-nao-ser-reduzida.shtml",
+       "data": "2026-12-30T20:21:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Fachin diz que tentará construir consenso após Mendonça suspender julgamento da guerra de liminares",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fachin-diz-que-tentara-construir-consenso-apos-mendonca-suspender-julgamento-da-guerra-de-liminares.shtml",
+       "data": "2026-12-22T14:20:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Fux vota contra proposta de Gilmar Mendes para restringir decisões individuais no STF",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/21/fux-voto-decisoes-individuais-stf.ghtml",
+       "data": "2026-12-22T02:44:58.000Z",
+       "fonte": "g1 · Política"
+      }
+     ],
+     "intensidade": 7,
+     "estado": "citado",
+     "aceso": false
+    },
+    {
+     "sinal": "Externo-político",
+     "indicador": "Ato formal de governo estrangeiro que reconheça fraude ou autoridade paralela, ou novas sanções ligadas à eleição",
+     "limiar": "Qualquer ato formal",
+     "mencoes": 90,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Lula sanciona lei que institucionaliza a Força Nacional do SUS",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-e-padilha-entregam-medalha-do-merito-oswaldo-cruz-a-137-personalidades-e-instituicoes",
+       "data": "2026-12-17T16:17:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Comissão de Constituição e Justiça aprova programa de certificação do artesanato brasileiro",
+       "url": "https://www.camara.leg.br/noticias/1332975-comissao-de-constituicao-e-justica-aprova-programa-de-certificacao-do-artesanato-brasileiro",
+       "data": "2026-12-29T16:41:00.000Z",
+       "fonte": "Agência Câmara"
+      },
+      {
+       "titulo": "Profissão de brigadista florestal tem regulamentação aprovada e texto vai à sanção presidencial",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/congresso-aprova-regulamentacao-da-profissao-de-brigadista-florestal-texto-vai-a-sancao",
+       "data": "2026-12-29T10:53:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ],
+     "intensidade": 100,
+     "estado": "destaque",
+     "aceso": true
+    }
+   ],
+   "nota": "Atenção que cada sinal recebeu no noticiário, nas falas e nos atos do mês. Os limiares numéricos do manual (Brent, IPCA, Selic, aprovação) precisam ser conferidos nas fontes oficiais; a coalizão é medida diretamente pelas votações da Câmara."
+  },
+  {
+   "id": "cenarios",
+   "titulo": "Pressão sobre os cenários",
+   "tipo": "cenarios",
+   "linhas": [
+    {
+     "cenario": "Reconstrução",
+     "sinais": "Aprovação acima de 45%; taxa de vitória legislativa acima de 75%; meta de prefeituras alcançada",
+     "pressao": 1
+    },
+    {
+     "cenario": "Resistência organizada",
+     "sinais": "Aprovação entre 30% e 45%; comitês e criadores dentro da meta",
+     "pressao": 2
+    },
+    {
+     "cenario": "Governo refém",
+     "sinais": "Bons indicadores com aprovação estagnada; nenhuma meta organizativa cumprida",
+     "pressao": 1
+    },
+    {
+     "cenario": "Restauração",
+     "sinais": "Aprovação abaixo de 30%; derrotas em votações-chave; impeachment de ministro pautado",
+     "pressao": 2
+    }
+   ],
+   "nota": "Quantos sinais em destaque no mês apontam para cada cenário (a taxa de vitória acima de 75% conta para Reconstrução). É um termômetro de atenção, não uma probabilidade."
+  },
+  {
+   "id": "drivers",
+   "titulo": "Forças motrizes: atenção no mês",
+   "tipo": "barras",
+   "campo": "mencoes",
+   "rotulo": "nome",
+   "linhas": [
+    {
+     "nome": "Coesão da coalizão",
+     "impacto": 8.2,
+     "incerteza": 6.6,
+     "mencoes": 1087,
+     "anterior": 7,
+     "variacao": 15429
+    },
+    {
+     "nome": "Competição EUA–China",
+     "impacto": 7.2,
+     "incerteza": 4,
+     "mencoes": 309,
+     "anterior": 1,
+     "variacao": 30800
+    },
+    {
+     "nome": "Regulação das plataformas",
+     "impacto": 6.8,
+     "incerteza": 6.6,
+     "mencoes": 183,
+     "anterior": 1,
+     "variacao": 18200
+    },
+    {
+     "nome": "Liderança da direita em 2030",
+     "impacto": 7.8,
+     "incerteza": 8.4,
+     "mencoes": 129,
+     "anterior": 1,
+     "variacao": 12800
+    },
+    {
+     "nome": "Envelhecimento",
+     "impacto": 4.6,
+     "incerteza": 1.4,
+     "mencoes": 114,
+     "anterior": 1,
+     "variacao": 11300
+    },
+    {
+     "nome": "Eventos climáticos extremos",
+     "impacto": 6,
+     "incerteza": 4.6,
+     "mencoes": 113,
+     "anterior": 1,
+     "variacao": 11200
+    },
+    {
+     "nome": "IA e deepfakes",
+     "impacto": 7,
+     "incerteza": 5,
+     "mencoes": 86,
+     "anterior": 2,
+     "variacao": 4200
+    },
+    {
+     "nome": "Crime organizado na política local",
+     "impacto": 7.25,
+     "incerteza": 5.4,
+     "mencoes": 69,
+     "anterior": 1,
+     "variacao": 6800
+    },
+    {
+     "nome": "Sucessão do campo",
+     "impacto": 9,
+     "incerteza": 7.6,
+     "mencoes": 67,
+     "anterior": 1,
+     "variacao": 6600
+    },
+    {
+     "nome": "Polarização",
+     "impacto": 7.4,
+     "incerteza": 2.8,
+     "mencoes": 62,
+     "anterior": 0,
+     "variacao": null
+    },
+    {
+     "nome": "Choque do petróleo",
+     "impacto": 8.6,
+     "incerteza": 7.8,
+     "mencoes": 16,
+     "anterior": 1,
+     "variacao": 1500
+    },
+    {
+     "nome": "Trabalho por plataforma",
+     "impacto": 5.8,
+     "incerteza": 2.4,
+     "mencoes": 15,
+     "anterior": 0,
+     "variacao": null
+    },
+    {
+     "nome": "Crescimento evangélico",
+     "impacto": 6.6,
+     "incerteza": 2,
+     "mencoes": 11,
+     "anterior": 0,
+     "variacao": null
+    },
+    {
+     "nome": "Juros dos EUA",
+     "impacto": 6.4,
+     "incerteza": 5.8,
+     "mencoes": 4,
+     "anterior": 0,
+     "variacao": null
+    }
+   ]
+  },
+  {
+   "id": "fracos",
+   "titulo": "Sinais fracos e rupturas com evidência",
+   "tipo": "fracos",
+   "linhas": [
+    {
+     "sinal": "Avanço de facções em eleições municipais",
+     "tipo": "Sinal fraco",
+     "resposta": "Integridade das candidaturas de 2028; inteligência financeira",
+     "mencoes": 93,
+     "evidencias": [
+      {
+       "titulo": "Democracia não se questiona, se respeita!",
+       "url": "https://www.youtube.com/shorts/0TEekxjSyJo",
+       "data": "2026-12-16T02:05:05.000Z",
+       "fonte": "Lula (YouTube)"
+      },
+      {
+       "titulo": "Apoiei Flávio porque novo Brasil se identifica mais com ele do que com Lula, diz Mangabeira Unger",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/ilustrissima/2026/12/apoiei-flavio-porque-novo-brasil-se-identifica-mais-com-ele-do-que-com-lula-diz-mangabeira-unger.shtml",
+       "data": "2026-12-27T02:00:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ]
+    },
+    {
+     "sinal": "Ato formal dos EUA reconhecendo fraude ou autoridade paralela, ou novas sanções ligadas à eleição",
+     "tipo": "Ruptura externa",
+     "resposta": "Coalizão internacional de reconhecimento; diversificação comercial; resposta jurídica (Seção 9.9)",
+     "mencoes": 88,
+     "evidencias": [
+      {
+       "titulo": "Lula sanciona lei que institucionaliza a Força Nacional do SUS",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-e-padilha-entregam-medalha-do-merito-oswaldo-cruz-a-137-personalidades-e-instituicoes",
+       "data": "2026-12-17T16:17:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Comissão de Constituição e Justiça aprova programa de certificação do artesanato brasileiro",
+       "url": "https://www.camara.leg.br/noticias/1332975-comissao-de-constituicao-e-justica-aprova-programa-de-certificacao-do-artesanato-brasileiro",
+       "data": "2026-12-29T16:41:00.000Z",
+       "fonte": "Agência Câmara"
+      }
+     ]
+    },
+    {
+     "sinal": "Grande desastre climático",
+     "tipo": "Ruptura",
+     "resposta": "Defesa civil federal e cooperação com governadores",
+     "mencoes": 87,
+     "evidencias": [
+      {
+       "titulo": "Inaugurações do Minha Casa, Minha Vida reconstroem comunidade vitimada por enchentes",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/201ce-o-mais-importante-programa-habitacional-da-historia-desse-pais201d-diz-lula-na-entrega-de-2-254-moradias-do-minha-casa-minha-vida",
+       "data": "2026-12-18T22:46:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "157 municípios gaúchos afetados por temporais recebem monitoramento da Defesa Civil",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/defesa-civil-nacional-monitora-157-municipios-gauchos-afetados-por-temporais",
+       "data": "2026-12-31T19:36:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    },
+    {
+     "sinal": "Crescimento de candidaturas evangélicas fora do PL e do Republicanos",
+     "tipo": "Sinal fraco",
+     "resposta": "Ampliar o diálogo com lideranças independentes",
+     "mencoes": 84,
+     "evidencias": [
+      {
+       "titulo": "Lula anuncia que Guilherme Boulos continua como ministro da Secretaria-Geral da Presidência; saiba quem é",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/23/lula-anuncia-que-guilherme-boulos-continua-como-ministro-da-secretaria-geral-da-presidencia.ghtml",
+       "data": "2026-12-23T19:23:21.000Z",
+       "fonte": "g1 · Política"
+      },
+      {
+       "titulo": "Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/23/lula-anuncia-senador-camilo-santana-como-novo-ministro-da-casa-civil-e-outros-ministros.ghtml",
+       "data": "2026-12-23T19:21:55.000Z",
+       "fonte": "g1 · Política"
+      }
+     ]
+    },
+    {
+     "sinal": "Líderes digitais da direita rompendo com a família Bolsonaro",
+     "tipo": "Sinal fraco",
+     "resposta": "Explorar as divisões sem amplificá-las",
+     "mencoes": 38,
+     "evidencias": [
+      {
+       "titulo": "Nikolas Ferreira anuncia que 3º filho será menino e se chamará Apollo",
+       "url": "https://www.poder360.com.br/poder-gente/nikolas-ferreira-anuncia-que-3o-filho-sera-menino-e-se-chamara-apollo/",
+       "data": "2026-12-31T18:16:16.000Z",
+       "fonte": "Poder360"
+      },
+      {
+       "titulo": "Esquerda comemora decisão de Moraes de manter pena de Bolsonaro; Nikolas diz que insistirá na anistia",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/esquerda-comemora-decisao-de-moraes-de-manter-pena-de-bolsonaro-nikolas-diz-que-insistira-na-anistia.shtml",
+       "data": "2026-12-31T14:49:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ]
+    },
+    {
+     "sinal": "Escalada regional no Golfo ou em Taiwan",
+     "tipo": "Ruptura negativa",
+     "resposta": "Plano de contingência de combustíveis, fertilizantes e alimentos",
+     "mencoes": 32,
+     "evidencias": [
+      {
+       "titulo": "Lula critica G20 por pouco investimento em energia limpa e uso de petróleo como arma",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-critica-pouco-investimento-em-energia-limpa-e-uso-de-petroleo-como-arma",
+       "data": "2026-12-15T20:15:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "sinal": "Reabertura de Ormuz e queda do petróleo",
+     "tipo": "Ruptura positiva",
+     "resposta": "Ampliar investimentos e entregas sociais",
+     "mencoes": 4,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Petróleo sobe 6,6% após notícia de que Trump avalia ataques ao Irã",
+       "url": "https://www.poder360.com.br/poder-internacional/petroleo-sobe-66-apos-noticia-de-que-trump-avalia-ataques-ao-ira/",
+       "data": "2026-12-31T17:16:27.000Z",
+       "fonte": "Poder360"
+      }
+     ]
+    },
+    {
+     "sinal": "Impeachment de ministro do STF pautado no Senado",
+     "tipo": "Ruptura institucional",
+     "resposta": "Mesa do Senado fora do PL; articulação com o centro",
+     "mencoes": 1,
+     "evidencias": [
+      {
+       "titulo": "Flávio e aliados pressionam por impeachment de Moraes após pena de Bolsonaro não ser reduzida",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/flavio-e-aliados-pressionam-por-impeachment-de-moraes-apos-pena-de-bolsonaro-nao-ser-reduzida.shtml",
+       "data": "2026-12-30T20:21:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2027-01-01T07:41:10.131Z",
+  "sintese": "Em dezembro de 2026, 5 sinais de alerta do manual estiveram em destaque no noticiário: choque de energia, inflação de alimentos, juros, aprovação e externo-político. O governo venceu 93% das 29 votações nominais em que orientou a bancada na Câmara. A força motriz mais presente no noticiário foi coesão da coalizão.",
+  "leitura": [
+   "Externo-político: 90 menções.",
+   "Juros: 49 menções.",
+   "Coalizão: 49 menções; 93% de vitórias em 29 votações nominais.",
+   "Choque de energia: 47 menções (+840% sobre o mês anterior)."
+  ],
+  "implicacoes": [
+   "Taxa de vitória acima da meta de 75%, compatível com o cenário de Reconstrução.",
+   "Pesquisas de aprovação dominaram o noticiário: conferir se a avaliação se aproxima do limiar de 30%."
+  ],
+  "autor": "Modelo do SIEC (regras)"
+ }
+}

@@ -1,0 +1,759 @@
+{
+ "id": "2026-12",
+ "sub": "atores",
+ "titulo": "Atores e poder · dezembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-12-01",
+  "ate": "2026-12-31"
+ },
+ "dias": 31,
+ "geradoEm": "2027-01-01T07:41:09.524Z",
+ "base": {
+  "documentos": 7250,
+  "noticias": 4226,
+  "falas": 561,
+  "atos": 2463,
+  "votacoes": 29
+ },
+ "anterior": "2026-11",
+ "indicadores": [
+  {
+   "rotulo": "Ator mais visível no mês",
+   "valor": "Governo Lula",
+   "anterior": "Governo Lula",
+   "variacao": null,
+   "nota": "1194 menções"
+  },
+  {
+   "rotulo": "Peso da rede conservadora",
+   "valor": 42.7,
+   "anterior": 42.6,
+   "variacao": 0.1,
+   "unidade": "%",
+   "nota": "manual: 44.3%"
+  },
+  {
+   "rotulo": "Câmara: esquerda em exercício",
+   "valor": 123,
+   "anterior": 125,
+   "variacao": -2,
+   "unidade": "deputados"
+  },
+  {
+   "rotulo": "Senado: esquerda em exercício",
+   "valor": 17,
+   "anterior": 17,
+   "variacao": 0,
+   "unidade": "senadores"
+  }
+ ],
+ "blocos": [
+  {
+   "id": "ipe",
+   "titulo": "Índice de Poder Estratégico ajustado pelo mês",
+   "tipo": "ipe",
+   "linhas": [
+    {
+     "nome": "Governo Lula",
+     "ipe": 100,
+     "rede": "progressista",
+     "mencoes": 1194,
+     "sensiveis": 119,
+     "evidencias": [
+      {
+       "titulo": "Lula anuncia novos nomes para a equipe ministerial do próximo mandato",
+       "url": "https://www.youtube.com/watch?v=eN3XopS8D6g",
+       "data": "2026-12-31T16:44:46.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "LULA COBRA UNIÃO DE GOVERNOS NO COMBATE AO FOGO NO PARÁ | #combateaofogo #pará #governos",
+       "url": "https://www.youtube.com/shorts/-nMVTL3Ge-U",
+       "data": "2026-12-31T12:27:17.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ],
+     "visibilidade": 100,
+     "ipeMes": 100,
+     "anterior": 100,
+     "delta": 0
+    },
+    {
+     "nome": "Big techs",
+     "ipe": 90,
+     "rede": "conservadora",
+     "mencoes": 141,
+     "sensiveis": 9,
+     "evidencias": [
+      {
+       "titulo": "🔴 LULA FAZ PRONUNCIAMENTO OFICIAL À NAÇÃO",
+       "url": "https://www.youtube.com/watch?v=RYTA5UjgR8M",
+       "data": "2026-12-24T17:21:23.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "🔴 Lula participa de Natal dos Catadores e das Catadoras",
+       "url": "https://www.youtube.com/watch?v=Ko7wTzo-Gls",
+       "data": "2026-12-18T04:51:03.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ],
+     "visibilidade": 12,
+     "ipeMes": 71,
+     "anterior": 69,
+     "delta": 2
+    },
+    {
+     "nome": "EUA (Trump)",
+     "ipe": 77,
+     "rede": "conservadora",
+     "mencoes": 283,
+     "sensiveis": 101,
+     "evidencias": [
+      {
+       "titulo": "Lula divulga carta e condena ações militares dos Estados Unidos contra Cuba",
+       "url": "https://www.youtube.com/watch?v=QN11Fd9FHMw",
+       "data": "2026-12-29T16:56:56.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Brasil não assina declaração final após encontro do G20",
+       "url": "https://www.youtube.com/watch?v=bdLXP0R6C_Q",
+       "data": "2026-12-16T14:54:22.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ],
+     "visibilidade": 24,
+     "ipeMes": 64,
+     "anterior": 58,
+     "delta": 6
+    },
+    {
+     "nome": "STF/TSE",
+     "ipe": 65,
+     "rede": "disputa",
+     "mencoes": 563,
+     "sensiveis": 90,
+     "evidencias": [
+      {
+       "titulo": "Lula pede ao STF que rejeite ação de inconstitucionalidade contra normas que regulamentam jornada 5X2",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/pr-pede-ao-stf-que-rejeite-acao-de-inconstitucionalidade-contra-normas-que-regulamentam-jornada-5x2",
+       "data": "2026-12-12T16:42:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Advocacia-Geral da União defende no STF a escala 5x2 sem redução salarial",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/advogado-geral-da-uniao-defende-no-stf-a-escala-5x2-sem-reducao-salarial",
+       "data": "2026-12-12T16:35:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ],
+     "visibilidade": 47,
+     "ipeMes": 61,
+     "anterior": 49,
+     "delta": 12
+    },
+    {
+     "nome": "Centrão",
+     "ipe": 71,
+     "rede": "disputa",
+     "mencoes": 294,
+     "sensiveis": 23,
+     "evidencias": [
+      {
+       "titulo": "Discurso do presidente Lula na entrega do Prêmio Pepe Mujica, em Montevidéu, Uruguai",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/12/discurso-do-presidente-lula-na-entrega-do-premio-pepe-mujica-em-montevideu-uruguai",
+       "data": "2026-12-04T19:01:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Lula 4 bate recorde de participação do centrão, com 25% dos ministérios para partidos que não o apoiaram",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/lula-4-bate-recorde-de-participacao-do-centrao-com-25-dos-ministerios-para-partidos-que-nao-o-apoiaram.shtml",
+       "data": "2026-12-30T23:11:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ],
+     "visibilidade": 25,
+     "ipeMes": 60,
+     "anterior": 53,
+     "delta": 7
+    },
+    {
+     "nome": "Mercado",
+     "ipe": 73,
+     "rede": "disputa",
+     "mencoes": 82,
+     "sensiveis": 6,
+     "evidencias": [
+      {
+       "titulo": "Transcrição da entrevista coletiva do Presidente Lula na cúpula do G20 em Miami",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/transcricao-da-entrevista-coletiva-do-presidente-lula-na-cupula-do-g20-em-miami",
+       "data": "2026-12-16T01:37:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão II: “Abundância” Energética da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/discurso-do-presidente-lula-na-sessao-ii-201cabundancia201d-energetica-da-cupula-do-g20",
+       "data": "2026-12-15T19:38:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ],
+     "visibilidade": 7,
+     "ipeMes": 57,
+     "anterior": 61,
+     "delta": -4
+    },
+    {
+     "nome": "Independentes",
+     "ipe": 71,
+     "rede": "disputa",
+     "mencoes": 4,
+     "sensiveis": 0,
+     "evidencias": [
+      {
+       "titulo": "Para o MinC, vetos de Lula ao PL do streaming fortalecem produção audiovisual brasileira",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/vetos-ao-pl-do-streaming-fortalecem-a-producao-audiovisual-independente-e-dao-efetividade-a-cota-de-obras-brasileiras",
+       "data": "2026-12-30T13:20:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Áudio: Sessão especial, requerida por Izalci, homenageia auditores independentes",
+       "url": "https://www12.senado.leg.br/noticias/audios/2026/12/sessao-especial-requerida-por-izalci-homenageia-auditores-independentes",
+       "data": "2026-12-11T20:49:23.000Z",
+       "fonte": "Agência Senado"
+      }
+     ],
+     "visibilidade": 0,
+     "ipeMes": 53,
+     "anterior": 53,
+     "delta": 0
+    },
+    {
+     "nome": "Bolsonarismo",
+     "ipe": 61,
+     "rede": "conservadora",
+     "mencoes": 229,
+     "sensiveis": 56,
+     "evidencias": [
+      {
+       "titulo": "Lula pede ao STF que rejeite ação de inconstitucionalidade contra normas que regulamentam jornada 5X2",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/pr-pede-ao-stf-que-rejeite-acao-de-inconstitucionalidade-contra-normas-que-regulamentam-jornada-5x2",
+       "data": "2026-12-12T16:42:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Pov: quando a festa tem Flávio José",
+       "url": "https://www.youtube.com/shorts/IYzPPF_Lmrg",
+       "data": "2026-12-11T21:05:10.000Z",
+       "fonte": "Lula (YouTube)"
+      }
+     ],
+     "visibilidade": 19,
+     "ipeMes": 51,
+     "anterior": 46,
+     "delta": 5
+    },
+    {
+     "nome": "PT",
+     "ipe": 56,
+     "rede": "progressista",
+     "mencoes": 118,
+     "sensiveis": 22,
+     "evidencias": [
+      {
+       "titulo": "Marina rebate Lula após ficar fora do governo e nega estar cansada",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/marina-rebate-lula-apos-ficar-fora-do-novo-governo-e-nega-estar-cansada.shtml",
+       "data": "2026-12-31T03:42:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Marina rebate Lula após ficar fora do novo governo: 'Concordar que estou cansada seria concordar que cansei de viver'",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/30/marina-rebate-lula-apos-ficar-fora-do-novo-governo.ghtml",
+       "data": "2026-12-31T02:26:26.000Z",
+       "fonte": "g1 · Política"
+      }
+     ],
+     "visibilidade": 10,
+     "ipeMes": 45,
+     "anterior": 42,
+     "delta": 3
+    },
+    {
+     "nome": "Direita digital",
+     "ipe": 56,
+     "rede": "conservadora",
+     "mencoes": 30,
+     "sensiveis": 12,
+     "evidencias": [
+      {
+       "titulo": "Nikolas Ferreira anuncia que 3º filho será menino e se chamará Apollo",
+       "url": "https://www.poder360.com.br/poder-gente/nikolas-ferreira-anuncia-que-3o-filho-sera-menino-e-se-chamara-apollo/",
+       "data": "2026-12-31T18:16:16.000Z",
+       "fonte": "Poder360"
+      },
+      {
+       "titulo": "Esquerda comemora decisão de Moraes de manter pena de Bolsonaro; Nikolas diz que insistirá na anistia",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/esquerda-comemora-decisao-de-moraes-de-manter-pena-de-bolsonaro-nikolas-diz-que-insistira-na-anistia.shtml",
+       "data": "2026-12-31T14:49:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ],
+     "visibilidade": 3,
+     "ipeMes": 43,
+     "anterior": 42,
+     "delta": 1
+    },
+    {
+     "nome": "Mídia tradicional",
+     "ipe": 55,
+     "rede": "disputa",
+     "mencoes": 28,
+     "sensiveis": 4,
+     "evidencias": [
+      {
+       "titulo": "Lula diz que Trump não reconheceu resultado das eleições no Brasil e que presidente americano deu 'guarida' a quem perdeu",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/15/lula-faz-critica-a-trump-por-nao-ter-reconhecido-resultado-das-eleicoes-no-brasil.ghtml",
+       "data": "2026-12-16T00:14:28.000Z",
+       "fonte": "g1 · Política"
+      },
+      {
+       "titulo": "Lula diz estar 'inquieto' com a falta de decisões: 'O mundo está sofrendo as consequências da nossa irresponsabilidade'",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/15/lula-diz-estar-inquieto-com-a-falta-de-decisoes-o-mundo-esta-sofrendo-as-consequencias-da-nossa-irresponsabilidade.ghtml",
+       "data": "2026-12-16T00:00:00.000Z",
+       "fonte": "g1 · Política"
+      }
+     ],
+     "visibilidade": 2,
+     "ipeMes": 42,
+     "anterior": 44,
+     "delta": -2
+    },
+    {
+     "nome": "Agro",
+     "ipe": 54,
+     "rede": "conservadora",
+     "mencoes": 12,
+     "sensiveis": 0,
+     "evidencias": [
+      {
+       "titulo": "Alckmin sanciona lei que endurece pena para tráfico de animais e veta exceção para o agro",
+       "url": "https://www.cartacapital.com.br/cartaexpressa/alckmin-sanciona-lei-que-endurece-pena-para-trafico-de-animais-e-veta-excecao-para-o-agro/",
+       "data": "2026-12-16T10:14:17.000Z",
+       "fonte": "CartaCapital · Política"
+      },
+      {
+       "titulo": "PORTARIA SDA/MAPA Nº 79, DE 30 DE DEZEMBRO DE 2026 — PORTARIA SDA/MAPA Nº 79, DE 30 DE DEZEMBRO DE 2026 Credencia a empresa PRIME CONSULTORIA E SERVICOS AGRO VETERINARIOS LTDA para a prestação de serviços técnicos",
+       "url": "https://www.in.gov.br/web/dou/-/portaria-sda/mapa-n-79-de-30-de-dezembro-de-2026-753665309",
+       "data": "2026-12-31",
+       "fonte": "Ministério da Agricultura e Pecuária"
+      }
+     ],
+     "visibilidade": 1,
+     "ipeMes": 41,
+     "anterior": 41,
+     "delta": 0
+    },
+    {
+     "nome": "Evangélicos",
+     "ipe": 53,
+     "rede": "conservadora",
+     "mencoes": 18,
+     "sensiveis": 5,
+     "evidencias": [
+      {
+       "titulo": "Começa hoje a escala 5x2!",
+       "url": "https://www.youtube.com/shorts/dyDBcqJYhHc",
+       "data": "2026-12-16T10:02:19.000Z",
+       "fonte": "Lula (YouTube)"
+      },
+      {
+       "titulo": "Portaria SAES/MS Nº 5.619, DE 24 DE dezembro DE 2026 — Portaria SAES/MS Nº 5.619, DE 24 DE dezembro DE 2026 Indefere a Renovação do CEBAS do Hospital Nossa Senhora Mãe da Igreja, com sede em Padre Paraíso (MG). O SE",
+       "url": "https://www.in.gov.br/web/dou/-/portaria-saes/ms-n-5.619-de-24-de-dezembro-de-2026-753656843",
+       "data": "2026-12-31",
+       "fonte": "Ministério da Saúde"
+      }
+     ],
+     "visibilidade": 2,
+     "ipeMes": 40,
+     "anterior": 40,
+     "delta": 0
+    },
+    {
+     "nome": "Gov. de direita",
+     "ipe": 47,
+     "rede": "conservadora",
+     "mencoes": 57,
+     "sensiveis": 4,
+     "evidencias": [
+      {
+       "titulo": "STJ nega pedido de Zema para denúncia por calúnia contra Gilmar ser julgada na primeira instância",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/30/stj-nega-pedido-de-zema-para-denuncia-por-calunia-contra-gilmar-ser-julgada-na-primeira-instancia.ghtml",
+       "data": "2026-12-30T21:33:12.000Z",
+       "fonte": "g1 · Política"
+      },
+      {
+       "titulo": "Tarcísio poderá acomodar aliado em Brasília com saída de bolsonarista de escritório do governo",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/tarcisio-podera-acomodar-aliado-em-brasilia-com-saida-de-bolsonarista-de-escritorio-do-governo.shtml",
+       "data": "2026-12-27T21:00:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ],
+     "visibilidade": 5,
+     "ipeMes": 37,
+     "anterior": 35,
+     "delta": 2
+    },
+    {
+     "nome": "Movimentos",
+     "ipe": 36,
+     "rede": "progressista",
+     "mencoes": 25,
+     "sensiveis": 8,
+     "evidencias": [
+      {
+       "titulo": "Lula participa de encontro nacional e do Natal dos catadores e catadoras em São Paulo",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/lula-participa-de-encontro-nacional-e-do-natal-dos-catadores-em-sao-paulo",
+       "data": "2026-12-18T14:35:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "15.12.2026 (Miami - EUA) Presidente Lula se reúne com representantes de sindicatos americanos",
+       "url": "https://agenciagov.ebc.com.br/distribuicao/viagens-internacionais/261215211236_15-01-2026-pr-lula-afl-cio-distribuicao",
+       "data": "2026-12-16T00:15:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ],
+     "visibilidade": 2,
+     "ipeMes": 28,
+     "anterior": 27,
+     "delta": 1
+    },
+    {
+     "nome": "Esquerda aliada",
+     "ipe": 23,
+     "rede": "progressista",
+     "mencoes": 96,
+     "sensiveis": 6,
+     "evidencias": [
+      {
+       "titulo": "🔴 Bom Dia, Ministro | Guilherme Boulos",
+       "url": "https://www.youtube.com/watch?v=0g0xd0cSv5w",
+       "data": "2026-12-08T15:05:15.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "De fora do Lula 4, dirigentes do PSOL e Rede dizem que relação com o governo pode ficar desgastada",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/de-fora-do-lula-4-dirigentes-do-psol-e-rede-dizem-que-relacao-com-o-governo-pode-ficar-desgastada.shtml",
+       "data": "2026-12-31T00:00:00.000Z",
+       "fonte": "Folha · Poder"
+      }
+     ],
+     "visibilidade": 8,
+     "ipeMes": 19,
+     "anterior": 17,
+     "delta": 2
+    }
+   ],
+   "nota": "IPE do mês = 75% do IPE do manual (Seção 6.1) + 25% da visibilidade no noticiário e nas falas do mês (0 a 100). É uma atualização experimental, para leitura de tendência."
+  },
+  {
+   "id": "redes",
+   "titulo": "Peso das redes de atores",
+   "tipo": "redes",
+   "linhas": [
+    {
+     "rede": "progressista",
+     "peso": 23.6,
+     "manual": 21.8
+    },
+    {
+     "rede": "conservadora",
+     "peso": 42.7,
+     "manual": 44.3
+    },
+    {
+     "rede": "disputa",
+     "peso": 33.6,
+     "manual": 33.9
+    }
+   ]
+  },
+  {
+   "id": "votos-c",
+   "titulo": "Câmara: governismo e coesão das bancadas (36 votações nominais)",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Partido",
+    "Parlamentares",
+    "Governismo (%)",
+    "Coesão (Rice, 0–100)"
+   ],
+   "linhas": [
+    [
+     "PL",
+     98,
+     36.5,
+     77
+    ],
+    [
+     "PT",
+     68,
+     95.6,
+     97
+    ],
+    [
+     "UNIÃO",
+     50,
+     85.7,
+     84
+    ],
+    [
+     "PSD",
+     49,
+     82,
+     73
+    ],
+    [
+     "PP",
+     47,
+     76.3,
+     70
+    ],
+    [
+     "REPUBLICANOS",
+     44,
+     83.3,
+     77
+    ],
+    [
+     "MDB",
+     39,
+     82.3,
+     71
+    ],
+    [
+     "PODE",
+     30,
+     78.5,
+     67
+    ],
+    [
+     "PSB",
+     17,
+     96.1,
+     90
+    ],
+    [
+     "PSDB",
+     17,
+     88.3,
+     84
+    ],
+    [
+     "PSOL",
+     13,
+     78,
+     98
+    ],
+    [
+     "PCdoB",
+     11,
+     88.2,
+     98
+    ],
+    [
+     "PDT",
+     7,
+     93.4,
+     88
+    ],
+    [
+     "PV",
+     6,
+     96.9,
+     99
+    ],
+    [
+     "NOVO",
+     5,
+     28,
+     99
+    ]
+   ],
+   "nota": "Governismo: parcela dos votos Sim e Não da bancada iguais à orientação do governo. Coesão: índice de Rice, |Sim − Não| / (Sim + Não), média das votações. Detalhe voto a voto em Congresso → Votações nominais."
+  },
+  {
+   "id": "mapa-c",
+   "titulo": "Câmara: mapa de governismo individual",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Faixa",
+    "Parlamentares"
+   ],
+   "linhas": [
+    [
+     "Base fiel (90% ou mais)",
+     209
+    ],
+    [
+     "Base condicional (60% a 89%)",
+     167
+    ],
+    [
+     "Pêndulo (40% a 59%)",
+     35
+    ],
+    [
+     "Oposição (menos de 40%)",
+     91
+    ]
+   ],
+   "nota": "Conta quem votou Sim ou Não em ao menos um terço das votações com orientação do governo no mês."
+  },
+  {
+   "id": "votos-s",
+   "titulo": "Senado: governismo e coesão das bancadas (14 votações nominais)",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Partido",
+    "Parlamentares",
+    "Governismo (%)",
+    "Coesão (Rice, 0–100)"
+   ],
+   "linhas": [
+    [
+     "PL",
+     15,
+     39.7,
+     80
+    ],
+    [
+     "PSD",
+     14,
+     88.9,
+     75
+    ],
+    [
+     "PP",
+     9,
+     67.1,
+     80
+    ],
+    [
+     "MDB",
+     9,
+     96.1,
+     89
+    ],
+    [
+     "PT",
+     9,
+     100,
+     96
+    ],
+    [
+     "PSB",
+     7,
+     98.4,
+     91
+    ],
+    [
+     "REPUBLICANOS",
+     6,
+     51.8,
+     70
+    ],
+    [
+     "PSDB",
+     4,
+     67.9,
+     76
+    ],
+    [
+     "PODE",
+     3,
+     77.3,
+     76
+    ],
+    [
+     "UNIÃO",
+     3,
+     100,
+     100
+    ]
+   ],
+   "nota": "Governismo: parcela dos votos Sim e Não da bancada iguais à orientação do governo. Coesão: índice de Rice, |Sim − Não| / (Sim + Não), média das votações. Detalhe voto a voto em Congresso → Votações nominais."
+  },
+  {
+   "id": "mapa-s",
+   "titulo": "Senado: mapa de governismo individual",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Faixa",
+    "Parlamentares"
+   ],
+   "linhas": [
+    [
+     "Base fiel (90% ou mais)",
+     41
+    ],
+    [
+     "Base condicional (60% a 89%)",
+     14
+    ],
+    [
+     "Pêndulo (40% a 59%)",
+     12
+    ],
+    [
+     "Oposição (menos de 40%)",
+     12
+    ]
+   ],
+   "nota": "Conta quem votou Sim ou Não em ao menos um terço das votações com orientação do governo no mês."
+  },
+  {
+   "id": "casas",
+   "titulo": "Forças em exercício no Congresso",
+   "tipo": "tabela",
+   "cabecalho": [
+    "Casa",
+    "Esquerda",
+    "Centro",
+    "Direita",
+    "Total"
+   ],
+   "linhas": [
+    [
+     "Câmara",
+     123,
+     287,
+     103,
+     513
+    ],
+    [
+     "Senado",
+     17,
+     48,
+     15,
+     81
+    ]
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2027-01-01T07:41:09.525Z",
+  "sintese": "Em dezembro de 2026, o ator mais presente no noticiário e nas falas foi Governo Lula (1194 menções). No índice ajustado, STF/TSE foi quem mais ganhou peso (+12) e Mercado quem mais perdeu (-4).",
+  "leitura": [
+   "No Congresso em exercício, a esquerda soma 123 deputados e 17 senadores; o centro, 287 e 48; a direita ideológica, 103 e 15.",
+   "Rede progressista: 23.6% do poder estimado no mês (manual: 21.8%).",
+   "Rede conservadora: 42.7% do poder estimado no mês (manual: 44.3%).",
+   "Rede disputa: 33.6% do poder estimado no mês (manual: 33.9%)."
+  ],
+  "implicacoes": [
+   "O índice do mês mede visibilidade, não força estrutural: subidas sustentadas por dois ou três meses merecem revisão da matriz de atores do manual."
+  ],
+  "autor": "Modelo do SIEC (regras)"
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "id": "2026-12",
+ "sub": "teoria",
+ "titulo": "Estado, plataformas e método · dezembro de 2026",
+ "status": "fechada",
+ "periodo": {
+  "de": "2026-12-01",
+  "ate": "2026-12-31"
+ },
+ "dias": 31,
+ "geradoEm": "2027-01-01T07:41:10.755Z",
+ "base": {
+  "documentos": 7250,
+  "noticias": 4226,
+  "falas": 561,
+  "atos": 2463,
+  "votacoes": 29
+ },
+ "anterior": "2026-11",
+ "indicadores": [
+  {
+   "rotulo": "Eixo mais presente",
+   "valor": "Emendas e orçamento",
+   "anterior": "Patrimonialismo e clientelismo",
+   "variacao": null,
+   "nota": "231 menções"
+  },
+  {
+   "rotulo": "Menções a emendas e orçamento",
+   "valor": 231,
+   "anterior": 1,
+   "variacao": 230
+  },
+  {
+   "rotulo": "Menções a plataformas, IA e dados",
+   "valor": 283,
+   "anterior": 3,
+   "variacao": 280
+  },
+  {
+   "rotulo": "Atos sobre digital e integridade",
+   "valor": 233,
+   "anterior": 2,
+   "variacao": 231
+  }
+ ],
+ "blocos": [
+  {
+   "id": "eixos",
+   "titulo": "Eixos do Estado e das plataformas no mês",
+   "tipo": "eixos",
+   "linhas": [
+    {
+     "nome": "Emendas e orçamento",
+     "mencoes": 231,
+     "anterior": 1,
+     "variacao": 23000,
+     "evidencias": [
+      {
+       "titulo": "Viva a Força Nacional do Sus!",
+       "url": "https://www.youtube.com/shorts/iNFA5nLAm4I",
+       "data": "2026-12-17T17:40:53.000Z",
+       "fonte": "Lula (YouTube)"
+      },
+      {
+       "titulo": "Ministro do Planejamento afirma que orçamento da Saúde pública vai aumentar",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/ministro-do-planejamento-afirma-que-orcamento-da-saude-publica-vai-aumentar",
+       "data": "2026-12-16T12:45:55.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Fim das bets é mais dinheiro na economia",
+       "url": "https://www.youtube.com/shorts/5SaLJtsuFX0",
+       "data": "2026-12-06T20:05:52.000Z",
+       "fonte": "Lula (YouTube)"
+      }
+     ]
+    },
+    {
+     "nome": "Integridade e controle",
+     "mencoes": 187,
+     "anterior": 2,
+     "variacao": 9250,
+     "evidencias": [
+      {
+       "titulo": "'Enfrentamento à corrupção é uma atividade que nunca vai cessar', afirma Vinicius de Carvalho",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/201cenfrentamento-a-corrupcao-e-uma-atividade-que-nunca-vai-cessar201d-afirma-ministro-da-cgu-vinicius-marques-de-carvalho",
+       "data": "2026-12-08T16:47:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Ministro explica como governo quer bloquear acesso de empresas do crime organizado ao dinheiro público",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/ministro-explica-como-governo-quer-bloquear-acesso-de-empresas-do-crime-organizado-a-dinheiro-publico",
+       "data": "2026-12-08T13:45:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Após 12 anos e R$ 15 bi devolvidos à União, Lei Anticorrupção ganha reforço em 2026",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/apos-12-anos-e-r-15-bi-devolvidos-uniao-lei-anticorrupcao-ganha-reforco-em-2026",
+       "data": "2026-12-06T15:25:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    },
+    {
+     "nome": "Plataformas e regulação",
+     "mencoes": 186,
+     "anterior": 1,
+     "variacao": 18500,
+     "evidencias": [
+      {
+       "titulo": "Lula anuncia novos nomes para a equipe ministerial do próximo mandato",
+       "url": "https://www.youtube.com/watch?v=eN3XopS8D6g",
+       "data": "2026-12-31T16:44:46.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "🔴 LULA FAZ PRONUNCIAMENTO OFICIAL À NAÇÃO",
+       "url": "https://www.youtube.com/watch?v=RYTA5UjgR8M",
+       "data": "2026-12-24T17:21:23.000Z",
+       "fonte": "CanalGov (YouTube)"
+      },
+      {
+       "titulo": "Força Nacional do SUS: nova lei garante recursos específicos",
+       "url": "https://www.youtube.com/watch?v=4KTPO6s9SpI",
+       "data": "2026-12-18T18:30:44.000Z",
+       "fonte": "CanalGov (YouTube)"
+      }
+     ]
+    },
+    {
+     "nome": "Governo digital e serviços",
+     "mencoes": 174,
+     "anterior": 0,
+     "variacao": null,
+     "evidencias": [
+      {
+       "titulo": "Ao zerar fila, INSS economizou R$ 12,6 bilhões, diz ministro",
+       "url": "https://agenciagov.ebc.com.br/ao-zerar-fila-inss-economizou-r-12-6-bilhoes-diz-ministro",
+       "data": "2026-12-22T22:30:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Previdência reduz tempo de espera e concessão mensal de benefícios sobe 48%",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/previdencia-social-amplia-concessao-de-beneficios-em-48-e-reduz-tempo-medio-de-espera-para-21-dias",
+       "data": "2026-12-15T20:03:00.000Z",
+       "fonte": "Agência Gov"
+      },
+      {
+       "titulo": "Semana Gov: Brasil sobe na escala IDH, defende Mercosul e reforça o combate ao crime",
+       "url": "https://agenciagov.ebc.com.br/noticias/202612/semana-gov-brasil-sobe-na-escala-idh-defende-mercosul-e-reforca-o-combate-ao-crime",
+       "data": "2026-12-05T13:15:00.000Z",
+       "fonte": "Agência Gov"
+      }
+     ]
+    },
+    {
+     "nome": "IA e dados",
+     "mencoes": 97,
+     "anterior": 2,
+     "variacao": 4750,
+     "evidencias": [
+      {
+       "titulo": "Inteligência artificial deve estar a serviço da humanidade",
+       "url": "https://www.youtube.com/shorts/DIaOwXVx2j0",
+       "data": "2026-12-16T22:38:24.000Z",
+       "fonte": "Lula (YouTube)"
+      },
+      {
+       "titulo": "Transcrição da entrevista coletiva do Presidente Lula na cúpula do G20 em Miami",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/transcricao-da-entrevista-coletiva-do-presidente-lula-na-cupula-do-g20-em-miami",
+       "data": "2026-12-16T01:37:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      },
+      {
+       "titulo": "Discurso do presidente Lula na Sessão I: “Crescimento e Desregulamentação” da Cúpula do G20",
+       "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/discursos-e-pronunciamentos/2026/12/discurso-do-presidente-lula-na-sessao-i-201ccrescimento-e-desregulamentacao201d-da-cupula-do-g20",
+       "data": "2026-12-14T17:17:00.000Z",
+       "fonte": "Planalto · Discursos e pronunciamentos"
+      }
+     ]
+    },
+    {
+     "nome": "Patrimonialismo e clientelismo",
+     "mencoes": 79,
+     "anterior": 3,
+     "variacao": 2533,
+     "evidencias": [
+      {
+       "titulo": "Lula anuncia Audo Faleiro no MRE e permanência de mais três ministros",
+       "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-audo-faleiro-no-mre-e-permanencia-de-mais-tres-ministros",
+       "data": "2026-12-20T16:36:00.000Z",
+       "fonte": "Agência Brasil · Política"
+      },
+      {
+       "titulo": "Ex-secretário de Segurança de Alckmin elogia nomeação para ministério e diz ser injusto culpá-lo por PCC",
+       "url": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/11/ex-secretario-de-seguranca-de-alckmin-elogia-nomeacao-para-ministerio-e-diz-ser-injusto-culpa-lo-por-pcc.shtml",
+       "data": "2026-12-01T00:10:00.000Z",
+       "fonte": "Folha · Poder"
+      },
+      {
+       "titulo": "Lula dá maior número de ministérios ao PT no próximo governo e inclui Centrão no cálculo para garantir governabilidade",
+       "url": "https://g1.globo.com/politica/noticia/2026/12/31/lula-da-maior-numero-de-ministerios-ao-pt-no-proximo-governo-e-inclui-centrao-no-calculo-para-garantir-governabilidade.ghtml",
+       "data": "2026-12-31T03:00:00.000Z",
+       "fonte": "g1 · Política"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atos",
+   "titulo": "Atos normativos ligados a governo digital e integridade",
+   "tipo": "lista",
+   "linhas": [
+    {
+     "titulo": "MEDIDA PROVISÓRIA Nº 1.412, DE 30 DE DEZEMBRO DE 2026 — MEDIDA PROVISÓRIA Nº 1.412, DE 30 DE DEZEMBRO DE 2026 Altera a Lei Complementar nº 235, de 27 de agosto de 2026, para dispor sobre a apuração e o rateio da subv",
+     "url": "https://www.in.gov.br/web/dou/-/medida-provisoria-n-1.412-de-30-de-dezembro-de-2026-753673373",
+     "data": "2026-12-31",
+     "fonte": "Presidência da República"
+    },
+    {
+     "titulo": "PORTARIA Nº 2.778/GR/IFAM, DE 22 DE DEZEMBRO DE 2026 — PORTARIA Nº 2.778/GR/IFAM, DE 22 DE DEZEMBRO DE 2026 Cria na Estrutura Organizacional do Instituto Federal de Educação, Ciência e Tecnologia do Amazonas/ Campus",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-n-2.778/gr/ifam-de-22-de-dezembro-de-2026-753655014",
+     "data": "2026-12-31",
+     "fonte": "Ministério da Educação"
+    },
+    {
+     "titulo": "PORTARIA CONJUNTA Nº 363, DE 26 DE DEZEMBRO DE 2026 — PORTARIA CONJUNTA Nº 363, DE 26 DE DEZEMBRO DE 2026 O SECRETÁRIO DE EDUCAÇÃO SUPERIOR SUBSTITUTO DO MINISTÉRIO DA EDUCAÇÃO e a SECRETÁRIA DE POLÍTICAS E PROGRAM",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-conjunta-n-363-de-26-de-dezembro-de-2026-753634450",
+     "data": "2026-12-31",
+     "fonte": "Ministério da Educação"
+    },
+    {
+     "titulo": "PORTARIA Nº 820, DE 30 DE DEZEMBRO DE 2026 — PORTARIA Nº 820, DE 30 DE DEZEMBRO DE 2026 Altera a Portaria Inmetro nº 395, de 31 de agosto de 2023, para dispensar a aquiescência prévia do Presidente do Inme",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-n-820-de-30-de-dezembro-de-2026-753663442",
+     "data": "2026-12-31",
+     "fonte": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços"
+    },
+    {
+     "titulo": "PORTARIA Nº 826, DE 30 DE DEZEMBRO DE 2026 — PORTARIA Nº 826, DE 30 DE DEZEMBRO DE 2026 O PRESIDENTE DO INSTITUTO NACIONAL DE METROLOGIA, QUALIDADE E TECNOLOGIA - INMETRO, no exercício da competência que l",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-n-826-de-30-de-dezembro-de-2026-753639350",
+     "data": "2026-12-31",
+     "fonte": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços"
+    },
+    {
+     "titulo": "PORTARIA CONJUNTA Nº 360, DE 26 DE DEZEMBRO DE 2026 — PORTARIA CONJUNTA Nº 360, DE 26 DE DEZEMBRO DE 2026 O SECRETÁRIO DE EDUCAÇÃO SUPERIOR SUBSTITUTO DO MINISTÉRIO DA EDUCAÇÃO e a SECRETÁRIA DE POLÍTICAS E PROGRAM",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-conjunta-n-360-de-26-de-dezembro-de-2026-753658705",
+     "data": "2026-12-31",
+     "fonte": "Ministério da Educação"
+    },
+    {
+     "titulo": "PORTARIA CONJUNTA Nº 362, DE 26 DE DEZEMBRO DE 2026 — PORTARIA CONJUNTA Nº 362, DE 26 DE DEZEMBRO DE 2026 O SECRETÁRIO DE EDUCAÇÃO SUPERIOR SUBSTITUTO DO MINISTÉRIO DA EDUCAÇÃO e a SECRETÁRIA DE POLÍTICAS E PROGRAM",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-conjunta-n-362-de-26-de-dezembro-de-2026-753668097",
+     "data": "2026-12-31",
+     "fonte": "Ministério da Educação"
+    },
+    {
+     "titulo": "PORTARIA Nº 825, DE 30 DE DEZEMBRO DE 2026 — PORTARIA Nº 825, DE 30 DE DEZEMBRO DE 2026 O PRESIDENTE DO INSTITUTO NACIONAL DE METROLOGIA, QUALIDADE E TECNOLOGIA - INMETRO, no exercício da competência que l",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-n-825-de-30-de-dezembro-de-2026-753644370",
+     "data": "2026-12-31",
+     "fonte": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços"
+    },
+    {
+     "titulo": "PORTARIA Nº 823, DE 30 DE DEZEMBRO DE 2026 — PORTARIA Nº 823, DE 30 DE DEZEMBRO DE 2026 O PRESIDENTE DO INSTITUTO NACIONAL DE METROLOGIA, QUALIDADE E TECNOLOGIA - INMETRO, no exercício da competência que l",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-n-823-de-30-de-dezembro-de-2026-753657722",
+     "data": "2026-12-31",
+     "fonte": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços"
+    },
+    {
+     "titulo": "PORTARIA MEC Nº 889, DE 30 DE DEZEMBRO DE 2026 — PORTARIA MEC Nº 889, DE 30 DE DEZEMBRO DE 2026 Dispõe sobre a distribuição de Cargos de Direção e Funções Gratificadas do Ministério da Educação para o Institut",
+     "url": "https://www.in.gov.br/web/dou/-/portaria-mec-n-889-de-30-de-dezembro-de-2026-753635913",
+     "data": "2026-12-31",
+     "fonte": "Ministério da Educação"
+    }
+   ]
+  }
+ ],
+ "narrativa": {
+  "em": "2027-01-01T07:41:10.755Z",
+  "sintese": "Em dezembro de 2026, o eixo mais presente foi emendas e orçamento (231 menções), seguido de integridade e controle (187).",
+  "leitura": [
+   "Emendas e orçamento: 231 (+23000%).",
+   "Integridade e controle: 187 (+9250%).",
+   "Plataformas e regulação: 186 (+18500%).",
+   "Governo digital e serviços: 174.",
+   "IA e dados: 97 (+4750%).",
+   "Patrimonialismo e clientelismo: 79 (+2533%)."
+  ],
+  "implicacoes": [
+   "Emendas, cargos e integridade são o termômetro do patrimonialismo e do clientelismo descritos na Seção 3.8; plataformas e IA, da disputa descrita na Seção 5.9."
+  ],
+  "autor": "Modelo do SIEC (regras)"
+ }
+}
